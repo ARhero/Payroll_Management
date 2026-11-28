@@ -4,7 +4,7 @@ Each decision has an id, status and the reason. Statuses: **Proposed** (needs ow
 
 ---
 
-## D-001 Tenancy: shared schema with row-level `tenant_id` / `company_id` — Proposed (needs sign-off)
+## D-001 Tenancy: shared schema with row-level `tenant_id` / `company_id` — Accepted (signed off 2026-11-28)
 
 **Options considered**
 
@@ -24,7 +24,7 @@ Each decision has an id, status and the reason. Statuses: **Proposed** (needs ow
 
 **Reversibility.** Hard to reverse after Phase 1. A customer that contractually requires physical isolation can be given a dedicated deployment (same code, own database) instead.
 
-## D-002 Auth: SimpleJWT, access token in memory, refresh token in HttpOnly cookie — Proposed (needs sign-off)
+## D-002 Auth: SimpleJWT, access token in memory, refresh token in HttpOnly cookie — Accepted (signed off 2026-11-28)
 
 Matches the requested stack. Keeping the refresh token out of `localStorage` removes the main XSS token-theft risk of SPAs. Refresh tokens rotate and are blacklisted; each refresh family is a visible, revocable session. TOTP 2FA via `django-otp`, enforced by policy for admin roles. SSO (SAML/OIDC) deferred; auth is behind a small interface so it can be added.
 
@@ -81,3 +81,35 @@ Bigint keys keep joins and indexes small for payroll-scale tables; a `public_id`
 ## D-013 Financial year and payroll period — Accepted
 
 Payroll period = calendar month by default (configurable cut-off later). Financial/tax year April–March, stored as `fy_start_year` (2026 = FY 2026-27). Pro-rata divisor is configurable per company: calendar days (default), fixed 30, or working days.
+
+## D-014 Effective-date overlap enforced by a trigger, not `btree_gist` — Accepted
+
+A reusable plpgsql trigger function `prevent_effective_overlap(key_column)` rejects overlapping `[effective_from, effective_to]` ranges per key, with a per-key advisory lock against concurrent writers. It needs no contrib extension (some managed/embedded Postgres builds lack `btree_gist`). `effective_to` is the **inclusive** last day; NULL means open-ended. Used by `employees_job_history` now and by every effective-dated table later.
+
+## D-015 Refresh endpoint CSRF defence: SameSite=Strict + custom header — Accepted
+
+The refresh cookie is `HttpOnly; SameSite=Strict; Path=/api/v1/auth/`. Cookie-authenticated endpoints (`refresh`, `logout`) also require an `X-Refresh` header, which a cross-site form cannot send and a cross-origin `fetch` cannot send without a CORS preflight we do not allow. Replaying an already-rotated refresh token revokes the whole session (token theft detection).
+
+## D-016 Approval steps with no resolvable approver are skipped; an empty chain auto-approves — Accepted
+
+E.g. the top of the org has no manager. Blocking such requests forever is worse than auto-approving; the auto-approval is recorded in the request's action history and the audit log. Companies that want a fallback approver add a role step.
+
+## D-017 Workflow approver lists are resolved at submit / step entry — Accepted
+
+`ApprovalRequest.steps` stores the resolved approver user ids per step. Later org changes (new manager) do not silently re-route in-flight requests; an admin "reassign" action can be added if needed.
+
+## D-018 ESS profile changes go through approval; only a whitelisted set of fields — Accepted
+
+Employees can request changes to personal email, mobile, marital status and blood group (`ProfileChangeRequest.EDITABLE_FIELDS`). Statutory identifiers and bank details are changed by HR (and, from Phase 7, via a helpdesk ticket), because they drive payroll and compliance outputs.
+
+## D-019 Tenant-scoped viewsets never declare a class-level `queryset` — Accepted
+
+A class attribute like `queryset = Branch.objects.all()` is evaluated once, at import time, under whatever tenant context was active then, freezing the filter. `AuditedModelViewSet` raises `TypeError` if a subclass sets one; viewsets declare `model` and build querysets per request. (Found during Phase 1 testing.)
+
+## D-020 UI kit: shadcn-style components written in-repo — Accepted
+
+`src/components/ui` holds small Tailwind components in the shadcn/ui style (copied source, no runtime dependency). Native `<dialog>` and `<select>` cover Phase 1; Radix-based shadcn primitives (combobox, date picker, dropdown menu) are added through the shadcn CLI when a screen needs them.
+
+## D-021 Employees import: lookups by code, managers must precede reports — Accepted
+
+Branch/department/grade/cost-centre are matched by code and designation by name; unknown values fail the row rather than creating masters silently. Managers are matched by employee code and must exist or appear in an earlier row. Each row runs in its own savepoint, so good rows are kept and failed rows go to a downloadable error workbook.

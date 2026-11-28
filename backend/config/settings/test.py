@@ -24,3 +24,4 @@ REST_FRAMEWORK = {
     **REST_FRAMEWORK,
     "DEFAULT_THROTTLE_RATES": {"login": "1000/min", "anon": "1000/min"},
 }
+ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]

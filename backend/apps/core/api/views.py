@@ -452,7 +452,12 @@ class UserAccessViewSet(CompanyContextMixin, viewsets.ReadOnlyModelViewSet):
         def get_roles(self, obj: User) -> list[dict[str, Any]]:
             company = self.context["request"].company
             return [
-                {"public_id": str(a.public_id), "role": a.role.code, "scope": a.scope}
+                {
+                    "public_id": str(a.public_id),
+                    "role": a.role.code,
+                    "role_name": a.role.name,
+                    "scope": a.scope,
+                }
                 for a in obj.role_assignments.all()
                 if a.company_id == company.pk
             ]

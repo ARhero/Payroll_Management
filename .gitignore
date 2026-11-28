@@ -26,3 +26,6 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# local preview config (runs the API with test settings against a local DB)
+.claude/launch.json

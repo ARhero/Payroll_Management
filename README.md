@@ -23,6 +23,12 @@ docker compose up --build
 | Mailpit | http://localhost:8025 |
 | MinIO console | http://localhost:9001 (minioadmin / minioadmin) |
 
+Load demo data (prints a login for every role):
+
+```
+docker compose exec api uv run python manage.py seed_demo
+```
+
 Optional overrides: copy `.env.example` to `.env`.
 
 ## Run without Docker

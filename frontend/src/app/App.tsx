@@ -1,48 +1,166 @@
-import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-import { apiGet } from '@/lib/api';
+import { Spinner } from '@/components/ui';
+import { AccessPage, AuditPage, NotificationsPage } from '@/features/admin/AdminPages';
+import { ApprovalsPage } from '@/features/approvals/ApprovalsPage';
+import { ForgotPasswordPage, LoginPage, ResetPasswordPage } from '@/features/auth/LoginPage';
+import { EmployeeCreatePage } from '@/features/employees/EmployeeCreatePage';
+import { EmployeeDetailPage } from '@/features/employees/EmployeeDetailPage';
+import { EmployeeListPage } from '@/features/employees/EmployeeListPage';
+import { MyProfilePage } from '@/features/ess/MyProfilePage';
+import { HomePage } from '@/features/home/HomePage';
+import { ImportsPage } from '@/features/imports/ImportsPage';
+import { OrgChartPage } from '@/features/org/OrgChartPage';
+import { OrgMastersPage } from '@/features/org/OrgMastersPage';
+import { SecurityPage } from '@/features/settings/SecurityPage';
+import { ApiError } from '@/lib/api';
 
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
-});
+import { AuthProvider, useAuth } from './auth';
+import { Layout } from './Layout';
 
-type Health = { status: string; database: string };
+export function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
+        refetchOnWindowFocus: false,
+        staleTime: 30_000,
+      },
+    },
+  });
+}
 
-function HomePage() {
-  const health = useQuery({ queryKey: ['health'], queryFn: () => apiGet<Health>('/health/') });
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { status } = useAuth();
+  const location = useLocation();
+  if (status === 'loading') return <Spinner label="Signing you in" />;
+  if (status === 'anonymous')
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  return <>{children}</>;
+}
 
-  return (
-    <main className="mx-auto max-w-2xl px-4 py-12">
-      <h1 className="text-2xl font-semibold">Payrolls</h1>
-      <p className="mt-2 text-slate-600">
-        HRMS, Payroll, Compliance and Employee Self-Service. Phase 0 scaffold.
-      </p>
-      <section aria-label="System status" className="mt-8 rounded-lg border border-slate-200 p-4">
-        <h2 className="font-medium">API status</h2>
-        <p className="mt-1 text-sm" role="status">
-          {health.isPending && 'Checking…'}
-          {health.isError && 'API unreachable'}
-          {health.data && `API ${health.data.status}, database ${health.data.database}`}
+function RequirePermission({
+  code,
+  scope,
+  children,
+}: {
+  code: string;
+  scope?: string;
+  children: ReactNode;
+}) {
+  const { can } = useAuth();
+  if (!can(code, scope)) {
+    return (
+      <div className="rounded-lg border border-slate-200 bg-white p-8 text-center">
+        <p className="font-medium">You don’t have access to this page.</p>
+        <p className="mt-1 text-sm text-slate-500">
+          Ask your HR or company admin if you think you should.
         </p>
-      </section>
-    </main>
-  );
+      </div>
+    );
+  }
+  return <>{children}</>;
 }
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route
+        element={
+          <RequireAuth>
+            <Layout />
+          </RequireAuth>
+        }
+      >
+        <Route index element={<HomePage />} />
+        <Route path="me/profile" element={<MyProfilePage />} />
+        <Route path="approvals" element={<ApprovalsPage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="settings/security" element={<SecurityPage />} />
+        <Route
+          path="org-chart"
+          element={
+            <RequirePermission code="org_chart.view">
+              <OrgChartPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/employees"
+          element={
+            <RequirePermission code="employee.view" scope="team">
+              <EmployeeListPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/employees/new"
+          element={
+            <RequirePermission code="employee.create">
+              <EmployeeCreatePage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/employees/:id"
+          element={
+            <RequirePermission code="employee.view">
+              <EmployeeDetailPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/org"
+          element={
+            <RequirePermission code="org.edit">
+              <OrgMastersPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/imports"
+          element={
+            <RequirePermission code="import.create">
+              <ImportsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/access"
+          element={
+            <RequirePermission code="user.view">
+              <AccessPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/audit"
+          element={
+            <RequirePermission code="audit.view">
+              <AuditPage />
+            </RequirePermission>
+          }
+        />
+        <Route path="*" element={<p className="text-slate-600">Page not found.</p>} />
+      </Route>
     </Routes>
   );
 }
+
+const queryClient = makeQueryClient();
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <AppRoutes />
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   );

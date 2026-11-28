@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDate, formatFY, formatINR, formatINRCompact } from './format';
+import { formatDate, formatDateTime, formatFY, formatINR, formatINRCompact } from './format';
 
 describe('formatINR', () => {
   it('uses lakh/crore grouping', () => {
@@ -43,5 +43,12 @@ describe('formatFY', () => {
   it('labels financial years', () => {
     expect(formatFY(2026)).toBe('FY 2026-27');
     expect(formatFY(2099)).toBe('FY 2099-00');
+  });
+});
+
+describe('formatDateTime', () => {
+  it('shows IST date and 24-hour time', () => {
+    expect(formatDateTime('2026-03-31T20:05:00Z')).toBe('01-04-2026 01:35');
+    expect(formatDateTime(null)).toBe('—');
   });
 });

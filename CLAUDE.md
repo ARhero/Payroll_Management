@@ -15,7 +15,8 @@ Multi-tenant HRMS + Payroll + Statutory Compliance + ESS platform for Indian emp
 6. **Locked is locked.** Locked payroll runs and attendance periods are never edited; corrections are reversal / off-cycle runs.
 7. **Audit.** All create/update/delete of HR, payroll and compliance data go through services that write `AuditLog`. Viewing unmasked PII writes an audit row.
 8. **PII** (PAN, Aadhaar, bank a/c, UAN, ESI IP) uses encrypted fields + blind index, and is masked in API responses unless the caller has `view_sensitive`.
-9. Ambiguity → choose the sensible option, record it in `docs/DECISIONS.md` (next D-number), continue. Stop and ask only for hard-to-reverse decisions.
+9. **No class-level `queryset` on tenant-scoped viewsets**: it freezes the tenant filter at import time (D-019). Declare `model` and build querysets in `get_queryset`.
+10. Ambiguity → choose the sensible option, record it in `docs/DECISIONS.md` (next D-number), continue. Stop and ask only for hard-to-reverse decisions.
 
 ## Backend layout (per app)
 
@@ -39,7 +40,8 @@ Backend (from `backend/`):
 ```
 uv sync                               # install deps
 uv run python manage.py runserver     # dev server (needs Postgres; or use docker compose)
-uv run pytest                         # tests
+uv run pytest                         # tests (need PostgreSQL at DATABASE_URL; see config/settings/test.py)
+uv run python manage.py seed_demo     # demo organisation + logins
 uv run ruff check . && uv run black --check . && uv run mypy . && uv run lint-imports
 ```
 
@@ -53,6 +55,8 @@ npm run lint && npm run typecheck
 ```
 
 Everything: `docker compose up --build` from the repo root (see README).
+
+After changing API serializers: `npm run api:schema && npm run api:types` (in `frontend/`) and commit `openapi.yaml` + `src/lib/api-types.ts`.
 
 ## Style
 

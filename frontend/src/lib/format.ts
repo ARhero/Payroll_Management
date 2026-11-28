@@ -63,6 +63,24 @@ export function formatDate(value: string | Date | null | undefined) {
   return `${get('day')}-${get('month')}-${get('year')}`;
 }
 
+/** Timestamp → DD-MM-YYYY HH:mm in Asia/Kolkata (24-hour). */
+export function formatDateTime(value: string | Date | null | undefined) {
+  if (!value) return '—';
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return '—';
+  const parts = new Intl.DateTimeFormat('en-IN', {
+    timeZone: TIME_ZONE,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  return `${get('day')}-${get('month')}-${get('year')} ${get('hour')}:${get('minute')}`;
+}
+
 /** Financial year label for a fy_start_year: 2026 → "FY 2026-27". */
 export function formatFY(fyStartYear: number) {
   return `FY ${fyStartYear}-${String((fyStartYear + 1) % 100).padStart(2, '0')}`;

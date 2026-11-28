@@ -147,7 +147,9 @@ erDiagram
     }
 ```
 
-Also in `core`: `ImportJob` (template, file, status, row counts, error report file), `FileObject` (storage key, mime, size, sha256, owner), `NotificationTemplate`, `DeviceApiKey` (biometric devices).
+Also in `core`: `ImportJob` (kind, file, status, row counts, first 200 row errors, error-report file) and `UserSession` (one per refresh-token family). Planned: per-tenant `NotificationTemplate` overrides, `DeviceApiKey` (biometric devices, Phase 2).
+
+As built in Phase 1: `ApprovalRequest` stores the resolved chain in `steps` (JSON: sequence, approver type, approver user ids, SLA) plus `current_approver_ids`, and points at its subject through a content type + object id (D-017). Uploaded documents use a `FileField` on `EmployeeDocument` directly rather than a separate `FileObject` table.
 
 ---
 
@@ -310,7 +312,9 @@ erDiagram
     }
 ```
 
-`EMPLOYEE.branch_id` etc. are a denormalised copy of the open `JOB_HISTORY` row for fast filtering; services keep them in sync, a nightly check verifies it.
+`EMPLOYEE.branch_id` etc. are a denormalised copy of the current `JOB_HISTORY` row for fast filtering; services keep them in sync and an hourly Celery beat job applies future-dated rows when their date arrives. `effective_to` is inclusive; overlaps are rejected by a trigger (D-014).
+
+`PROFILE_CHANGE_REQUEST` (employee, changes JSON, previous JSON, reason, status) holds ESS-proposed changes until approved (D-018).
 
 **Transfer module**: a `TransferRequest` (from/to branch, department, manager, effective date, workflow) that, on approval and on the effective date, closes the current `JOB_HISTORY` row and opens a new one. A state change of branch also changes PT/LWF jurisdiction from the effective date.
 
