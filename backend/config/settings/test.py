@@ -2,7 +2,7 @@
 
 import os
 
-os.environ.setdefault("DJANGO_SECRET_KEY", "test-only-not-secret")
+os.environ.setdefault("DJANGO_SECRET_KEY", "test-only-not-secret-but-long-enough-for-hs256")
 os.environ.setdefault("DATABASE_URL", "postgres://payrolls:payrolls@localhost:5432/payrolls")
 
 from .base import *
@@ -19,3 +19,8 @@ STORAGES = {
 }
 FIELD_ENCRYPTION_KEYS = ["VGVzdEtleVRlc3RLZXlUZXN0S2V5VGVzdEtleTEyMzQ="]
 BLIND_INDEX_KEY = "test-blind-index-key"
+AUTH_COOKIE_SECURE = False
+REST_FRAMEWORK = {
+    **REST_FRAMEWORK,
+    "DEFAULT_THROTTLE_RATES": {"login": "1000/min", "anon": "1000/min"},
+}

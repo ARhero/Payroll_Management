@@ -59,11 +59,14 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "C4", "SIM", "RUF", "PT", "D
 ignore = [
     "E501",   # black owns line length
     "RUF012", # Django Meta / DRF class attributes
+    "DJ008",  # __str__ on every model is noise for link tables
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["S101", "S105", "S106"]
-"conftest.py" = ["S101"]
+"**/tests/**" = ["S101", "S105", "S106", "PT018"]
+"conftest.py" = ["S101", "S105"]
+# demo data builder: the nested `make` helper is called within the loop iteration it closes over
+"apps/core/management/commands/seed_demo.py" = ["B023", "S311"]
 "config/settings/*.py" = ["F405", "F403"]
 
 [tool.ruff.lint.isort]
@@ -85,8 +88,18 @@ module = ["apps.*.engine.*", "apps.core.money"]
 disallow_untyped_defs = true
 disallow_any_generics = true
 
+# HTTP layer: DRF's Request.user is typed User | AnonymousUser and our request.company /
+# request.perms attributes are dynamic; permission classes guarantee them at runtime.
 [[tool.mypy.overrides]]
-module = ["environ.*", "celery.*", "factory.*", "weasyprint.*", "storages.*", "django_otp.*", "django_celery_beat.*"]
+module = ["apps.*.api", "apps.*.api.*", "apps.core.views"]
+disable_error_code = ["union-attr", "misc", "attr-defined", "arg-type"]
+
+[[tool.mypy.overrides]]
+module = ["conftest", "apps.*.tests.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["environ.*", "openpyxl.*", "celery.*", "factory.*", "weasyprint.*", "storages.*", "django_otp.*", "django_celery_beat.*"]
 ignore_missing_imports = true
 
 [tool.django-stubs]

@@ -1,0 +1,6710 @@
+openapi: 3.0.3
+info:
+  title: Payrolls API
+  version: 1.0.0
+  description: HRMS, Payroll, Statutory Compliance and ESS API (India).
+paths:
+  /api/v1/approvals/:
+    get:
+      operationId: approvals_list
+      description: |-
+        `?box=inbox` (default): waiting for me. `?box=mine`: submitted by me.
+        `?box=all`: everything in the company (needs approval.view).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - approvals
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedApprovalRequestList'
+          description: ''
+  /api/v1/approvals/{public_id}/:
+    get:
+      operationId: approvals_retrieve
+      description: |-
+        `?box=inbox` (default): waiting for me. `?box=mine`: submitted by me.
+        `?box=all`: everything in the company (needs approval.view).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - approvals
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRequest'
+          description: ''
+  /api/v1/approvals/{public_id}/act/:
+    post:
+      operationId: approvals_act_create
+      description: |-
+        `?box=inbox` (default): waiting for me. `?box=mine`: submitted by me.
+        `?box=all`: everything in the company (needs approval.view).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - approvals
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecisionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecisionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecisionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRequest'
+          description: ''
+  /api/v1/approvals/{public_id}/cancel/:
+    post:
+      operationId: approvals_cancel_create
+      description: |-
+        `?box=inbox` (default): waiting for me. `?box=mine`: submitted by me.
+        `?box=all`: everything in the company (needs approval.view).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - approvals
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRequest'
+          description: ''
+  /api/v1/audit-logs/:
+    get:
+      operationId: audit_logs_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+      - in: query
+        name: actor
+        schema:
+          type: string
+        description: actor email
+      - in: query
+        name: object_id
+        schema:
+          type: string
+      - in: query
+        name: object_type
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - audit-logs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/audit-logs/{id}/:
+    get:
+      operationId: audit_logs_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this audit log.
+        required: true
+      tags:
+      - audit-logs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/password/change/:
+    post:
+      operationId: auth_password_change_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/password/reset/:
+    post:
+      operationId: auth_password_reset_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          description: No response body
+  /api/v1/auth/password/reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+          description: ''
+  /api/v1/auth/sessions/:
+    get:
+      operationId: auth_sessions_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/auth/sessions/{public_id}/:
+    delete:
+      operationId: auth_sessions_destroy
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/totp/confirm/:
+    post:
+      operationId: auth_totp_confirm_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TotpCodeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TotpCodeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TotpCodeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/totp/disable/:
+    post:
+      operationId: auth_totp_disable_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TotpDisableRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TotpDisableRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TotpDisableRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/totp/setup/:
+    post:
+      operationId: auth_totp_setup_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/branches/:
+    get:
+      operationId: branches_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - branches
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBranchList'
+          description: ''
+    post:
+      operationId: branches_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - branches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+  /api/v1/branches/{public_id}/:
+    get:
+      operationId: branches_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+    put:
+      operationId: branches_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+    patch:
+      operationId: branches_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+    delete:
+      operationId: branches_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/companies/:
+    get:
+      operationId: companies_list
+      description: Companies of the organisation that the user can access. Company
+        Admins edit theirs.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - companies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCompanyList'
+          description: ''
+  /api/v1/companies/{public_id}/:
+    get:
+      operationId: companies_retrieve
+      description: Companies of the organisation that the user can access. Company
+        Admins edit theirs.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - companies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+    put:
+      operationId: companies_update
+      description: Companies of the organisation that the user can access. Company
+        Admins edit theirs.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - companies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompanyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompanyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+    patch:
+      operationId: companies_partial_update
+      description: Companies of the organisation that the user can access. Company
+        Admins edit theirs.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - companies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCompanyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCompanyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCompanyRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+  /api/v1/cost-centres/:
+    get:
+      operationId: cost_centres_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - cost-centres
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCostCentreList'
+          description: ''
+    post:
+      operationId: cost_centres_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - cost-centres
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCentre'
+          description: ''
+  /api/v1/cost-centres/{public_id}/:
+    get:
+      operationId: cost_centres_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - cost-centres
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCentre'
+          description: ''
+    put:
+      operationId: cost_centres_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - cost-centres
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CostCentreRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCentre'
+          description: ''
+    patch:
+      operationId: cost_centres_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - cost-centres
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCostCentreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCostCentreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCostCentreRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostCentre'
+          description: ''
+    delete:
+      operationId: cost_centres_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - cost-centres
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/departments/:
+    get:
+      operationId: departments_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - departments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDepartmentList'
+          description: ''
+    post:
+      operationId: departments_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - departments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+  /api/v1/departments/{public_id}/:
+    get:
+      operationId: departments_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - departments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+    put:
+      operationId: departments_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - departments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DepartmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+    patch:
+      operationId: departments_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - departments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+    delete:
+      operationId: departments_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - departments
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/designations/:
+    get:
+      operationId: designations_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - designations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDesignationList'
+          description: ''
+    post:
+      operationId: designations_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - designations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Designation'
+          description: ''
+  /api/v1/designations/{public_id}/:
+    get:
+      operationId: designations_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - designations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Designation'
+          description: ''
+    put:
+      operationId: designations_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - designations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DesignationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Designation'
+          description: ''
+    patch:
+      operationId: designations_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - designations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDesignationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDesignationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDesignationRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Designation'
+          description: ''
+    delete:
+      operationId: designations_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - designations
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/:
+    get:
+      operationId: employees_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: branch
+        schema:
+          type: string
+      - in: query
+        name: department
+        schema:
+          type: string
+      - in: query
+        name: designation
+        schema:
+          type: string
+      - in: query
+        name: ordering
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: reporting_manager
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: comma-separated
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEmployeeListList'
+          description: ''
+    post:
+      operationId: employees_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{employee_id}/addresses/:
+    get:
+      operationId: employees_addresses_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Address'
+          description: ''
+    post:
+      operationId: employees_addresses_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+  /api/v1/employees/{employee_id}/addresses/{public_id}/:
+    get:
+      operationId: employees_addresses_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    put:
+      operationId: employees_addresses_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    patch:
+      operationId: employees_addresses_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAddressRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+          description: ''
+    delete:
+      operationId: employees_addresses_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/bank-accounts/:
+    get:
+      operationId: employees_bank_accounts_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BankAccount'
+          description: ''
+    post:
+      operationId: employees_bank_accounts_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccount'
+          description: ''
+  /api/v1/employees/{employee_id}/bank-accounts/{public_id}/:
+    get:
+      operationId: employees_bank_accounts_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccount'
+          description: ''
+    put:
+      operationId: employees_bank_accounts_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BankAccountRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccount'
+          description: ''
+    patch:
+      operationId: employees_bank_accounts_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBankAccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBankAccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBankAccountRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankAccount'
+          description: ''
+    delete:
+      operationId: employees_bank_accounts_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/documents/:
+    get:
+      operationId: employees_documents_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+          description: ''
+    post:
+      operationId: employees_documents_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DocumentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/employees/{employee_id}/documents/{public_id}/:
+    get:
+      operationId: employees_documents_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+    patch:
+      operationId: employees_documents_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDocumentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDocumentRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDocumentRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+    delete:
+      operationId: employees_documents_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/documents/{public_id}/download/:
+    get:
+      operationId: employees_documents_download_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocUrl'
+          description: ''
+  /api/v1/employees/{employee_id}/documents/{public_id}/verify/:
+    post:
+      operationId: employees_documents_verify_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyDocRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyDocRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyDocRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/employees/{employee_id}/education/:
+    get:
+      operationId: employees_education_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Education'
+          description: ''
+    post:
+      operationId: employees_education_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Education'
+          description: ''
+  /api/v1/employees/{employee_id}/education/{public_id}/:
+    get:
+      operationId: employees_education_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Education'
+          description: ''
+    put:
+      operationId: employees_education_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Education'
+          description: ''
+    patch:
+      operationId: employees_education_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Education'
+          description: ''
+    delete:
+      operationId: employees_education_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/emergency-contacts/:
+    get:
+      operationId: employees_emergency_contacts_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+    post:
+      operationId: employees_emergency_contacts_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+  /api/v1/employees/{employee_id}/emergency-contacts/{public_id}/:
+    get:
+      operationId: employees_emergency_contacts_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+    put:
+      operationId: employees_emergency_contacts_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+    patch:
+      operationId: employees_emergency_contacts_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+    delete:
+      operationId: employees_emergency_contacts_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/experience/:
+    get:
+      operationId: employees_experience_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Experience'
+          description: ''
+    post:
+      operationId: employees_experience_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experience'
+          description: ''
+  /api/v1/employees/{employee_id}/experience/{public_id}/:
+    get:
+      operationId: employees_experience_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experience'
+          description: ''
+    put:
+      operationId: employees_experience_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experience'
+          description: ''
+    patch:
+      operationId: employees_experience_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExperienceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExperienceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExperienceRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experience'
+          description: ''
+    delete:
+      operationId: employees_experience_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{employee_id}/family/:
+    get:
+      operationId: employees_family_list
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FamilyMember'
+          description: ''
+    post:
+      operationId: employees_family_create
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+          description: ''
+  /api/v1/employees/{employee_id}/family/{public_id}/:
+    get:
+      operationId: employees_family_retrieve
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+          description: ''
+    put:
+      operationId: employees_family_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FamilyMemberRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+          description: ''
+    patch:
+      operationId: employees_family_partial_update
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFamilyMemberRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFamilyMemberRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFamilyMemberRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+          description: ''
+    delete:
+      operationId: employees_family_destroy
+      description: Base for /employees/{employee_id}/<child>/ resources.
+      parameters:
+      - in: path
+        name: employee_id
+        schema:
+          type: string
+          pattern: ^[0-9a-f-]{36}$
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{public_id}/:
+    get:
+      operationId: employees_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+    patch:
+      operationId: employees_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/create-login/:
+    post:
+      operationId: employees_create_login_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateLoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateLoginRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/job-history/:
+    get:
+      operationId: employees_job_history_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedJobHistoryList'
+          description: ''
+    post:
+      operationId: employees_job_history_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobChangeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JobChangeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JobChangeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobHistory'
+          description: ''
+  /api/v1/employees/{public_id}/sensitive/:
+    get:
+      operationId: employees_sensitive_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/grades/:
+    get:
+      operationId: grades_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - grades
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGradeList'
+          description: ''
+    post:
+      operationId: grades_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - grades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grade'
+          description: ''
+  /api/v1/grades/{public_id}/:
+    get:
+      operationId: grades_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - grades
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grade'
+          description: ''
+    put:
+      operationId: grades_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - grades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GradeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grade'
+          description: ''
+    patch:
+      operationId: grades_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - grades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGradeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGradeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGradeRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grade'
+          description: ''
+    delete:
+      operationId: grades_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - grades
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/health/:
+    get:
+      operationId: health_retrieve
+      description: Liveness/readiness probe. Reports whether the database answers.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/imports/:
+    get:
+      operationId: imports_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - imports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedImportJobList'
+          description: ''
+    post:
+      operationId: imports_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - imports
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImportUploadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ImportUploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportJob'
+          description: ''
+  /api/v1/imports/{public_id}/:
+    get:
+      operationId: imports_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - imports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportJob'
+          description: ''
+  /api/v1/imports/{public_id}/error-file/:
+    get:
+      operationId: imports_error_file_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - imports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileUrl'
+          description: ''
+  /api/v1/imports/kinds/:
+    get:
+      operationId: imports_kinds_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - imports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedImportKindList'
+          description: ''
+  /api/v1/imports/templates/{kind}/:
+    get:
+      operationId: imports_templates_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: kind
+        schema:
+          type: string
+          pattern: ^[a-z_]+$
+        required: true
+      tags:
+      - imports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/me/profile/:
+    get:
+      operationId: me_profile_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/profile-changes/:
+    get:
+      operationId: me_profile_changes_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProfileChangeList'
+          description: ''
+    post:
+      operationId: me_profile_changes_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileChangeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProfileChangeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProfileChangeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileChange'
+          description: ''
+  /api/v1/me/profile-changes/{public_id}/cancel/:
+    post:
+      operationId: me_profile_changes_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileChange'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{public_id}/:
+    get:
+      operationId: notifications_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/{public_id}/read/:
+    post:
+      operationId: notifications_read_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/notifications/read-all/:
+    post:
+      operationId: notifications_read_all_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/org-chart/:
+    get:
+      operationId: org_chart_list
+      description: 'Flat node list (the client builds the tree): cheap for thousands
+        of employees.'
+      tags:
+      - org-chart
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrgChartNode'
+          description: ''
+  /api/v1/platform/tenants/:
+    get:
+      operationId: platform_tenants_list
+      description: 'Platform Super Admin: create organisations with their first company
+        and admin.'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - platform
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTenantList'
+          description: ''
+    post:
+      operationId: platform_tenants_create
+      description: 'Platform Super Admin: create organisations with their first company
+        and admin.'
+      tags:
+      - platform
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TenantRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TenantRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TenantRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+          description: ''
+  /api/v1/platform/tenants/{public_id}/:
+    get:
+      operationId: platform_tenants_retrieve
+      description: 'Platform Super Admin: create organisations with their first company
+        and admin.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - platform
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+          description: ''
+    patch:
+      operationId: platform_tenants_partial_update
+      description: 'Platform Super Admin: create organisations with their first company
+        and admin.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - platform
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+          description: ''
+  /api/v1/role-assignments/:
+    get:
+      operationId: role_assignments_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - role-assignments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRoleAssignmentList'
+          description: ''
+    post:
+      operationId: role_assignments_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - role-assignments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleAssignmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoleAssignmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoleAssignmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignment'
+          description: ''
+  /api/v1/role-assignments/{public_id}/:
+    delete:
+      operationId: role_assignments_destroy
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - role-assignments
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/roles/:
+    get:
+      operationId: roles_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - roles
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRoleList'
+          description: ''
+  /api/v1/roles/{code}/:
+    get:
+      operationId: roles_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      tags:
+      - roles
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/states/:
+    get:
+      operationId: states_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - states
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/State'
+          description: ''
+  /api/v1/states/{code}/:
+    get:
+      operationId: states_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        description: A unique value identifying this state.
+        required: true
+      tags:
+      - states
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/State'
+          description: ''
+  /api/v1/users/:
+    get:
+      operationId: users_list
+      description: Users of this organisation who hold any role in the active company.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Paginated_SList'
+          description: ''
+  /api/v1/users/{public_id}/:
+    get:
+      operationId: users_retrieve
+      description: Users of this organisation who hold any role in the active company.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_S'
+          description: ''
+  /api/v1/users/{public_id}/send-password-reset/:
+    post:
+      operationId: users_send_password_reset_create
+      description: Users of this organisation who hold any role in the active company.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          description: No response body
+  /api/v1/workflows/:
+    get:
+      operationId: workflows_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - workflows
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedApprovalWorkflowList'
+          description: ''
+    post:
+      operationId: workflows_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalWorkflow'
+          description: ''
+  /api/v1/workflows/{public_id}/:
+    get:
+      operationId: workflows_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalWorkflow'
+          description: ''
+    put:
+      operationId: workflows_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApprovalWorkflowRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalWorkflow'
+          description: ''
+    patch:
+      operationId: workflows_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedApprovalWorkflowRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedApprovalWorkflowRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedApprovalWorkflowRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalWorkflow'
+          description: ''
+    delete:
+      operationId: workflows_destroy
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Address:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        line1:
+          type: string
+          maxLength: 200
+        line2:
+          type: string
+          maxLength: 200
+        city:
+          type: string
+          maxLength: 80
+        state:
+          type: string
+        pincode:
+          type: string
+          maxLength: 6
+      required:
+      - city
+      - kind
+      - line1
+      - pincode
+      - public_id
+      - state
+    AddressRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        line1:
+          type: string
+          minLength: 1
+          maxLength: 200
+        line2:
+          type: string
+          maxLength: 200
+        city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        state:
+          type: string
+          minLength: 1
+        pincode:
+          type: string
+          minLength: 1
+          maxLength: 6
+      required:
+      - city
+      - kind
+      - line1
+      - pincode
+      - state
+    ApprovalAction:
+      type: object
+      properties:
+        step_index:
+          type: integer
+        actor:
+          type: string
+        actor_name:
+          type: string
+        action:
+          type: string
+        comment:
+          type: string
+        acted_at:
+          type: string
+          format: date-time
+      required:
+      - acted_at
+      - action
+      - actor
+      - actor_name
+      - comment
+      - step_index
+    ApprovalDecisionRequest:
+      type: object
+      properties:
+        decision:
+          $ref: '#/components/schemas/DecisionEnum'
+        comment:
+          type: string
+          default: ''
+      required:
+      - decision
+    ApprovalRequest:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        module:
+          type: string
+          maxLength: 40
+        title:
+          type: string
+          maxLength: 200
+        status:
+          $ref: '#/components/schemas/StatusB39Enum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        requester_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        current_step:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        steps: {}
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalAction'
+          readOnly: true
+        can_act:
+          type: boolean
+          readOnly: true
+        object_summary:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+      required:
+      - actions
+      - can_act
+      - created_at
+      - module
+      - object_summary
+      - public_id
+      - requester_name
+      - title
+    ApprovalStep:
+      type: object
+      properties:
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        approver_type:
+          $ref: '#/components/schemas/ApproverTypeEnum'
+        role:
+          type: string
+          nullable: true
+        user:
+          type: string
+          format: uuid
+          nullable: true
+        sla_hours:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+      required:
+      - approver_type
+      - sequence
+    ApprovalStepRequest:
+      type: object
+      properties:
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        approver_type:
+          $ref: '#/components/schemas/ApproverTypeEnum'
+        role:
+          type: string
+          minLength: 1
+          nullable: true
+        user:
+          type: string
+          format: uuid
+          nullable: true
+        sla_hours:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+      required:
+      - approver_type
+      - sequence
+    ApprovalWorkflow:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        module:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 100
+        min_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_active:
+          type: boolean
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalStep'
+      required:
+      - module
+      - name
+      - public_id
+      - steps
+    ApprovalWorkflowRequest:
+      type: object
+      properties:
+        module:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        min_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_active:
+          type: boolean
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalStepRequest'
+      required:
+      - module
+      - name
+      - steps
+    ApproverTypeEnum:
+      enum:
+      - reporting_manager
+      - skip_level_manager
+      - role
+      - user
+      type: string
+      description: |-
+        * `reporting_manager` - Reporting Manager
+        * `skip_level_manager` - Skip Level Manager
+        * `role` - Role
+        * `user` - User
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        at:
+          type: string
+          format: date-time
+          readOnly: true
+        actor_email:
+          type: string
+        action:
+          type: string
+          maxLength: 40
+        object_type:
+          type: string
+          maxLength: 100
+        object_id:
+          type: string
+          maxLength: 64
+        object_repr:
+          type: string
+          maxLength: 200
+        before:
+          nullable: true
+        after:
+          nullable: true
+        ip:
+          type: string
+          nullable: true
+        request_id:
+          type: string
+          maxLength: 64
+      required:
+      - action
+      - at
+      - id
+      - object_type
+    BankAccount:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        account_number_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        ifsc:
+          type: string
+          maxLength: 11
+        bank_name:
+          type: string
+          maxLength: 120
+        account_holder_name:
+          type: string
+          maxLength: 150
+        is_primary:
+          type: boolean
+      required:
+      - account_number_masked
+      - ifsc
+      - public_id
+    BankAccountRequest:
+      type: object
+      properties:
+        account_number:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 20
+        ifsc:
+          type: string
+          minLength: 1
+          maxLength: 11
+        bank_name:
+          type: string
+          maxLength: 120
+        account_holder_name:
+          type: string
+          maxLength: 150
+        is_primary:
+          type: boolean
+      required:
+      - account_number
+      - ifsc
+    BlankEnum:
+      enum:
+      - ''
+    Branch:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        code:
+          type: string
+          maxLength: 20
+        state:
+          type: string
+        state_name:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          maxLength: 80
+        address: {}
+        pt_registration:
+          type: string
+          maxLength: 40
+        esi_sub_code:
+          type: string
+          maxLength: 40
+        is_esi_covered:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - public_id
+      - state
+      - state_name
+    BranchRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        state:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          maxLength: 80
+        address: {}
+        pt_registration:
+          type: string
+          maxLength: 40
+        esi_sub_code:
+          type: string
+          maxLength: 40
+        is_esi_covered:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - state
+    Company:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        legal_name:
+          type: string
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 60
+        pan_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        tan:
+          type: string
+          maxLength: 10
+        cin:
+          type: string
+          maxLength: 21
+        gstin:
+          type: string
+          maxLength: 15
+        pf_establishment_code:
+          type: string
+          maxLength: 30
+        esi_employer_code:
+          type: string
+          maxLength: 30
+        registered_address: {}
+        state:
+          type: string
+          nullable: true
+        employee_code_prefix:
+          type: string
+          maxLength: 10
+        is_active:
+          type: boolean
+      required:
+      - legal_name
+      - pan_masked
+      - public_id
+    CompanyRequest:
+      type: object
+      properties:
+        legal_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 60
+        pan:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        tan:
+          type: string
+          maxLength: 10
+        cin:
+          type: string
+          maxLength: 21
+        gstin:
+          type: string
+          maxLength: 15
+        pf_establishment_code:
+          type: string
+          maxLength: 30
+        esi_employer_code:
+          type: string
+          maxLength: 30
+        registered_address: {}
+        state:
+          type: string
+          minLength: 1
+          nullable: true
+        employee_code_prefix:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+      required:
+      - legal_name
+    CostCentre:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 120
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - public_id
+    CostCentreRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    CreateLoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        send_invite:
+          type: boolean
+          default: true
+      required:
+      - email
+    DecisionEnum:
+      enum:
+      - approve
+      - reject
+      type: string
+      description: |-
+        * `approve` - approve
+        * `reject` - reject
+    Department:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        code:
+          type: string
+          maxLength: 20
+        parent:
+          type: string
+          format: uuid
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - public_id
+    DepartmentRequest:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        parent:
+          type: string
+          format: uuid
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    Designation:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        is_active:
+          type: boolean
+      required:
+      - name
+      - public_id
+    DesignationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_active:
+          type: boolean
+      required:
+      - name
+    DocTypeEnum:
+      enum:
+      - pan
+      - aadhaar
+      - passport
+      - photo
+      - resume
+      - education
+      - experience
+      - offer_letter
+      - appointment_letter
+      - bank_proof
+      - other
+      type: string
+      description: |-
+        * `pan` - Pan
+        * `aadhaar` - Aadhaar
+        * `passport` - Passport
+        * `photo` - Photo
+        * `resume` - Resume
+        * `education` - Education
+        * `experience` - Experience
+        * `offer_letter` - Offer Letter
+        * `appointment_letter` - Appointment Letter
+        * `bank_proof` - Bank Proof
+        * `other` - Other
+    DocUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    Document:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        doc_type:
+          $ref: '#/components/schemas/DocTypeEnum'
+        title:
+          type: string
+          maxLength: 150
+        original_name:
+          type: string
+          readOnly: true
+        content_type:
+          type: string
+          readOnly: true
+        size_bytes:
+          type: integer
+          readOnly: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        verification_status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationStatusEnum'
+          readOnly: true
+        visible_to_employee:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content_type
+      - created_at
+      - doc_type
+      - original_name
+      - public_id
+      - size_bytes
+      - title
+      - verification_status
+    DocumentRequest:
+      type: object
+      properties:
+        doc_type:
+          $ref: '#/components/schemas/DocTypeEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        file:
+          type: string
+          format: binary
+          writeOnly: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        visible_to_employee:
+          type: boolean
+      required:
+      - doc_type
+      - file
+      - title
+    Education:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        qualification:
+          type: string
+          maxLength: 120
+        institution:
+          type: string
+          maxLength: 200
+        year_of_passing:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        score:
+          type: string
+          maxLength: 20
+      required:
+      - institution
+      - public_id
+      - qualification
+    EducationRequest:
+      type: object
+      properties:
+        qualification:
+          type: string
+          minLength: 1
+          maxLength: 120
+        institution:
+          type: string
+          minLength: 1
+          maxLength: 200
+        year_of_passing:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        score:
+          type: string
+          maxLength: 20
+      required:
+      - institution
+      - qualification
+    EmergencyContact:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        relation:
+          type: string
+          maxLength: 40
+        phone:
+          type: string
+          maxLength: 15
+      required:
+      - name
+      - phone
+      - public_id
+      - relation
+    EmergencyContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        relation:
+          type: string
+          minLength: 1
+          maxLength: 40
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 15
+      required:
+      - name
+      - phone
+      - relation
+    EmployeeDetail:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_code:
+          type: string
+          maxLength: 30
+        full_name:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        work_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        mobile:
+          type: string
+          maxLength: 15
+        status:
+          $ref: '#/components/schemas/StatusA68Enum'
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        date_of_joining:
+          type: string
+          format: date
+        branch:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        department:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        designation:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        reporting_manager:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        has_login:
+          type: boolean
+          readOnly: true
+        middle_name:
+          type: string
+          maxLength: 80
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        marital_status:
+          type: string
+          maxLength: 20
+        blood_group:
+          type: string
+          maxLength: 5
+        nationality:
+          type: string
+          maxLength: 40
+        personal_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        probation_end_date:
+          type: string
+          format: date
+          nullable: true
+        date_of_confirmation:
+          type: string
+          format: date
+          nullable: true
+        date_of_leaving:
+          type: string
+          format: date
+          nullable: true
+        notice_period_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grade:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        cost_centre:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        pan_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        uan_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        esi_ip_number_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        aadhaar_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        tax_regime:
+          $ref: '#/components/schemas/TaxRegimeEnum'
+        is_pf_applicable:
+          type: boolean
+        is_esi_applicable:
+          type: boolean
+        is_pt_applicable:
+          type: boolean
+        is_lwf_applicable:
+          type: boolean
+        is_international_worker:
+          type: boolean
+        is_disabled_person:
+          type: boolean
+        login_email:
+          type: string
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - aadhaar_masked
+      - branch
+      - cost_centre
+      - created_at
+      - date_of_joining
+      - department
+      - designation
+      - employee_code
+      - esi_ip_number_masked
+      - first_name
+      - full_name
+      - gender
+      - grade
+      - has_login
+      - login_email
+      - pan_masked
+      - public_id
+      - reporting_manager
+      - uan_masked
+      - updated_at
+    EmployeeList:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_code:
+          type: string
+          maxLength: 30
+        full_name:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        work_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        mobile:
+          type: string
+          maxLength: 15
+        status:
+          $ref: '#/components/schemas/StatusA68Enum'
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        date_of_joining:
+          type: string
+          format: date
+        branch:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        department:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        designation:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        reporting_manager:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        has_login:
+          type: boolean
+          readOnly: true
+      required:
+      - branch
+      - date_of_joining
+      - department
+      - designation
+      - employee_code
+      - first_name
+      - full_name
+      - has_login
+      - public_id
+      - reporting_manager
+    EmployeeWriteRequest:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        employee_code:
+          type: string
+          maxLength: 30
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        middle_name:
+          type: string
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        marital_status:
+          type: string
+          maxLength: 20
+        blood_group:
+          type: string
+          maxLength: 5
+        nationality:
+          type: string
+          minLength: 1
+          maxLength: 40
+        work_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        personal_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        mobile:
+          type: string
+          maxLength: 15
+        date_of_joining:
+          type: string
+          format: date
+        probation_end_date:
+          type: string
+          format: date
+          nullable: true
+        date_of_confirmation:
+          type: string
+          format: date
+          nullable: true
+        notice_period_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/StatusA68Enum'
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        branch:
+          type: string
+          format: uuid
+        department:
+          type: string
+          format: uuid
+        designation:
+          type: string
+          format: uuid
+        grade:
+          type: string
+          format: uuid
+          nullable: true
+        cost_centre:
+          type: string
+          format: uuid
+          nullable: true
+        reporting_manager:
+          type: string
+          format: uuid
+          nullable: true
+        pan:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        aadhaar_last4:
+          type: string
+          maxLength: 4
+        uan:
+          type: string
+          writeOnly: true
+          maxLength: 12
+        esi_ip_number:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        tax_regime:
+          $ref: '#/components/schemas/TaxRegimeEnum'
+        is_pf_applicable:
+          type: boolean
+        is_esi_applicable:
+          type: boolean
+        is_pt_applicable:
+          type: boolean
+        is_lwf_applicable:
+          type: boolean
+        is_international_worker:
+          type: boolean
+        is_disabled_person:
+          type: boolean
+        login_email:
+          writeOnly: true
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        send_invite:
+          type: boolean
+          writeOnly: true
+          default: true
+      required:
+      - branch
+      - date_of_joining
+      - department
+      - designation
+      - first_name
+      - gender
+    EmploymentTypeEnum:
+      enum:
+      - permanent
+      - contract
+      - fixed_term
+      - intern
+      - consultant
+      type: string
+      description: |-
+        * `permanent` - Permanent
+        * `contract` - Contract
+        * `fixed_term` - Fixed Term
+        * `intern` - Intern
+        * `consultant` - Consultant
+    Experience:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employer:
+          type: string
+          maxLength: 200
+        designation:
+          type: string
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - employer
+      - from_date
+      - public_id
+    ExperienceRequest:
+      type: object
+      properties:
+        employer:
+          type: string
+          minLength: 1
+          maxLength: 200
+        designation:
+          type: string
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - employer
+      - from_date
+    FamilyMember:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        relation:
+          type: string
+          maxLength: 40
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          oneOf:
+          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        is_dependent:
+          type: boolean
+      required:
+      - name
+      - public_id
+      - relation
+    FamilyMemberRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        relation:
+          type: string
+          minLength: 1
+          maxLength: 40
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          oneOf:
+          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        is_dependent:
+          type: boolean
+      required:
+      - name
+      - relation
+    FileUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    GenderEnum:
+      enum:
+      - male
+      - female
+      - other
+      type: string
+      description: |-
+        * `male` - Male
+        * `female` - Female
+        * `other` - Other
+    Grade:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        level:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - code
+      - public_id
+    GradeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        level:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - code
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+        database:
+          type: string
+      required:
+      - database
+      - status
+    ImportJob:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          type: string
+          maxLength: 40
+        original_name:
+          type: string
+          maxLength: 200
+        status:
+          $ref: '#/components/schemas/ImportJobStatusEnum'
+        total_rows:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        success_rows:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        error_rows:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        errors: {}
+        message:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        has_error_file:
+          type: boolean
+          readOnly: true
+      required:
+      - created_at
+      - has_error_file
+      - kind
+      - public_id
+    ImportJobStatusEnum:
+      enum:
+      - queued
+      - running
+      - completed
+      - completed_with_errors
+      - failed
+      type: string
+      description: |-
+        * `queued` - Queued
+        * `running` - Running
+        * `completed` - Completed
+        * `completed_with_errors` - Completed With Errors
+        * `failed` - Failed
+    ImportKind:
+      type: object
+      properties:
+        kind:
+          type: string
+        title:
+          type: string
+      required:
+      - kind
+      - title
+    ImportUploadRequest:
+      type: object
+      properties:
+        kind:
+          type: string
+          minLength: 1
+        file:
+          type: string
+          format: binary
+      required:
+      - file
+      - kind
+    JobChangeEventEnum:
+      enum:
+      - transfer
+      - promotion
+      - redesignation
+      - manager_change
+      - confirmation
+      - revision
+      - correction
+      type: string
+      description: |-
+        * `transfer` - Transfer
+        * `promotion` - Promotion
+        * `redesignation` - Redesignation
+        * `manager_change` - Manager Change
+        * `confirmation` - Confirmation
+        * `revision` - Revision
+        * `correction` - Correction
+    JobChangeRequest:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        effective_from:
+          type: string
+          format: date
+        event:
+          $ref: '#/components/schemas/JobChangeEventEnum'
+        branch:
+          type: string
+          format: uuid
+        department:
+          type: string
+          format: uuid
+        designation:
+          type: string
+          format: uuid
+        grade:
+          type: string
+          format: uuid
+          nullable: true
+        cost_centre:
+          type: string
+          format: uuid
+          nullable: true
+        reporting_manager:
+          type: string
+          format: uuid
+          nullable: true
+        remarks:
+          type: string
+          default: ''
+      required:
+      - effective_from
+      - event
+    JobHistory:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        event:
+          $ref: '#/components/schemas/JobHistoryEventEnum'
+        branch:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        department:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        designation:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        grade:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        cost_centre:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        reporting_manager:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        remarks:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - branch
+      - cost_centre
+      - created_at
+      - department
+      - designation
+      - effective_from
+      - event
+      - grade
+      - public_id
+      - reporting_manager
+    JobHistoryEventEnum:
+      enum:
+      - join
+      - transfer
+      - promotion
+      - redesignation
+      - manager_change
+      - confirmation
+      - revision
+      - correction
+      type: string
+      description: |-
+        * `join` - Join
+        * `transfer` - Transfer
+        * `promotion` - Promotion
+        * `redesignation` - Redesignation
+        * `manager_change` - Manager Change
+        * `confirmation` - Confirmation
+        * `revision` - Revision
+        * `correction` - Correction
+    KindEnum:
+      enum:
+      - current
+      - permanent
+      type: string
+      description: |-
+        * `current` - Current
+        * `permanent` - Permanent
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+        otp:
+          type: string
+          maxLength: 10
+      required:
+      - email
+      - password
+    Notification:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        template_code:
+          type: string
+          maxLength: 60
+        title:
+          type: string
+          maxLength: 200
+        body:
+          type: string
+        link:
+          type: string
+          maxLength: 300
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - public_id
+      - template_code
+      - title
+    OrgChartNode:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        manager_id:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+        employee_code:
+          type: string
+        designation:
+          type: string
+        department:
+          type: string
+        branch:
+          type: string
+        direct_reports:
+          type: integer
+      required:
+      - branch
+      - department
+      - designation
+      - direct_reports
+      - employee_code
+      - id
+      - manager_id
+      - name
+    PaginatedApprovalRequestList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalRequest'
+    PaginatedApprovalWorkflowList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalWorkflow'
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
+    PaginatedBranchList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Branch'
+    PaginatedCompanyList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Company'
+    PaginatedCostCentreList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostCentre'
+    PaginatedDepartmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Department'
+    PaginatedDesignationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Designation'
+    PaginatedEmployeeListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeList'
+    PaginatedGradeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Grade'
+    PaginatedImportJobList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImportJob'
+    PaginatedImportKindList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImportKind'
+    PaginatedJobHistoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/JobHistory'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedProfileChangeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProfileChange'
+    PaginatedRoleAssignmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleAssignment'
+    PaginatedRoleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+    PaginatedTenantList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tenant'
+    Paginated_SList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/_S'
+    PasswordChangeRequest:
+      type: object
+      properties:
+        current_password:
+          type: string
+          minLength: 1
+        new_password:
+          type: string
+          minLength: 1
+      required:
+      - current_password
+      - new_password
+    PasswordResetConfirmRequest:
+      type: object
+      properties:
+        uid:
+          type: string
+          minLength: 1
+        token:
+          type: string
+          minLength: 1
+        new_password:
+          type: string
+          minLength: 1
+      required:
+      - new_password
+      - token
+      - uid
+    PasswordResetRequestRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    PatchedAddressRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        line1:
+          type: string
+          minLength: 1
+          maxLength: 200
+        line2:
+          type: string
+          maxLength: 200
+        city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        state:
+          type: string
+          minLength: 1
+        pincode:
+          type: string
+          minLength: 1
+          maxLength: 6
+    PatchedApprovalWorkflowRequest:
+      type: object
+      properties:
+        module:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        min_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_active:
+          type: boolean
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalStepRequest'
+    PatchedBankAccountRequest:
+      type: object
+      properties:
+        account_number:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 20
+        ifsc:
+          type: string
+          minLength: 1
+          maxLength: 11
+        bank_name:
+          type: string
+          maxLength: 120
+        account_holder_name:
+          type: string
+          maxLength: 150
+        is_primary:
+          type: boolean
+    PatchedBranchRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        state:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          maxLength: 80
+        address: {}
+        pt_registration:
+          type: string
+          maxLength: 40
+        esi_sub_code:
+          type: string
+          maxLength: 40
+        is_esi_covered:
+          type: boolean
+        is_active:
+          type: boolean
+    PatchedCompanyRequest:
+      type: object
+      properties:
+        legal_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 60
+        pan:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        tan:
+          type: string
+          maxLength: 10
+        cin:
+          type: string
+          maxLength: 21
+        gstin:
+          type: string
+          maxLength: 15
+        pf_establishment_code:
+          type: string
+          maxLength: 30
+        esi_employer_code:
+          type: string
+          maxLength: 30
+        registered_address: {}
+        state:
+          type: string
+          minLength: 1
+          nullable: true
+        employee_code_prefix:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+    PatchedCostCentreRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_active:
+          type: boolean
+    PatchedDepartmentRequest:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        parent:
+          type: string
+          format: uuid
+          nullable: true
+        is_active:
+          type: boolean
+    PatchedDesignationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_active:
+          type: boolean
+    PatchedDocumentRequest:
+      type: object
+      properties:
+        doc_type:
+          $ref: '#/components/schemas/DocTypeEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        file:
+          type: string
+          format: binary
+          writeOnly: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        visible_to_employee:
+          type: boolean
+    PatchedEducationRequest:
+      type: object
+      properties:
+        qualification:
+          type: string
+          minLength: 1
+          maxLength: 120
+        institution:
+          type: string
+          minLength: 1
+          maxLength: 200
+        year_of_passing:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        score:
+          type: string
+          maxLength: 20
+    PatchedEmergencyContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        relation:
+          type: string
+          minLength: 1
+          maxLength: 40
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 15
+    PatchedEmployeeUpdateRequest:
+      type: object
+      description: Restrict FK choices to the active company (no cross-company references).
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        middle_name:
+          type: string
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          $ref: '#/components/schemas/GenderEnum'
+        marital_status:
+          type: string
+          maxLength: 20
+        blood_group:
+          type: string
+          maxLength: 5
+        nationality:
+          type: string
+          minLength: 1
+          maxLength: 40
+        work_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        personal_email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        mobile:
+          type: string
+          maxLength: 15
+        date_of_joining:
+          type: string
+          format: date
+        probation_end_date:
+          type: string
+          format: date
+          nullable: true
+        date_of_confirmation:
+          type: string
+          format: date
+          nullable: true
+        notice_period_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/StatusA68Enum'
+        employment_type:
+          $ref: '#/components/schemas/EmploymentTypeEnum'
+        pan:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        aadhaar_last4:
+          type: string
+          maxLength: 4
+        uan:
+          type: string
+          writeOnly: true
+          maxLength: 12
+        esi_ip_number:
+          type: string
+          writeOnly: true
+          maxLength: 10
+        tax_regime:
+          $ref: '#/components/schemas/TaxRegimeEnum'
+        is_pf_applicable:
+          type: boolean
+        is_esi_applicable:
+          type: boolean
+        is_pt_applicable:
+          type: boolean
+        is_lwf_applicable:
+          type: boolean
+        is_international_worker:
+          type: boolean
+        is_disabled_person:
+          type: boolean
+    PatchedExperienceRequest:
+      type: object
+      properties:
+        employer:
+          type: string
+          minLength: 1
+          maxLength: 200
+        designation:
+          type: string
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+    PatchedFamilyMemberRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        relation:
+          type: string
+          minLength: 1
+          maxLength: 40
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          oneOf:
+          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        is_dependent:
+          type: boolean
+    PatchedGradeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        level:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
+    PatchedTenantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          $ref: '#/components/schemas/TenantStatusEnum'
+        company_name:
+          type: string
+          writeOnly: true
+          minLength: 1
+        admin_email:
+          type: string
+          format: email
+          writeOnly: true
+          minLength: 1
+        admin_name:
+          type: string
+          writeOnly: true
+          minLength: 1
+    ProfileChange:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        changes: {}
+        previous:
+          readOnly: true
+        reason:
+          type: string
+          maxLength: 300
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusB39Enum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - changes
+      - created_at
+      - previous
+      - public_id
+      - status
+    ProfileChangeRequest:
+      type: object
+      properties:
+        changes: {}
+        reason:
+          type: string
+          maxLength: 300
+      required:
+      - changes
+    Role:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        is_system:
+          type: boolean
+        default_scope:
+          type: string
+          maxLength: 20
+        permissions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - code
+      - name
+      - permissions
+    RoleAssignment:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        user_email:
+          type: string
+          readOnly: true
+        role:
+          type: string
+        scope:
+          $ref: '#/components/schemas/ScopeEnum'
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        department:
+          type: string
+          format: uuid
+          nullable: true
+        valid_from:
+          type: string
+          format: date
+          nullable: true
+        valid_to:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - public_id
+      - role
+      - user
+      - user_email
+    RoleAssignmentRequest:
+      type: object
+      properties:
+        user:
+          type: string
+          format: uuid
+        role:
+          type: string
+          minLength: 1
+        scope:
+          $ref: '#/components/schemas/ScopeEnum'
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        department:
+          type: string
+          format: uuid
+          nullable: true
+        valid_from:
+          type: string
+          format: date
+          nullable: true
+        valid_to:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - role
+      - user
+    ScopeEnum:
+      enum:
+      - company
+      - branch
+      - department
+      - team
+      - own
+      type: string
+      description: |-
+        * `company` - Company
+        * `branch` - Branch
+        * `department` - Department
+        * `team` - Team
+        * `own` - Own
+    Session:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        user_agent:
+          type: string
+          maxLength: 300
+        ip:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_seen_at:
+          type: string
+          format: date-time
+        current:
+          type: boolean
+          readOnly: true
+      required:
+      - created_at
+      - current
+      - public_id
+    State:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 2
+        name:
+          type: string
+          maxLength: 80
+        is_union_territory:
+          type: boolean
+      required:
+      - code
+      - name
+    StatusA68Enum:
+      enum:
+      - active
+      - probation
+      - notice
+      - separated
+      - inactive
+      type: string
+      description: |-
+        * `active` - Active
+        * `probation` - Probation
+        * `notice` - Notice
+        * `separated` - Separated
+        * `inactive` - Inactive
+    StatusB39Enum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `cancelled` - Cancelled
+    TaxRegimeEnum:
+      enum:
+      - old
+      - new
+      type: string
+      description: |-
+        * `old` - Old
+        * `new` - New
+    Tenant:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          $ref: '#/components/schemas/TenantStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        company_count:
+          type: integer
+          readOnly: true
+      required:
+      - company_count
+      - created_at
+      - name
+      - public_id
+      - slug
+    TenantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          $ref: '#/components/schemas/TenantStatusEnum'
+        company_name:
+          type: string
+          writeOnly: true
+          minLength: 1
+        admin_email:
+          type: string
+          format: email
+          writeOnly: true
+          minLength: 1
+        admin_name:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - admin_email
+      - admin_name
+      - company_name
+      - name
+    TenantStatusEnum:
+      enum:
+      - active
+      - suspended
+      type: string
+      description: |-
+        * `active` - Active
+        * `suspended` - Suspended
+    TokenResponse:
+      type: object
+      properties:
+        access:
+          type: string
+      required:
+      - access
+    TotpCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+      required:
+      - code
+    TotpDisableRequest:
+      type: object
+      properties:
+        password:
+          type: string
+          minLength: 1
+        code:
+          type: string
+          minLength: 1
+      required:
+      - code
+      - password
+    UnreadCount:
+      type: object
+      properties:
+        count:
+          type: integer
+      required:
+      - count
+    VerificationStatusEnum:
+      enum:
+      - pending
+      - verified
+      - rejected
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `verified` - Verified
+        * `rejected` - Rejected
+    VerifyDocRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/VerifyDocStatusEnum'
+      required:
+      - status
+    VerifyDocStatusEnum:
+      enum:
+      - verified
+      - rejected
+      type: string
+      description: |-
+        * `verified` - verified
+        * `rejected` - rejected
+    _S:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        full_name:
+          type: string
+          maxLength: 200
+        is_active:
+          type: boolean
+        last_login:
+          type: string
+          format: date-time
+          nullable: true
+        roles:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - email
+      - public_id
+      - roles
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -68,6 +68,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django_otp.middleware.OTPMiddleware",
+    "apps.core.middleware.RequestContextMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -120,6 +121,7 @@ USE_TZ = True
 
 # --------------------------------------------------------------------------- static / files
 STATIC_URL = "static/"
+MEDIA_URL = "/media/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 AWS_ACCESS_KEY_ID = env("S3_ACCESS_KEY", default="")
@@ -140,12 +142,13 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 # --------------------------------------------------------------------------- DRF / API
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "apps.core.authentication.TenantJWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "DEFAULT_PAGINATION_CLASS": "apps.core.api.pagination.StandardPagination",
+    "EXCEPTION_HANDLER": "apps.core.api.base.exception_handler",
     "PAGE_SIZE": 50,
     "COERCE_DECIMAL_TO_STRING": True,
     "DATE_FORMAT": "%Y-%m-%d",
@@ -187,6 +190,12 @@ CELERY_TASK_ROUTES = {
     "apps.core.tasks.send_*": {"queue": "mail"},
 }
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+CELERY_BEAT_SCHEDULE = {
+    "sync-job-assignments": {
+        "task": "apps.employees.tasks.sync_job_assignments",
+        "schedule": 60 * 60,  # hourly; idempotent, applies rows effective today
+    },
+}
 
 CACHES = {
     "default": {
@@ -203,6 +212,17 @@ EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@payrolls.local")
+
+# --------------------------------------------------------------------------- auth policy
+AUTH_MAX_FAILED_LOGINS = env.int("AUTH_MAX_FAILED_LOGINS", default=5)
+AUTH_LOCKOUT_MINUTES = env.int("AUTH_LOCKOUT_MINUTES", default=15)
+AUTH_REFRESH_COOKIE = "pr_refresh"
+AUTH_COOKIE_PATH = "/api/v1/auth/"
+AUTH_COOKIE_SECURE = env.bool("AUTH_COOKIE_SECURE", default=True)
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24  # seconds; also used for new-employee invite links
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
+OTP_TOTP_ISSUER = "Payrolls"
 
 # --------------------------------------------------------------------------- PII encryption
 # Comma-separated Fernet keys; the first encrypts, all decrypt (rotation). See DECISIONS D-005.
