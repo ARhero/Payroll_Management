@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: payrolls
+          POSTGRES_USER: payrolls
+          POSTGRES_PASSWORD: payrolls
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U payrolls" --health-interval 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DATABASE_URL: postgres://payrolls:payrolls@localhost:5432/payrolls
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run black --check .
+      - name: Type check
+        run: uv run mypy .
+      - name: Architecture contracts (pure engines)
+        run: uv run lint-imports
+      - name: Migrations up to date
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Tests
+        run: uv run pytest --cov=apps --cov-report=term-missing
+      - name: Calculation coverage >= 90%
+        run: |
+          uv run pytest -m calc -q --cov=apps.core.money --cov=apps.payroll.engine \
+            --cov=apps.statutory.engine --cov=apps.tax.engine --cov-fail-under=90
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

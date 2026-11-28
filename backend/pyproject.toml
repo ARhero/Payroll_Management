@@ -1,0 +1,127 @@
+[project]
+name = "payrolls-backend"
+version = "0.0.1"
+description = "Multi-tenant HRMS, Payroll and Statutory Compliance platform (India)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "django>=5.2,<6.0",
+    "djangorestframework>=3.16",
+    "djangorestframework-simplejwt>=5.5",
+    "drf-spectacular>=0.28",
+    "django-filter>=25.1",
+    "django-cors-headers>=4.7",
+    "django-environ>=0.12",
+    "django-storages[s3]>=1.14",
+    "django-otp>=1.6",
+    "django-celery-beat>=2.8",
+    "celery[redis]>=5.5",
+    "redis>=5.2",
+    "psycopg[binary]>=3.2",
+    "argon2-cffi>=23.1",
+    "cryptography>=44.0",
+    "weasyprint>=65.0",
+    "openpyxl>=3.1",
+    "pandas>=2.2",
+    "jinja2>=3.1",
+    "gunicorn>=23.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.11",
+    "pytest-cov>=6.1",
+    "factory-boy>=3.3",
+    "ruff>=0.11",
+    "black>=25.1",
+    "mypy>=1.15",
+    "django-stubs[compatible-mypy]>=5.2",
+    "djangorestframework-stubs[compatible-mypy]>=3.16",
+    "import-linter>=2.3",
+    "pre-commit>=4.2",
+]
+
+[tool.uv]
+package = false
+
+# ---------------------------------------------------------------- formatting / lint
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["**/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "C4", "SIM", "RUF", "PT", "DTZ", "T20"]
+ignore = [
+    "E501",   # black owns line length
+    "RUF012", # Django Meta / DRF class attributes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"conftest.py" = ["S101"]
+"config/settings/*.py" = ["F405", "F403"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+# ---------------------------------------------------------------- types
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+strict_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["apps.*.engine.*", "apps.core.money"]
+disallow_untyped_defs = true
+disallow_any_generics = true
+
+[[tool.mypy.overrides]]
+module = ["environ.*", "celery.*", "factory.*", "weasyprint.*", "storages.*", "django_otp.*", "django_celery_beat.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+# ---------------------------------------------------------------- tests
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+    "calc: calculation tests (payroll, tax, statutory); must keep >= 90% coverage",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["apps"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+# ---------------------------------------------------------------- architecture contracts
+[tool.importlinter]
+root_package = "apps"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Calculation engines are pure (no Django, no I/O libraries)"
+type = "forbidden"
+source_modules = ["apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine"]
+forbidden_modules = ["django", "rest_framework", "celery", "redis", "psycopg", "storages", "weasyprint"]
+
+[[tool.importlinter.contracts]]
+name = "Engines only depend on other engines and core.money"
+type = "forbidden"
+source_modules = ["apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine"]
+forbidden_modules = [
+    "apps.core.models", "apps.org", "apps.employees", "apps.attendance", "apps.leave",
+    "apps.payroll.models", "apps.tax.models", "apps.statutory.models", "apps.compliance",
+]

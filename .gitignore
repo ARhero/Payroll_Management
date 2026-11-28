@@ -1,0 +1,28 @@
+# secrets
+.env
+*.env.local
+backend/.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/staticfiles/
+*.sqlite3
+*.db
+
+# node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
