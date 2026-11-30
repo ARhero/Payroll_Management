@@ -37,13 +37,15 @@ import type {
 } from '@/lib/types';
 
 import { EmployeePicker } from './EmployeePicker';
+import { SalaryTab } from '../payroll/SalaryTab';
 import { useMasters } from './hooks';
 
-type Tab = 'overview' | 'job' | 'bank' | 'documents' | 'family';
+type Tab = 'overview' | 'job' | 'salary' | 'bank' | 'documents' | 'family';
 
 export function EmployeeDetailPage() {
   const { id = '' } = useParams();
   const [tab, setTab] = useState<Tab>('overview');
+  const { can } = useAuth();
   const {
     data: emp,
     isLoading,
@@ -68,6 +70,9 @@ export function EmployeeDetailPage() {
         tabs={[
           { value: 'overview', label: 'Overview' },
           { value: 'job', label: 'Job history' },
+          ...(can('payroll.view', 'company')
+            ? [{ value: 'salary' as const, label: 'Salary' }]
+            : []),
           { value: 'bank', label: 'Bank & IDs' },
           { value: 'documents', label: 'Documents' },
           { value: 'family', label: 'Family & contacts' },
@@ -75,6 +80,7 @@ export function EmployeeDetailPage() {
       />
       {tab === 'overview' && <Overview emp={emp} />}
       {tab === 'job' && <JobHistoryTab emp={emp} />}
+      {tab === 'salary' && <SalaryTab employeeId={emp.public_id} />}
       {tab === 'bank' && <BankTab emp={emp} />}
       {tab === 'documents' && <DocumentsTab emp={emp} />}
       {tab === 'family' && <FamilyTab emp={emp} />}

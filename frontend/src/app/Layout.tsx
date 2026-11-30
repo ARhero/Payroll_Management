@@ -7,6 +7,10 @@ import {
   CalendarRange,
   Clock,
   Lock,
+  IndianRupee,
+  Wallet,
+  ClipboardList,
+  Landmark,
   Settings2,
   Umbrella,
   CheckSquare,
@@ -48,6 +52,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { to: '/me/profile', label: 'My profile', icon: User, employeeOnly: true },
       { to: '/me/attendance', label: 'My attendance', icon: Clock, employeeOnly: true },
       { to: '/me/leave', label: 'My leave', icon: Umbrella, employeeOnly: true },
+      { to: '/me/pay', label: 'My pay', icon: Wallet, employeeOnly: true },
       { to: '/approvals', label: 'Approvals', icon: CheckSquare },
     ],
   },
@@ -86,6 +91,25 @@ const NAV: { section: string; items: NavItem[] }[] = [
     ],
   },
   {
+    section: 'Payroll',
+    items: [
+      {
+        to: '/payroll/runs',
+        label: 'Payroll runs',
+        icon: IndianRupee,
+        perm: 'payroll.view',
+        scope: 'company',
+      },
+      {
+        to: '/payroll/inputs',
+        label: 'Payroll inputs',
+        icon: ClipboardList,
+        perm: 'payroll.view',
+        scope: 'company',
+      },
+    ],
+  },
+  {
     section: 'Settings',
     items: [
       { to: '/admin/org', label: 'Organisation', icon: Building2, perm: 'org.edit' },
@@ -101,6 +125,13 @@ const NAV: { section: string; items: NavItem[] }[] = [
         label: 'Leave settings',
         icon: CalendarCheck,
         perm: 'leave.edit',
+        scope: 'company',
+      },
+      {
+        to: '/admin/payroll',
+        label: 'Payroll setup',
+        icon: Landmark,
+        perm: 'payroll.view',
         scope: 'company',
       },
       { to: '/admin/access', label: 'Users & roles', icon: Shield, perm: 'user.view' },

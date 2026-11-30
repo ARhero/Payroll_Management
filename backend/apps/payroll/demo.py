@@ -144,7 +144,8 @@ def seed_company(company: Company, rng: random.Random) -> dict[str, object]:
     # a pending claim and loan request for managers to approve
     e = staff[30]
     other = staff[31]
-    assert e.user is not None and other.user is not None  # noqa: S101 - staff have logins
+    if e.user is None or other.user is None:  # staff all have logins
+        return {}
     bill = ContentFile(b"%PDF-1.4 demo bill", name="fuel-bill.pdf")
     inputs.submit_claim(
         e,

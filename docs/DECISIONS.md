@@ -155,3 +155,27 @@ Per shift: every N late marks in a month deduct half a day (moved from paid to L
 ## D-030 Approver resolution — Accepted
 
 Nobody approves their own request: the requester is removed from every step. Leave and regularisation default to the reporting manager, falling back to the company's HR Managers when there is no manager (top of the org). Profile changes default to HR Managers.
+
+## D-031 Locked payroll is frozen in the database — Accepted
+
+Triggers block changes to `payroll_run_employee` and `payroll_line` once a run is locked, paid or reversed (only `hold_released` may change). A locked (not yet paid) run is corrected by a reversal run that mirrors every line and gives back loan EMIs, claims, overtime and adjustments; paid months are corrected through arrears or adjustments in a later run.
+
+## D-032 PDF adapter — Accepted
+
+`apps.core.pdf.render` uses WeasyPrint when `PDF_BACKEND="weasyprint"` and falls back to stored HTML (`"html"`, used in tests and on machines without GTK).
+
+## D-033 `min_scope` for company-level data — Accepted
+
+Viewsets can require a minimum role scope (`min_scope="company"`). Employees hold `payroll.view` for their own payslips, which must not let them list runs or totals. Payroll admin endpoints and the attendance period list require company scope.
+
+## D-034 Payroll calculation choices — Accepted
+
+- CTC includes employer PF (EPF + EPS) and ESI, not EDLI or PF admin charges.
+- ESI coverage is fixed for each contribution period (Apr–Sep, Oct–Mar) based on the wage at its start.
+- Arrears look back up to 24 months and cover salary heads, overtime, PF and ESI; PT, LWF and TDS are not recomputed.
+- Reimbursement components in a structure are not paid monthly; they are paid through approved claims.
+- Overtime comes from attendance (when enabled) plus manual entries; rate = overtime wage ÷ divisor days ÷ hours per day × multiplier.
+- Loans use reducing balance with the EMI rounded up; an EMI is skipped (and flagged) when net pay would go negative.
+- Finance reviews runs and marks them paid; the payroll admin processes and locks.
+- Bank file formats are illustrative layouts; confirm with the bank before use.
+- Proration is by calendar days or a fixed divisor (company setting). The employee's state for PT/LWF is taken from their current branch.

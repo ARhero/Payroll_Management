@@ -19,6 +19,11 @@ import { LeaveSettingsPage } from '@/features/time/LeaveSettingsPage';
 import { MyAttendancePage } from '@/features/time/MyAttendancePage';
 import { MyLeavePage } from '@/features/time/MyLeavePage';
 import { AttendanceLockPage, RegisterPage, TeamLeavePage } from '@/features/time/TeamPages';
+import { InputsPage } from '@/features/payroll/InputsPage';
+import { MyPayPage } from '@/features/payroll/MyPayPage';
+import { RunDetailPage } from '@/features/payroll/RunDetailPage';
+import { RunsPage } from '@/features/payroll/RunsPage';
+import { SetupPage } from '@/features/payroll/SetupPage';
 import { TimeSettingsPage } from '@/features/time/TimeSettingsPage';
 import { ApiError } from '@/lib/api';
 
@@ -86,6 +91,32 @@ export function AppRoutes() {
         <Route path="me/profile" element={<MyProfilePage />} />
         <Route path="me/attendance" element={<MyAttendancePage />} />
         <Route path="me/leave" element={<MyLeavePage />} />
+        <Route path="me/pay" element={<MyPayPage />} />
+        <Route
+          path="payroll/runs"
+          element={
+            <RequirePermission code="payroll.view" scope="company">
+              <RunsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="payroll/runs/:id"
+          element={
+            <RequirePermission code="payroll.view" scope="company">
+              <RunDetailPage />
+            </RequirePermission>
+          }
+        />
+        <Route path="payroll/inputs" element={<InputsPage />} />
+        <Route
+          path="admin/payroll"
+          element={
+            <RequirePermission code="payroll.view" scope="company">
+              <SetupPage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="time/register"
           element={

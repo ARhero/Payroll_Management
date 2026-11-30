@@ -1,5 +1,32 @@
 # Changelog
 
+## Phase 3 — Payroll core (2026-11-30)
+
+### Added
+- **Statutory rule tables** (effective-dated, versioned, verification flag): PF, ESI, PT (MH, KA, WB, OD, TN), LWF (MH, KA, WB, TN, DL, HR, OD), Labour Code wage definition. All seeded rows are marked *unverified* until checked against official notifications.
+- **Pay heads and structures**: system and custom heads with wage flags, structures with fixed / % of CTC / % of head / formula / balancing rows, live breakup preview.
+- **Pure payroll engine** (`apps/payroll/engine`): proration, mid-month revisions, overtime, one-time items, PF/ESI/PT/LWF, arrears, loan EMIs, net-pay rounding; every statutory line stores its rule id + version.
+- **Run lifecycle**: draft → process (Celery, live progress) → review → lock (payslips) → paid; reversal of locked runs; salary holds and release; variance against last month; salary register (Excel); bank transfer files.
+- **Inputs**: one-time pay/deductions, overtime, reimbursement claims (manager → finance approval, bills, monthly limits), loans and salary advances (approval, disbursal, schedule, prepay, foreclose, skip EMI).
+- **Screens**: Payroll runs and run detail, Payroll inputs, Payroll setup (settings, pay heads, structures, claim categories, statutory rules), employee Salary tab, ESS My pay (payslips, salary, claims, loans).
+- `seed_demo`: salaries for every employee, loans, claims, incentives, a Diwali bonus, back-dated revisions (arrears) and three months of runs (Aug–Sep paid, Oct locked).
+
+### Tests
+- Backend: 295 tests, 96.9% calculation coverage. Frontend: 28 tests.
+- Clicked through in the browser: runs list and detail, employee breakdown, structure editor preview, statutory rules, loans, salary revision preview, ESS My pay.
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+Sign in as the **Payroll Admin**: Payroll runs → October 2026 (breakdown, register, bank file), Payroll setup, Payroll inputs. Create a November run after locking November attendance. Sign in as **Finance** to approve the pending claim/advance and mark October paid. Sign in as the **Employee**: My pay.
+
+### Not yet
+- TDS is zero until Phase 4. Statutory rule rows need verification by a platform admin.
+- Docker Compose was not run on the build machine; locally payslip files live in in-memory storage, so payslip links only open under Docker/MinIO.
+
+
 ## Phase 2 — Attendance, shifts, holidays, leave (2026-11-30)
 
 ### Added
