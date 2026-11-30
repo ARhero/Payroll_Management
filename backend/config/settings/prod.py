@@ -12,3 +12,10 @@ X_FRAME_OPTIONS = "DENY"
 
 if not FIELD_ENCRYPTION_KEYS or not BLIND_INDEX_KEY:
     raise RuntimeError("FIELD_ENCRYPTION_KEYS and BLIND_INDEX_KEY must be set in production")
+SECURE_REFERRER_POLICY = "same-origin"
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+# API schema and docs only for signed-in users in production (the CLI export is unaffected)
+SPECTACULAR_SETTINGS = {
+    **SPECTACULAR_SETTINGS,
+    "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],
+}

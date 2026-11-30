@@ -1129,6 +1129,8 @@ Details for these modules (columns, states) are added to this document at the st
 
 **As built (Phase 7):** assets (`AssetCategory`, `Asset` with status, `AssetAssignment` with condition out/in and recovery; one open assignment per asset); policies (`Policy`, `PolicyVersion` with PDF, `Acknowledgement` per version and employee); helpdesk (`HelpdeskSettings` with SLA hours and auto-close days, `Category` with default assignee, `Ticket` with stored response/resolution due times and CSAT, `Comment` with internal flag); training (`Program`, `Session` with capacity, `Enrollment` with attendance and feedback); travel (`TravelSettings` limits by grade, `TravelRequest` with advance, `Expense` linked to the payroll `ReimbursementClaim` or recovery `PayrollAdjustment` it produced, `ExpenseLine` with bill); performance (`Cycle` with distribution and increment matrix, `Appraisal` with stage, scores, final and normalised rating and the revised `EmployeeSalary`, `Goal` with weightage and scores); `Employee.show_birthday`. See D-045 to D-051.
 
+**As built (Phase 8):** reports (`SavedReport`: report code, chosen columns and filters, owner, shared flag; `ReportExport`: one Excel/PDF file per request with status, row count and the requesting user). Report definitions live in code, not tables (D-052). `policies.Announcement` (title, body, optional branch, show-from and until dates, pinned). Run progress is published through the cache, not new columns (D-054).
+
 ---
 
 ## 9. Key constraints and indexes

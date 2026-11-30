@@ -503,6 +503,11 @@ class RunSerializer(serializers.ModelSerializer):
     def get_month(self, obj: PayrollRun) -> str:
         return obj.period_start.strftime("%Y-%m")
 
+    def to_representation(self, instance: PayrollRun) -> dict[str, Any]:
+        data = super().to_representation(instance)
+        data["processed_employees"], data["total_employees"] = services.progress(instance)
+        return data
+
 
 class RunEmployeeSerializer(serializers.ModelSerializer):
     employee = serializers.SerializerMethodField()
@@ -606,11 +611,14 @@ class RunViewSet(
         run = self.get_object()
         if run.status not in ("draft", "processed", "reviewed", "failed"):
             return error_response("invalid", f"Cannot process a run that is {run.status}.", 400)
-        transaction.on_commit(lambda: process_run_task.delay(run.pk, request.user.pk))
+        # Mark the run first, then queue the task: outside a transaction on_commit fires at once,
+        # and a fast (or eager) worker must not have its result overwritten by this save.
         run.status = "processing"
         run.processed_employees = 0
         run.save(update_fields=["status", "processed_employees", "updated_at"])
-        return Response(RunSerializer(run).data, status=status.HTTP_202_ACCEPTED)
+        data = RunSerializer(run).data
+        transaction.on_commit(lambda: process_run_task.delay(run.pk, request.user.pk))
+        return Response(data, status=status.HTTP_202_ACCEPTED)
 
     @extend_schema(request=None, responses=RunSerializer)
     @action(detail=True, methods=["post"])
@@ -1272,7 +1280,7 @@ class MySalaryView(CompanyContextMixin, APIView):
 
 
 class MyPayslipsView(CompanyContextMixin, APIView):
-    @extend_schema(responses={200: dict})
+    @extend_schema(operation_id="me_payslips_list", responses={200: dict})
     def get(self, request: Request) -> Response:
         employee = my_employee(request)
         rows = (

@@ -449,7 +449,7 @@ def _form16_file(f: Form16, part: str) -> Response:
 
 
 class MyForm16View(CompanyContextMixin, APIView):
-    @extend_schema(responses={200: dict})
+    @extend_schema(operation_id="me_form16_list", responses={200: dict})
     def get(self, request: Request) -> Response:
         employee = my_employee(request)
         rows = Form16.objects.filter(employee=employee, published=True).order_by("-fy_start_year")

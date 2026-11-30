@@ -284,3 +284,53 @@ Programmes are either open for sign-up or by nomination only. Sessions have a ca
 ## D-051 Birthdays and work anniversaries — Accepted
 
 The celebrations card shows birthdays and work anniversaries in the next N days (default 14) for active employees in the company. Birthdays show the day and month only, never the year or age. Employees can opt out with "show birthday" on their profile (default on). Anniversaries count completed years from the joining date.
+
+## D-052 Report builder — Accepted
+
+- Reports are a catalogue defined in code (`apps/reports/sources_*.py`), not user-written queries. The "builder" lets users pick columns and filters, run a preview, export, and save the result as a named report (private, or shared with colleagues who can run that report). This keeps every report tenant-scoped, permission-checked and testable; free-form SQL or a generic query builder over models would not be.
+- The reports app reads other apps' models directly and read-only, like a selector. It never writes to them.
+- Access: `report.view` plus the source permission (for example `payroll.view` for the salary register), held at **team scope or wider**. Holding a permission only for one's own record (self-service) does not open a report. Rows are limited to the employees that source permission covers, so a manager's attendance muster lists their team only. Reporting managers now hold `report.view` and `report.export`.
+- Personal identifiers (bank account, UAN, ESI IP number, PAN) are masked unless the caller has `employee.view_sensitive` at company scope. Viewing or exporting them unmasked writes an audit row.
+- Payroll registers use regular runs that are locked or paid. "Include processed" adds runs not yet locked. A reversed run and its reversal cancel out, so both are left out.
+- Exports (Excel, PDF) run as a Celery task. The file belongs to the person who asked, and is returned through a pre-signed URL. Every export is audited. PDFs are capped at 3,000 rows; larger reports go to Excel. Previews show 500 rows; totals always cover all rows.
+- Money in report JSON is a string, never a float. Excel cells hold exact decimals with Indian digit grouping.
+- Headcount and attrition use each employee's current department, branch and grade, not their history. Attrition % = leavers ÷ average of opening and closing headcount, for the chosen period, not annualised.
+
+## D-053 Dashboards, announcements and search — Accepted
+
+- Home shows role dashboards as tabs: My day (employee), People (`employee.view`, team or company scope), Payroll and Compliance (company scope).
+- The payroll dashboard uses locked and paid regular runs. It shows the last 12 months of cost, pay heads against the previous month, and the ten biggest changes in net pay.
+- The compliance dashboard lists overdue returns and those due in the next 30 days. From April to June it also includes the previous financial year's annual returns.
+- Announcements (policies app) have a title, a body, an optional branch, a show-from date, an optional end date and a pin. They notify employees in-app when published. Managing them needs `policy` permissions at company scope.
+- Global search (Ctrl+K) covers employees in the caller's `employee.view` scope, plus candidates and helpdesk tickets for those with company-wide access to them. It needs at least two characters.
+
+## D-054 Payroll at scale — Accepted
+
+- Target (PROMPT.md §7): a 5,000-employee run in under 2 minutes. Measured: **14.7 s** (about 340 employees a second) on a developer laptop with local PostgreSQL. `manage.py load_test` reproduces it; see `docs/PERFORMANCE.md`.
+- Run progress: a run is computed inside one database transaction, so counters written to its row are invisible until it commits. Progress (processed and total) now goes through the shared cache (Redis in production), and the run API reads it while the run is processing.
+- Payslips: generation fans out into Celery tasks of 250 payslips each, so several workers render PDFs in parallel. Rendering, not computing, is the slow part of a large run.
+
+## D-055 Hardening — Accepted
+
+- API responses carry `Cache-Control: no-store`, a deny-all CSP with `frame-ancestors 'none'`, `nosniff` and `same-origin` referrer policy. In production the OpenAPI schema and docs need a signed-in user.
+- The production web image serves the SPA through nginx with:
+  - a fallback to `index.html` for client routes;
+  - an `/api/` proxy;
+  - a strict CSP (scripts, fonts and connections from this origin only; inline styles allowed for charts);
+  - X-Frame-Options DENY, a Permissions-Policy and long caching of hashed assets.
+- After sign-in, only same-site paths are followed (no `//host` or backslash tricks).
+- Dependency audit:
+  - zod is upgraded to 4.6.7 (memory-exhaustion advisory).
+  - The React Router advisories are accepted for now, with a mitigation:
+    - The server-rendering one does not apply, because the app has no SSR.
+    - The open-redirect one is covered by the sign-in guard; the app never navigates to URLs taken from input.
+    - Upgrading to React Router 7 is a separate piece of work.
+- HSTS preload is left to the operator: it commits the whole domain to HTTPS.
+- Findings and checks are listed in `docs/SECURITY_REVIEW.md`.
+
+## D-056 End-to-end tests — Accepted
+
+Playwright runs one journey: HR onboards an employee, then payroll assigns salary, locks attendance, runs, reviews and locks payroll, and checks the payslip, then HR records the exit and settles full & final.
+- **Setup:** it uses its own database (`payrolls_e2e`), rebuilt before each run with `seed_demo --open-last-month`, which leaves the last completed month without locked attendance or payroll. It also starts its own API and Vite servers.
+- **API exception:** the new joiner's attendance is entered through the attendance API, as a device or import would. Every other step goes through the UI.
+- **Running against an existing app:** set `E2E_BASE_URL` to use a running app with no reset and no servers.

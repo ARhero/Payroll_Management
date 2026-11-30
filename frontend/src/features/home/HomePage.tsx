@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { CheckSquare, Network, User, Users } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useAuth } from '@/app/auth';
@@ -7,6 +8,12 @@ import { Card, PageHeader } from '@/components/ui';
 import { api, type Paginated } from '@/lib/api';
 import type { ApprovalRequest, EmployeeListItem } from '@/lib/types';
 
+import {
+  ComplianceDashboard,
+  HRDashboard,
+  MyDashboard,
+  PayrollDashboard,
+} from '../dashboards/Dashboards';
 import { CelebrationsCard, MyAssetsCard } from '../engagement/AssetsPolicies';
 import { MyOnboardingCard } from '../lifecycle/LifecyclePages';
 
@@ -53,6 +60,14 @@ export function HomePage() {
       }),
     enabled: can('employee.view', 'team'),
   });
+  const tabs = [
+    me?.employee && { key: 'me', label: 'My day' },
+    can('employee.view', 'team') && { key: 'people', label: 'People' },
+    can('payroll.view', 'company') && { key: 'payroll', label: 'Payroll' },
+    can('compliance.view', 'company') && { key: 'compliance', label: 'Compliance' },
+  ].filter(Boolean) as { key: string; label: string }[];
+  const [tab, setTab] = useState<string | null>(null);
+  const active = tab ?? tabs[0]?.key;
   const first =
     me?.user.full_name?.split(' ')[0] || me?.employee?.full_name.split(' ')[0] || 'there';
 
@@ -85,6 +100,36 @@ export function HomePage() {
         )}
         {can('org_chart.view') && <Tile to="/org-chart" icon={Network} label="Org chart" />}
       </div>
+      {tabs.length > 0 && (
+        <section className="mt-6" aria-label="Dashboards">
+          {tabs.length > 1 && (
+            <div role="tablist" className="mb-4 flex gap-1 border-b border-slate-200">
+              {tabs.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === t.key}
+                  onClick={() => setTab(t.key)}
+                  className={
+                    active === t.key
+                      ? '-mb-px border-b-2 border-indigo-600 px-3 py-2 text-sm font-medium text-indigo-700'
+                      : 'px-3 py-2 text-sm text-slate-600 hover:text-slate-900'
+                  }
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div role="tabpanel">
+            {active === 'me' && <MyDashboard />}
+            {active === 'people' && <HRDashboard />}
+            {active === 'payroll' && <PayrollDashboard />}
+            {active === 'compliance' && <ComplianceDashboard />}
+          </div>
+        </section>
+      )}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <CelebrationsCard />
         {me?.employee && <MyAssetsCard />}

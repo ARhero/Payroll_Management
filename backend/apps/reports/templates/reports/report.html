@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  @page { size: A4 {% if landscape %}landscape{% endif %}; margin: 12mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; } }
+  body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 8pt; color: #0f172a; }
+  h1 { font-size: 13pt; margin: 0; }
+  .meta { color: #475569; margin: 2px 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { display: table-header-group; }
+  th { background: #e0e7ff; text-align: left; padding: 3px 4px; border-bottom: 1px solid #94a3b8; }
+  td { padding: 2px 4px; border-bottom: 1px solid #e2e8f0; }
+  .r { text-align: right; white-space: nowrap; }
+  tfoot td { font-weight: bold; border-top: 1px solid #94a3b8; }
+  .notes { margin-top: 8px; color: #475569; }
+</style>
+</head>
+<body>
+<h1>{{ title }}</h1>
+<p class="meta">{{ company }}{% if filters %} · {{ filters }}{% endif %} · generated {{ generated|date:"d-m-Y H:i" }}</p>
+<table>
+  <thead><tr>{% for c in columns %}<th{% if c.right %} class="r"{% endif %}>{{ c.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}<tr>{% for cell in row %}<td{% if cell.r %} class="r"{% endif %}>{{ cell.v }}</td>{% endfor %}</tr>
+  {% empty %}<tr><td colspan="{{ columns|length }}">No rows.</td></tr>{% endfor %}
+  </tbody>
+  {% if totals %}<tfoot><tr>{% for cell in totals %}<td class="r">{% if forloop.first and not cell %}Total{% else %}{{ cell }}{% endif %}</td>{% endfor %}</tr></tfoot>{% endif %}
+</table>
+{% for note in notes %}<p class="notes">{{ note }}</p>{% endfor %}
+</body>
+</html>

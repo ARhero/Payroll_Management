@@ -189,7 +189,11 @@ class ExitViewSet(
     def get_serializer_class(self) -> type[serializers.Serializer]:
         return serializers.Serializer
 
-    @extend_schema(parameters=[OpenApiParameter("status", str)], responses={200: dict})
+    @extend_schema(
+        operation_id="exits_list",
+        parameters=[OpenApiParameter("status", str)],
+        responses={200: dict},
+    )
     def list(self, request: Request, *args: Any, **kwargs: Any) -> Response:
         page = self.paginate_queryset(self.get_queryset())
         return self.get_paginated_response([exit_json(r) for r in page or []])

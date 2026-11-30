@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import Any
 
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Q
@@ -758,6 +759,25 @@ def process_run(run: PayrollRun) -> PayrollRun:
     return run
 
 
+def _progress_key(run_id: int) -> str:
+    return f"payroll-run:{run_id}:progress"
+
+
+def _set_progress(run_id: int, processed: int, total: int) -> None:
+    # The run is computed inside one transaction, so the row's counters are invisible until it
+    # commits; progress goes through the shared cache instead (D-054).
+    cache.set(_progress_key(run_id), (processed, total), 60 * 60)
+
+
+def progress(run: PayrollRun) -> tuple[int, int]:
+    """(processed, total) employees, live while the run is processing."""
+    if run.status == Status.PROCESSING:
+        live = cache.get(_progress_key(run.pk))
+        if live:
+            return int(live[0]), int(live[1])
+    return run.processed_employees, run.total_employees
+
+
 def _fbp_for(employee_ids: list[int]) -> dict[int, list[FBPAllocation]]:
     out: dict[int, list[FBPAllocation]] = defaultdict(list)
     for a in FBPAllocation.objects.filter(
@@ -840,6 +860,7 @@ def _compute(run: PayrollRun) -> None:
     created_lines: list[PayrollLine] = []
     totals: defaultdict[str, Decimal] = defaultdict(lambda: ZERO)
     count = 0
+    _set_progress(run.pk, 0, len(employees))
     for employee in employees:
         own = salaries.get(employee.pk, [])
         if not any(
@@ -921,7 +942,7 @@ def _compute(run: PayrollRun) -> None:
         if count % 250 == 0:
             PayrollLine.objects.bulk_create(created_lines)
             created_lines = []
-            PayrollRun.objects.filter(pk=run.pk).update(processed_employees=count)
+            _set_progress(run.pk, count, len(employees))
     PayrollLine.objects.bulk_create(created_lines)
     TaxComputation.objects.bulk_create(computations)
     run.total_employees = len(employees)
@@ -932,6 +953,7 @@ def _compute(run: PayrollRun) -> None:
     run.status = Status.PROCESSED
     run.processed_at = timezone.now()
     run.save()
+    cache.delete(_progress_key(run.pk))
     audit.record(
         "process",
         run,

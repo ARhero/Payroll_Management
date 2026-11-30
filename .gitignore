@@ -29,3 +29,6 @@ Thumbs.db
 
 # local preview config (runs the API with test settings against a local DB)
 .claude/launch.json
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/

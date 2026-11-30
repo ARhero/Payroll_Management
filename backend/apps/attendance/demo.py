@@ -202,7 +202,9 @@ def _approve_leave(
         )
 
 
-def seed_company(company: Company, rng: random.Random, start: dt.date) -> dict[str, int]:
+def seed_company(
+    company: Company, rng: random.Random, start: dt.date, open_months: int = 0
+) -> dict[str, int]:
     if LeaveType.objects.filter(company=company, code="EL").exists():
         return {}
     _setup(company)
@@ -288,12 +290,16 @@ def seed_company(company: Company, rng: random.Random, start: dt.date) -> dict[s
     Punch.objects.bulk_create(punches, batch_size=5000, ignore_conflicts=True)
     services.process_range(company, start, yesterday)
 
-    # Lock completed months before the current one.
+    # Lock completed months before the current one (minus `open_months`, which end-to-end tests
+    # leave open so they can lock and run payroll for a finished month themselves).
+    cutoff = timezone.localdate().replace(day=1)
+    for _ in range(open_months):
+        cutoff = (cutoff - dt.timedelta(days=1)).replace(day=1)
     locked = 0
     month_start = start
     while True:
         m_end = leave_engine.month_bounds(month_start.year, month_start.month)[1]
-        if m_end >= timezone.localdate().replace(day=1):
+        if m_end >= cutoff:
             break
         services.lock_period(company, month_start.year, month_start.month, force=True)
         locked += 1

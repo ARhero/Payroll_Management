@@ -1,5 +1,66 @@
 # Changelog
 
+## Phase 8 — Reports, dashboards, hardening (2026-11-30)
+
+### Added
+- **Report builder** (D-052): 15 reports with filters, a column picker, a 500-row preview with totals, Excel/PDF export in the background, and saved reports (private or shared). Personal identifiers are masked unless you hold `view_sensitive`, and unmasked access is audited. Rows follow your scope.
+  - Payroll: salary register (one column per pay head), bank statement, CTC (optional breakup), loan outstanding.
+  - Statutory: PF, ESI, professional tax and LWF registers.
+  - Tax: TDS projection.
+  - Time: attendance muster (day by day), leave register.
+  - People: headcount, attrition, mandatory training.
+  - Assets: asset register.
+- **Role dashboards on Home** (D-053):
+  - My day: announcements, latest payslip, leave balances, policies to acknowledge, requests awaiting approval.
+  - People: headcount trend, joiners and leavers, attrition, departments, confirmations due, approvals, helpdesk.
+  - Payroll: 12-month cost, pay heads against last month, biggest changes in net pay, current run.
+  - Compliance: overdue returns and those due in the next 30 days.
+- **Announcements**: company-wide or per branch, with dates and pinning; employees are notified.
+- **Global search** (Ctrl+K): people in your scope, candidates and helpdesk tickets.
+- **Load test**: `manage.py load_test --employees 5000` (results in `docs/PERFORMANCE.md`).
+- **End-to-end test** (Playwright): onboard → assign salary → lock attendance → run, review and lock payroll → payslip → exit with full & final settlement (D-056). `seed_demo --open-last-month` leaves the last completed month open for it.
+- **Security review** (`docs/SECURITY_REVIEW.md`) and an automated sweep over every API endpoint for anonymous access, cross-tenant leaks and employee-to-employee leaks.
+
+### Changed
+- Payroll runs publish live progress through the cache, so the progress bar moves while a run is computed (it only updated at the end before). Payslips are generated in parallel chunks of 250 (D-054).
+- Fixed a race in "Process": the endpoint queued the task before marking the run as processing, so a fast worker's result could be overwritten and the run left showing "processing". Found by the end-to-end test.
+- Security headers on API responses (no-store, CSP, nosniff). The production web image now has an nginx config with CSP, SPA routing and an `/api` proxy. In production the API schema needs a signed-in user. Sign-in redirects only to same-site paths. zod is upgraded to 4.6.7 (D-055).
+- Reporting managers can run and export reports for their team.
+- OpenAPI: no more operationId collisions (exits, Form 16, payslips, declarations).
+
+### Tests
+- **Backend:** 461 tests, including:
+  - reports: catalogue by permission, totals against payroll, masking and audit, filter validation, team scope, headcount and attrition, CTC/TDS/loans, Excel and PDF exports, saved reports, cross-tenant isolation;
+  - people reports, dashboards, announcements and search;
+  - live progress and chunked payslips;
+  - the endpoint security sweep.
+- **Frontend:** 42 tests (new: report cells and filters, report page run, safe redirect).
+- **End-to-end:** 1 Playwright journey (`npm run e2e`), passing (onboard to F&F in about 15 s after seeding).
+- **Load:** 5,000-employee run in 14.7 s (target under 2 minutes).
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+- **Payroll Admin:** Home → Payroll tab for the cost chart and pay-head changes. Workplace → Reports → Salary register for last month: tick columns, Run, then Excel or PDF; the file appears under My exports. Save it as a report.
+- **HR Manager:** People tab; Reports → Attrition and Headcount; Announcements → publish one, then sign in as the **Employee** to see it on Home (My day). Press Ctrl+K and search for a colleague.
+- **Reporting Manager:** Reports → Attendance muster lists only their team.
+
+To run the end-to-end test (needs PostgreSQL on localhost:5432; creates and resets `payrolls_e2e`):
+```
+cd frontend && npx playwright install chromium && npm run e2e
+```
+To repeat the load test:
+```
+cd backend && uv run python manage.py load_test --employees 5000 --month 2026-09
+```
+
+### Not yet
+- React Router 7 upgrade (clears the remaining moderate advisories).
+- Scheduled report delivery by email.
+- Report history (headcount by past department) from job history.
+
 ## Phase 7 — Workplace: performance, training, travel, assets, helpdesk, policies (2026-11-30)
 
 ### Added

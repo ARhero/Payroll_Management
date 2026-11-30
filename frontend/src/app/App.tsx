@@ -43,6 +43,8 @@ import { SetupPage } from '@/features/payroll/SetupPage';
 import { MyTaxPage } from '@/features/tax/MyTaxPage';
 import { TaxAdminPage } from '@/features/tax/TaxAdminPage';
 import { TimeSettingsPage } from '@/features/time/TimeSettingsPage';
+import { AnnouncementsPage } from '@/features/engagement/Announcements';
+import { ReportPage, ReportsPage } from '@/features/reports/ReportsPages';
 import {
   AssetsPage,
   MyPoliciesPage,
@@ -343,6 +345,30 @@ export function AppRoutes() {
           element={
             <RequirePermission code="travel.view" scope="team">
               <TravelAdminPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="reports"
+          element={
+            <RequirePermission code="report.view" scope="team">
+              <ReportsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="reports/:code"
+          element={
+            <RequirePermission code="report.view" scope="team">
+              <ReportPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/announcements"
+          element={
+            <RequirePermission code="policy.edit" scope="company">
+              <AnnouncementsPage />
             </RequirePermission>
           }
         />

@@ -194,3 +194,94 @@ class MyPolicyAckView(CompanyContextMixin, APIView):
         employee, v = _my_version(request, version_id)
         ack = services.acknowledge(v, employee, request.META.get("REMOTE_ADDR"))
         return Response({"acknowledged_at": ack.acknowledged_at})
+
+
+# ---------------------------------------------------------------------------- announcements
+class AnnouncementIn(serializers.Serializer):
+    title = serializers.CharField(max_length=160)
+    body = serializers.CharField(max_length=4000)
+    branch = serializers.UUIDField(required=False, allow_null=True)
+    published_on = serializers.DateField(required=False)
+    expires_on = serializers.DateField(required=False, allow_null=True)
+    is_pinned = serializers.BooleanField(required=False, default=False)
+
+
+def announcement_json(a: Any) -> dict[str, Any]:
+    return {
+        "public_id": str(a.public_id),
+        "title": a.title,
+        "body": a.body,
+        "branch": (
+            {"public_id": str(a.branch.public_id), "name": a.branch.name} if a.branch else None
+        ),
+        "published_on": a.published_on,
+        "expires_on": a.expires_on,
+        "is_pinned": a.is_pinned,
+    }
+
+
+class AnnouncementViewSet(
+    CompanyContextMixin,
+    mixins.ListModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+    """HR manages announcements; employees see them on Home (dashboard)."""
+
+    permission_module = "policy"
+    min_scope = "company"
+    lookup_field = "public_id"
+    action_permissions = {"create": "create", "partial_update": "edit", "destroy": "delete"}
+
+    def get_queryset(self) -> Any:
+        from .models import Announcement
+
+        return Announcement.objects.filter(
+            company=self.require_company(self.request)
+        ).select_related("branch")
+
+    def get_serializer_class(self) -> type[serializers.Serializer]:
+        return AnnouncementIn
+
+    def _data(self, request: Request, partial: bool) -> dict[str, Any]:
+        from apps.org.models import Branch
+
+        ser = AnnouncementIn(data=request.data, partial=partial)
+        ser.is_valid(raise_exception=True)
+        data = dict(ser.validated_data)
+        if "branch" in data:
+            data["branch"] = (
+                Branch.objects.filter(
+                    company=self.require_company(request), public_id=data["branch"]
+                ).first()
+                if data["branch"]
+                else None
+            )
+            if request.data.get("branch") and data["branch"] is None:
+                raise serializers.ValidationError({"branch": "Unknown branch."})
+        return data
+
+    @extend_schema(operation_id="announcements_list", responses={200: dict})
+    def list(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        page = self.paginate_queryset(self.get_queryset())
+        return self.get_paginated_response([announcement_json(a) for a in page or []])
+
+    @extend_schema(request=AnnouncementIn, responses={201: dict})
+    def create(self, request: Request) -> Response:
+        a = services.save_announcement(
+            self.require_company(request), self._data(request, False), request.user
+        )
+        return Response(announcement_json(a), status=status.HTTP_201_CREATED)
+
+    @extend_schema(request=AnnouncementIn, responses={200: dict})
+    def partial_update(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        a = services.save_announcement(
+            self.require_company(request),
+            self._data(request, True),
+            request.user,
+            self.get_object(),
+        )
+        return Response(announcement_json(a))
+
+    def perform_destroy(self, instance: Any) -> None:
+        services.delete_announcement(instance)

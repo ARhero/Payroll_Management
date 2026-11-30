@@ -47,6 +47,7 @@ TEMPLATES: dict[str, Template] = {
         "Version {version} of {title} is published. Please read and acknowledge it.",
         False,
     ),
+    "announcement.published": Template("Announcement: {title}", "{title}", False),
     "ticket.assigned": Template(
         "Ticket {number}: {subject}", "A helpdesk ticket is assigned to you."
     ),

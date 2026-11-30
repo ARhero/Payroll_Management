@@ -243,6 +243,7 @@ class DeclarationViewSet(
         return serializers.Serializer
 
     @extend_schema(
+        operation_id="tax_declarations_list",
         parameters=[OpenApiParameter("fy", int), OpenApiParameter("status", str)],
         responses={200: dict},
     )

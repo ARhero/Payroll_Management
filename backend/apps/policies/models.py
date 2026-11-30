@@ -58,3 +58,19 @@ class Acknowledgement(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["version", "employee"], name="policy_ack_once")
         ]
+
+
+class Announcement(CompanyScopedModel):
+    """A short notice on employees' Home, optionally for one branch, until it expires."""
+
+    title = models.CharField(max_length=160)
+    body = models.TextField(max_length=4000)
+    branch = models.ForeignKey(
+        "org.Branch", null=True, blank=True, on_delete=models.CASCADE, related_name="+"
+    )
+    published_on = models.DateField()
+    expires_on = models.DateField(null=True, blank=True)
+    is_pinned = models.BooleanField(default=False)
+
+    class Meta(CompanyScopedModel.Meta):
+        ordering = ["-is_pinned", "-published_on", "-pk"]

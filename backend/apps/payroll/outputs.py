@@ -88,13 +88,15 @@ def render_payslip(pe: PayrollEmployee) -> pdf.Rendered:
     return pdf.render(render_to_string("payroll/payslip.html", payslip_context(pe)))
 
 
-def generate_payslips(run: PayrollRun) -> int:
+def generate_payslips(run: PayrollRun, employee_row_ids: list[int] | None = None) -> int:
+    """Payslips for the run (or only the given PayrollEmployee rows); existing ones are kept."""
     if run.status not in FINAL or run.run_type != "regular":
         return 0
     count = 0
-    for pe in run.employees.select_related("run__company", "bank_account").prefetch_related(
-        "lines"
-    ):
+    rows = run.employees.all()
+    if employee_row_ids is not None:
+        rows = rows.filter(pk__in=employee_row_ids)
+    for pe in rows.select_related("run__company", "bank_account").prefetch_related("lines"):
         if hasattr(pe, "payslip"):
             continue
         rendered = render_payslip(pe)

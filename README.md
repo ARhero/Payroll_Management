@@ -51,4 +51,21 @@ npm run dev
 npm test
 ```
 
+End-to-end test (Playwright; needs PostgreSQL on localhost:5432 and creates/resets a `payrolls_e2e` database, then starts its own API on :8001 and web server on :5174):
+
+```
+cd frontend
+npx playwright install chromium
+npm run e2e
+```
+
+Load test (5,000 employees in a separate `loadtest` tenant; see `docs/PERFORMANCE.md`):
+
+```
+cd backend
+uv run python manage.py load_test --employees 5000 --month 2026-09
+```
+
+Security review and checks: `docs/SECURITY_REVIEW.md`.
+
 > **Statutory rates are seeded for convenience only. Verify every rate, slab, ceiling and due date against current notifications before production use.**

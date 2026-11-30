@@ -4,6 +4,42 @@
  */
 
 export interface paths {
+    "/api/v1/announcements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR manages announcements; employees see them on Home (dashboard). */
+        get: operations["announcements_list"];
+        put?: never;
+        /** @description HR manages announcements; employees see them on Home (dashboard). */
+        post: operations["announcements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/announcements/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description HR manages announcements; employees see them on Home (dashboard). */
+        delete: operations["announcements_destroy"];
+        options?: never;
+        head?: never;
+        /** @description HR manages announcements; employees see them on Home (dashboard). */
+        patch: operations["announcements_partial_update"];
+        trace?: never;
+    };
     "/api/v1/approvals/": {
         parameters: {
             query?: never;
@@ -1200,6 +1236,74 @@ export interface paths {
         patch: operations["cost_centres_partial_update"];
         trace?: never;
     };
+    "/api/v1/dashboards/compliance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["dashboards_compliance_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboards/hr/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["dashboards_hr_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboards/me/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["dashboards_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboards/payroll/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["dashboards_payroll_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/departments/": {
         parameters: {
             query?: never;
@@ -1689,7 +1793,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["exits_retrieve"];
+        get: operations["exits_list"];
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["exits_create"];
@@ -1707,7 +1811,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["exits_retrieve_2"];
+        get: operations["exits_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2524,7 +2628,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["me_form16_retrieve"];
+        get: operations["me_form16_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2541,7 +2645,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["me_form16_retrieve_2"];
+        get: operations["me_form16_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2696,7 +2800,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["me_payslips_retrieve"];
+        get: operations["me_payslips_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2713,7 +2817,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["me_payslips_retrieve_2"];
+        get: operations["me_payslips_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4862,6 +4966,128 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["reports_catalogue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/{code}/run/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["reports_run_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/exports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The caller's own exports. Files are only ever returned to the person who asked. */
+        get: operations["reports_exports_list"];
+        put?: never;
+        /** @description The caller's own exports. Files are only ever returned to the person who asked. */
+        post: operations["reports_exports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/exports/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The caller's own exports. Files are only ever returned to the person who asked. */
+        get: operations["reports_exports_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/exports/{public_id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The caller's own exports. Files are only ever returned to the person who asked. */
+        get: operations["reports_exports_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/saved/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["reports_saved_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["reports_saved_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/saved/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Resolve the active company before permission checks run. */
+        delete: operations["reports_saved_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["reports_saved_partial_update"];
+        trace?: never;
+    };
     "/api/v1/role-assignments/": {
         parameters: {
             query?: never;
@@ -4931,6 +5157,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/search/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["search_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/states/": {
         parameters: {
             query?: never;
@@ -4973,7 +5216,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["tax_declarations_retrieve"];
+        get: operations["tax_declarations_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4990,7 +5233,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Resolve the active company before permission checks run. */
-        get: operations["tax_declarations_retrieve_2"];
+        get: operations["tax_declarations_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5538,6 +5781,18 @@ export interface components {
             /** Format: date */
             paid_on: string;
             reference: string;
+        };
+        AnnouncementInRequest: {
+            title: string;
+            body: string;
+            /** Format: uuid */
+            branch?: string | null;
+            /** Format: date */
+            published_on?: string;
+            /** Format: date */
+            expires_on?: string | null;
+            /** @default false */
+            is_pinned: boolean;
         };
         ApplicationInRequest: {
             /** Format: uuid */
@@ -6518,6 +6773,12 @@ export interface components {
             paid_on: string;
             payment_reference: string;
         };
+        /**
+         * @description * `xlsx` - xlsx
+         *     * `pdf` - pdf
+         * @enum {string}
+         */
+        FormatEnum: "xlsx" | "pdf";
         /**
          * @description * `full` - Full
          *     * `first_half` - First Half
@@ -7724,6 +7985,18 @@ export interface components {
             state?: string;
             pincode?: string;
         };
+        PatchedAnnouncementInRequest: {
+            title?: string;
+            body?: string;
+            /** Format: uuid */
+            branch?: string | null;
+            /** Format: date */
+            published_on?: string;
+            /** Format: date */
+            expires_on?: string | null;
+            /** @default false */
+            is_pinned: boolean;
+        };
         PatchedApprovalWorkflowRequest: {
             module?: string;
             name?: string;
@@ -8430,6 +8703,23 @@ export interface components {
             /** Format: uuid */
             line: string;
         };
+        ReportExportInRequest: {
+            report: string;
+            format: components["schemas"]["FormatEnum"];
+            filters?: {
+                [key: string]: unknown;
+            };
+            columns?: string[];
+        };
+        ReportFileUrl: {
+            url: string;
+        };
+        ReportRunInRequest: {
+            filters?: {
+                [key: string]: unknown;
+            };
+            columns?: string[];
+        };
         ResignRequest: {
             /** Format: date */
             requested_last_day?: string;
@@ -8623,6 +8913,15 @@ export interface components {
             }[];
             /** Format: date-time */
             readonly created_at: string;
+        };
+        SavedReportInRequest: {
+            name: string;
+            report_code: string;
+            columns?: string[];
+            filters?: {
+                [key: string]: unknown;
+            };
+            is_shared?: boolean;
         };
         /**
          * @description * `company` - Company
@@ -9020,6 +9319,103 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    announcements_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    announcements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnouncementInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AnnouncementInRequest"];
+                "multipart/form-data": components["schemas"]["AnnouncementInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    announcements_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    announcements_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAnnouncementInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAnnouncementInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedAnnouncementInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     approvals_list: {
         parameters: {
             query?: {
@@ -11378,6 +11774,90 @@ export interface operations {
             };
         };
     };
+    dashboards_compliance_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    dashboards_hr_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    dashboards_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    dashboards_payroll_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     departments_list: {
         parameters: {
             query?: {
@@ -12969,7 +13449,7 @@ export interface operations {
             };
         };
     };
-    exits_retrieve: {
+    exits_list: {
         parameters: {
             query?: {
                 status?: string;
@@ -13019,7 +13499,7 @@ export interface operations {
             };
         };
     };
-    exits_retrieve_2: {
+    exits_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -14574,7 +15054,7 @@ export interface operations {
             };
         };
     };
-    me_form16_retrieve: {
+    me_form16_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -14595,7 +15075,7 @@ export interface operations {
             };
         };
     };
-    me_form16_retrieve_2: {
+    me_form16_retrieve: {
         parameters: {
             query?: {
                 part?: string;
@@ -14860,7 +15340,7 @@ export interface operations {
             };
         };
     };
-    me_payslips_retrieve: {
+    me_payslips_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -14881,7 +15361,7 @@ export interface operations {
             };
         };
     };
-    me_payslips_retrieve_2: {
+    me_payslips_retrieve: {
         parameters: {
             query?: never;
             header?: never;
@@ -18783,6 +19263,251 @@ export interface operations {
             };
         };
     };
+    reports_catalogue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_run_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReportRunInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportRunInRequest"];
+                "multipart/form-data": components["schemas"]["ReportRunInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_exports_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_exports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportExportInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReportExportInRequest"];
+                "multipart/form-data": components["schemas"]["ReportExportInRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_exports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_exports_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportFileUrl"];
+                };
+            };
+        };
+    };
+    reports_saved_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_saved_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedReportInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SavedReportInRequest"];
+                "multipart/form-data": components["schemas"]["SavedReportInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_saved_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    reports_saved_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+                "application/x-www-form-urlencoded": {
+                    [key: string]: unknown;
+                };
+                "multipart/form-data": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     role_assignments_list: {
         parameters: {
             query?: {
@@ -18897,6 +19622,29 @@ export interface operations {
             };
         };
     };
+    search_retrieve: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     states_list: {
         parameters: {
             query?: never;
@@ -18938,7 +19686,7 @@ export interface operations {
             };
         };
     };
-    tax_declarations_retrieve: {
+    tax_declarations_list: {
         parameters: {
             query?: {
                 fy?: number;
@@ -18962,7 +19710,7 @@ export interface operations {
             };
         };
     };
-    tax_declarations_retrieve_2: {
+    tax_declarations_retrieve: {
         parameters: {
             query?: never;
             header?: never;

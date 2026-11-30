@@ -62,3 +62,22 @@ def bind_user(user: Any) -> None:
     )
     # Platform super admins operate across tenants (tenant management, global rules).
     context.set_tenant(context.UNSET if user.is_platform_admin else user.tenant_id)
+
+
+class ApiSecurityHeadersMiddleware:
+    """API responses hold personal and salary data: never cache them, never render them as a
+    page, never frame them (D-055)."""
+
+    def __init__(self, get_response: Any) -> None:
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> Any:
+        response = self.get_response(request)
+        if request.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")
+            response.headers.setdefault(
+                "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
+            )
+            response.headers.setdefault("X-Content-Type-Options", "nosniff")
+            response.headers.setdefault("Referrer-Policy", "same-origin")
+        return response

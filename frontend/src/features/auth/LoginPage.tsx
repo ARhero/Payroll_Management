@@ -40,7 +40,7 @@ export function LoginPage() {
   });
 
   if (status === 'authenticated') {
-    const from = (location.state as { from?: string } | null)?.from ?? '/';
+    const from = safeRedirect((location.state as { from?: string } | null)?.from);
     return <Navigate to={from} replace />;
   }
 
@@ -224,4 +224,11 @@ export function ResetPasswordPage() {
       )}
     </AuthShell>
   );
+}
+
+/** Only same-site paths after sign-in: never `//host`, `/\host` or absolute URLs (open redirect). */
+export function safeRedirect(target: string | undefined | null): string {
+  if (!target || !target.startsWith('/') || target.startsWith('//') || target.includes('\\'))
+    return '/';
+  return target;
 }

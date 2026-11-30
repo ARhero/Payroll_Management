@@ -15,19 +15,34 @@ def process_run_task(run_id: int, user_id: int | None = None) -> str:
         return services.process_run(run).status
 
 
+PAYSLIP_CHUNK = 250  # payslips per task, so several workers render a large run in parallel
+
+
 @shared_task
 def generate_payslips(run_id: int) -> int:
+    """Fan out payslip rendering in chunks (PDF rendering dominates; D-054)."""
+    run = PayrollRun.all_tenants.get(pk=run_id)  # task runs outside a request
+    with context.tenant_context(run.tenant_id, run.company_id):
+        ids = list(
+            run.employees.filter(payslip__isnull=True).order_by("pk").values_list("pk", flat=True)
+        )
+    for i in range(0, len(ids), PAYSLIP_CHUNK):
+        generate_payslip_chunk.delay(run_id, ids[i : i + PAYSLIP_CHUNK])
+    return len(ids)
+
+
+@shared_task
+def generate_payslip_chunk(run_id: int, employee_row_ids: list[int]) -> int:
     from . import outputs
+    from .services import settings_for
 
     run = PayrollRun.all_tenants.select_related("company").get(pk=run_id)
     with context.tenant_context(run.tenant_id, run.company_id):
-        count = outputs.generate_payslips(run)
-        from .services import settings_for
-
+        count = outputs.generate_payslips(run, employee_row_ids)
         if not settings_for(run.company).email_payslips:
             return count
         for slip_id in Payslip.objects.filter(
-            payroll_employee__run=run, emailed_at__isnull=True
+            payroll_employee_id__in=employee_row_ids, emailed_at__isnull=True
         ).values_list("pk", flat=True):
             email_payslip.delay(slip_id)
     return count

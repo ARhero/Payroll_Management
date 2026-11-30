@@ -5,6 +5,7 @@ from . import api
 
 router = SimpleRouter()
 router.register("policies", api.PolicyViewSet, basename="policy")
+router.register("announcements", api.AnnouncementViewSet, basename="announcement")
 
 urlpatterns = [
     path("me/policies/", api.MyPoliciesView.as_view(), name="my-policies"),

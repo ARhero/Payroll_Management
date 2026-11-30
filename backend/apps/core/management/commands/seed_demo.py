@@ -162,10 +162,16 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser: Any) -> None:
         parser.add_argument("--seed", type=int, default=2026)
+        parser.add_argument(
+            "--open-last-month",
+            action="store_true",
+            help="Leave the last completed month unlocked and without payroll (end-to-end tests).",
+        )
 
     def handle(self, *args: Any, **opts: Any) -> None:
         context.set_tenant(context.UNSET)
         self.rng = random.Random(opts["seed"])
+        self.open_months = 1 if opts["open_last_month"] else 0
         if Tenant.objects.filter(slug=DEMO_SLUG).exists():
             self.stdout.write(self.style.WARNING("Demo organisation already exists."))
         else:
@@ -184,7 +190,7 @@ class Command(BaseCommand):
         start = (timezone.localdate().replace(day=1) - dt.timedelta(days=62)).replace(day=1)
         for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
             with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
-                stats = demo.seed_company(company, self.rng, start)
+                stats = demo.seed_company(company, self.rng, start, self.open_months)
             if stats:
                 self.stdout.write(f"  {company}: attendance from {start:%d-%m-%Y}, {stats}")
         self._seed_phase3()
@@ -229,6 +235,7 @@ class Command(BaseCommand):
                 stats.update(demo.seed_lifecycle(company, self.rng))
             self.stdout.write(f"  {company}: lifecycle {stats}")
         self._seed_phase7()
+        self._seed_phase8()
 
     def _seed_phase7(self) -> None:
         """Assets, policies, helpdesk, training, travel and an appraisal cycle (Phase 7)."""
@@ -242,6 +249,66 @@ class Command(BaseCommand):
                     continue
                 stats = demo.seed_company(company, self.rng)
             self.stdout.write(f"  {company}: engagement {stats}")
+
+    def _seed_phase8(self) -> None:
+        """Announcements and a shared saved report (Phase 8)."""
+        import datetime as dt
+
+        from django.utils import timezone
+
+        from apps.core.models import RoleAssignment
+        from apps.org.models import Company
+        from apps.policies import services as policies
+        from apps.policies.models import Announcement
+        from apps.reports.models import SavedReport
+
+        today = timezone.localdate()
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                if Announcement.objects.filter(company=company).exists():
+                    continue
+                hr = (
+                    RoleAssignment.objects.filter(company=company, role__code="hr_manager")
+                    .select_related("user")
+                    .first()
+                )
+                user = hr.user if hr else None
+                for title, body, pinned in (
+                    (
+                        "Diwali holiday schedule",
+                        "Offices are closed on the festival days listed in the holiday calendar. "
+                        "Plan your leave early.",
+                        True,
+                    ),
+                    (
+                        "Declare your investments",
+                        "Submit investment proofs in My tax before the deadline so your TDS is "
+                        "not over-deducted.",
+                        False,
+                    ),
+                ):
+                    policies.save_announcement(
+                        company,
+                        {
+                            "title": title,
+                            "body": body,
+                            "is_pinned": pinned,
+                            "published_on": today - dt.timedelta(days=3),
+                            "expires_on": today + dt.timedelta(days=30),
+                        },
+                        user,
+                    )
+                if user is not None:
+                    SavedReport.objects.create(
+                        tenant_id=company.tenant_id,
+                        company=company,
+                        name="Headcount by branch",
+                        report_code="headcount",
+                        filters={"group_by": "branch"},
+                        owner=user,
+                        is_shared=True,
+                    )
+            self.stdout.write(f"  {company}: announcements and a saved report")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

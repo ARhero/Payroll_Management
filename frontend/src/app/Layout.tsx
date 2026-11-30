@@ -40,6 +40,8 @@ import {
   GraduationCap,
   Plane,
   Target,
+  BarChart3,
+  Megaphone,
   type LucideIcon,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -50,6 +52,7 @@ import { api } from '@/lib/api';
 import { cn } from '@/lib/cn';
 
 import { useAuth } from './auth';
+import { GlobalSearch } from './GlobalSearch';
 
 type NavItem = {
   to: string;
@@ -145,6 +148,14 @@ const NAV: { section: string; items: NavItem[] }[] = [
         label: 'Helpdesk',
         icon: LifeBuoy,
         perm: 'helpdesk.view',
+        scope: 'company',
+      },
+      { to: '/reports', label: 'Reports', icon: BarChart3, perm: 'report.view', scope: 'team' },
+      {
+        to: '/admin/announcements',
+        label: 'Announcements',
+        icon: Megaphone,
+        perm: 'policy.edit',
         scope: 'company',
       },
       { to: '/assets', label: 'Assets', icon: Laptop, perm: 'asset.view', scope: 'company' },
@@ -358,6 +369,7 @@ export function Layout() {
           </span>
         )}
         <div className="ml-auto flex items-center gap-1">
+          <GlobalSearch />
           <UnreadBell />
           <Link
             to="/settings/security"

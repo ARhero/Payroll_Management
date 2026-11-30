@@ -185,8 +185,9 @@ SYSTEM_ROLES: list[SystemRole] = [
             *_pick("onboarding", "view", "edit"),
             *_pick("training", "view", "create"),
             "asset.view",
+            *_pick("report", "view", "export"),
         ],
-        "Team attendance and leave, approvals and appraisals for reports.",
+        "Team attendance and leave, approvals, appraisals and team reports.",
     ),
     SystemRole("employee", "Employee", "own", ESS_SELF, "Self-service on own data."),
     SystemRole(

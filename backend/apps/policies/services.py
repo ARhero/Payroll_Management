@@ -13,7 +13,7 @@ from apps.core import audit, notifications
 from apps.employees.models import Employee
 from apps.org.models import Company
 
-from .models import Acknowledgement, Policy, PolicyVersion
+from .models import Acknowledgement, Announcement, Policy, PolicyVersion
 
 ACTIVE = ("active", "probation", "notice")
 POLICY_TYPES = {".pdf": b"%PDF"}
@@ -128,3 +128,52 @@ def ensure_policy(company: Company, title: str, category: str = "") -> Policy:
         defaults={"tenant_id": company.tenant_id, "category": category},
     )
     return p
+
+
+# ---------------------------------------------------------------------------- announcements
+ANNOUNCEMENT_FIELDS = ("title", "body", "branch", "published_on", "expires_on", "is_pinned")
+
+
+def announcements_for(company: Company, today: dt.date, branch_id: int | None) -> Any:
+    from django.db.models import Q
+
+    return Announcement.objects.filter(company=company, published_on__lte=today).filter(
+        Q(expires_on__isnull=True) | Q(expires_on__gte=today),
+        Q(branch__isnull=True) | Q(branch_id=branch_id),
+    )
+
+
+@transaction.atomic
+def save_announcement(
+    company: Company, data: dict[str, Any], user: Any, instance: Announcement | None = None
+) -> Announcement:
+    before = audit.snapshot(instance) if instance else None
+    a = instance or Announcement(tenant_id=company.tenant_id, company=company)
+    for key in ANNOUNCEMENT_FIELDS:
+        if key in data:
+            setattr(a, key, data[key])
+    if not a.published_on:
+        a.published_on = timezone.localdate()
+    if a.expires_on and a.expires_on < a.published_on:
+        raise ValidationError({"expires_on": "Must be on or after the publish date."})
+    a.save()
+    audit.record("update" if instance else "create", a, before=before, after=audit.snapshot(a))
+    if instance is None and a.published_on <= timezone.localdate():
+        people = Employee.objects.filter(
+            company=company, status__in=["active", "probation", "notice"], user__isnull=False
+        )
+        if a.branch_id:
+            people = people.filter(branch_id=a.branch_id)
+        notifications.notify(
+            [e.user for e in people.select_related("user")],
+            "announcement.published",
+            {"title": a.title},
+            link="/",
+            email=False,
+        )
+    return a
+
+
+def delete_announcement(a: Announcement) -> None:
+    audit.record("delete", a, before=audit.snapshot(a))
+    a.delete()

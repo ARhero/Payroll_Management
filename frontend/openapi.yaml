@@ -4,6 +4,100 @@ info:
   version: 1.0.0
   description: HRMS, Payroll, Statutory Compliance and ESS API (India).
 paths:
+  /api/v1/announcements/:
+    get:
+      operationId: announcements_list
+      description: HR manages announcements; employees see them on Home (dashboard).
+      tags:
+      - announcements
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: announcements_create
+      description: HR manages announcements; employees see them on Home (dashboard).
+      tags:
+      - announcements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnnouncementInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnnouncementInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnnouncementInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/announcements/{public_id}/:
+    patch:
+      operationId: announcements_partial_update
+      description: HR manages announcements; employees see them on Home (dashboard).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - announcements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAnnouncementInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAnnouncementInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAnnouncementInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: announcements_destroy
+      description: HR manages announcements; employees see them on Home (dashboard).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - announcements
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/approvals/:
     get:
       operationId: approvals_list
@@ -2555,6 +2649,70 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/dashboards/compliance/:
+    get:
+      operationId: dashboards_compliance_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - dashboards
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/dashboards/hr/:
+    get:
+      operationId: dashboards_hr_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - dashboards
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/dashboards/me/:
+    get:
+      operationId: dashboards_me_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - dashboards
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/dashboards/payroll/:
+    get:
+      operationId: dashboards_payroll_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - dashboards
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/departments/:
     get:
       operationId: departments_list
@@ -4481,7 +4639,7 @@ paths:
           description: ''
   /api/v1/exits/:
     get:
-      operationId: exits_retrieve
+      operationId: exits_list
       description: Resolve the active company before permission checks run.
       parameters:
       - in: query
@@ -4529,7 +4687,7 @@ paths:
           description: ''
   /api/v1/exits/{public_id}/:
     get:
-      operationId: exits_retrieve_2
+      operationId: exits_retrieve
       description: Resolve the active company before permission checks run.
       parameters:
       - in: path
@@ -6146,7 +6304,7 @@ paths:
           description: ''
   /api/v1/me/form16/:
     get:
-      operationId: me_form16_retrieve
+      operationId: me_form16_list
       description: Resolve the active company before permission checks run.
       tags:
       - me
@@ -6162,7 +6320,7 @@ paths:
           description: ''
   /api/v1/me/form16/{public_id}/:
     get:
-      operationId: me_form16_retrieve_2
+      operationId: me_form16_retrieve
       description: Resolve the active company before permission checks run.
       parameters:
       - in: query
@@ -6438,7 +6596,7 @@ paths:
           description: ''
   /api/v1/me/payslips/:
     get:
-      operationId: me_payslips_retrieve
+      operationId: me_payslips_list
       description: Resolve the active company before permission checks run.
       tags:
       - me
@@ -6454,7 +6612,7 @@ paths:
           description: ''
   /api/v1/me/payslips/{public_id}/:
     get:
-      operationId: me_payslips_retrieve_2
+      operationId: me_payslips_retrieve
       description: Resolve the active company before permission checks run.
       parameters:
       - in: path
@@ -10593,6 +10751,241 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/reports/:
+    get:
+      operationId: reports_catalogue
+      description: Resolve the active company before permission checks run.
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{code}/run/:
+    post:
+      operationId: reports_run_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+          pattern: ^[a-z_]+$
+        required: true
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRunInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportRunInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportRunInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/exports/:
+    get:
+      operationId: reports_exports_list
+      description: The caller's own exports. Files are only ever returned to the person
+        who asked.
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: reports_exports_create
+      description: The caller's own exports. Files are only ever returned to the person
+        who asked.
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportExportInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportExportInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportExportInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/exports/{public_id}/:
+    get:
+      operationId: reports_exports_retrieve
+      description: The caller's own exports. Files are only ever returned to the person
+        who asked.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/exports/{public_id}/file/:
+    get:
+      operationId: reports_exports_file_retrieve
+      description: The caller's own exports. Files are only ever returned to the person
+        who asked.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportFileUrl'
+          description: ''
+  /api/v1/reports/saved/:
+    get:
+      operationId: reports_saved_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: reports_saved_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SavedReportInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SavedReportInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SavedReportInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/saved/{public_id}/:
+    patch:
+      operationId: reports_saved_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: reports_saved_destroy
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - reports
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/role-assignments/:
     get:
       operationId: role_assignments_list
@@ -10714,6 +11107,27 @@ paths:
               schema:
                 $ref: '#/components/schemas/Role'
           description: ''
+  /api/v1/search/:
+    get:
+      operationId: search_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - search
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/states/:
     get:
       operationId: states_list
@@ -10755,7 +11169,7 @@ paths:
           description: ''
   /api/v1/tax/declarations/:
     get:
-      operationId: tax_declarations_retrieve
+      operationId: tax_declarations_list
       description: Resolve the active company before permission checks run.
       parameters:
       - in: query
@@ -10780,7 +11194,7 @@ paths:
           description: ''
   /api/v1/tax/declarations/{public_id}/:
     get:
-      operationId: tax_declarations_retrieve_2
+      operationId: tax_declarations_retrieve
       description: Resolve the active company before permission checks run.
       parameters:
       - in: path
@@ -11988,6 +12402,34 @@ components:
       - amount
       - paid_on
       - reference
+    AnnouncementInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        published_on:
+          type: string
+          format: date
+        expires_on:
+          type: string
+          format: date
+          nullable: true
+        is_pinned:
+          type: boolean
+          default: false
+      required:
+      - body
+      - title
     ApplicationInRequest:
       type: object
       properties:
@@ -14388,6 +14830,14 @@ components:
       required:
       - paid_on
       - payment_reference
+    FormatEnum:
+      enum:
+      - xlsx
+      - pdf
+      type: string
+      description: |-
+        * `xlsx` - xlsx
+        * `pdf` - pdf
     FromSessionEnum:
       enum:
       - full
@@ -16678,6 +17128,31 @@ components:
           type: string
           minLength: 1
           maxLength: 6
+    PatchedAnnouncementInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        published_on:
+          type: string
+          format: date
+        expires_on:
+          type: string
+          format: date
+          nullable: true
+        is_pinned:
+          type: boolean
+          default: false
     PatchedApprovalWorkflowRequest:
       type: object
       properties:
@@ -18210,6 +18685,43 @@ components:
           format: uuid
       required:
       - line
+    ReportExportInRequest:
+      type: object
+      properties:
+        report:
+          type: string
+          minLength: 1
+        format:
+          $ref: '#/components/schemas/FormatEnum'
+        filters:
+          type: object
+          additionalProperties: {}
+        columns:
+          type: array
+          items:
+            type: string
+            minLength: 1
+      required:
+      - format
+      - report
+    ReportFileUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    ReportRunInRequest:
+      type: object
+      properties:
+        filters:
+          type: object
+          additionalProperties: {}
+        columns:
+          type: array
+          items:
+            type: string
+            minLength: 1
     ResignRequest:
       type: object
       properties:
@@ -18621,6 +19133,28 @@ components:
       - lines
       - public_id
       - structure
+    SavedReportInRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        report_code:
+          type: string
+          minLength: 1
+        columns:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        filters:
+          type: object
+          additionalProperties: {}
+        is_shared:
+          type: boolean
+      required:
+      - name
+      - report_code
     ScopeEnum:
       enum:
       - company
