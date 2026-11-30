@@ -103,10 +103,21 @@ function EmployeeDialog({
   const { data, isLoading } = useQuery({
     queryKey: ['payroll-run-employee', run.public_id, row?.employee.public_id],
     queryFn: () =>
-      api<RunEmployee & { lines: RunLine[]; rule_versions: Record<string, { version: number }> }>(
-        `/payroll/runs/${run.public_id}/employee/`,
-        { query: { employee: row?.employee.public_id } },
-      ),
+      api<
+        RunEmployee & {
+          lines: RunLine[];
+          rule_versions: Record<string, { version: number }>;
+          tax: {
+            regime: string;
+            total_tax: string;
+            tds_till_date: string;
+            months_remaining: number;
+            monthly_tds: string;
+          } | null;
+        }
+      >(`/payroll/runs/${run.public_id}/employee/`, {
+        query: { employee: row?.employee.public_id },
+      }),
     enabled: row !== null,
   });
   const openPayslip = async () => {
@@ -191,6 +202,15 @@ function EmployeeDialog({
             </span>
             <strong className="text-lg">Net {formatINR(data.net_pay)}</strong>
           </div>
+          {data.tax && (
+            <p className="text-sm text-slate-600">
+              Income tax ({data.tax.regime} regime):{' '}
+              {formatINR(data.tax.total_tax, { whole: true })} for the year,{' '}
+              {formatINR(data.tax.tds_till_date, { whole: true })} deducted before this month,{' '}
+              {formatINR(data.tax.monthly_tds)} this month ({data.tax.months_remaining} month(s)
+              left).
+            </p>
+          )}
           <div className="flex justify-end">
             <Button variant="secondary" onClick={() => void openPayslip()}>
               <Download className="size-4" aria-hidden />{' '}

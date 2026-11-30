@@ -5075,6 +5075,191 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/me/tax/declaration/:
+    get:
+      operationId: me_tax_declaration_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: me_tax_declaration_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeclarationInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeclarationInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeclarationInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tax/fbp/:
+    get:
+      operationId: me_tax_fbp_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: me_tax_fbp_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FBPInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FBPInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FBPInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tax/previous-employment/:
+    put:
+      operationId: me_tax_previous_employment_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviousInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PreviousInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PreviousInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tax/projection/:
+    get:
+      operationId: me_tax_projection_retrieve
+      description: 'GET: old vs new regime with saved declarations. POST: the same
+        with what-if amounts.'
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: me_tax_projection_create
+      description: 'GET: old vs new regime with saved declarations. POST: the same
+        with what-if amounts.'
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WhatIfRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WhatIfRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WhatIfRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tax/proofs/:
+    post:
+      operationId: me_tax_proofs_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProofInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/notifications/:
     get:
       operationId: notifications_list
@@ -6896,6 +7081,415 @@ paths:
               schema:
                 $ref: '#/components/schemas/State'
           description: ''
+  /api/v1/tax/declarations/:
+    get:
+      operationId: tax_declarations_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/declarations/{public_id}/:
+    get:
+      operationId: tax_declarations_retrieve_2
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: tax_declarations_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeclarationInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeclarationInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeclarationInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/declarations/{public_id}/proof/:
+    get:
+      operationId: tax_declarations_proof_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: proof
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProofUrl'
+          description: ''
+  /api/v1/tax/declarations/{public_id}/review/:
+    post:
+      operationId: tax_declarations_review_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProofReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProofReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProofReviewRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/declarations/{public_id}/verify/:
+    post:
+      operationId: tax_declarations_verify_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/fbp-heads/:
+    get:
+      operationId: tax_fbp_heads_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FBPHead'
+          description: ''
+    post:
+      operationId: tax_fbp_heads_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FBPHead'
+          description: ''
+  /api/v1/tax/fbp-heads/{public_id}/:
+    get:
+      operationId: tax_fbp_heads_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FBPHead'
+          description: ''
+    put:
+      operationId: tax_fbp_heads_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FBPHeadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FBPHead'
+          description: ''
+    patch:
+      operationId: tax_fbp_heads_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFBPHeadRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFBPHeadRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFBPHeadRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FBPHead'
+          description: ''
+    delete:
+      operationId: tax_fbp_heads_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/tax/fbp-heads/settle/:
+    post:
+      operationId: tax_fbp_heads_settle_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FBPSettleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FBPSettleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FBPSettleRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/rules/:
+    get:
+      operationId: tax_rules_retrieve
+      description: Read-only tax rules for a FY (edited by the platform admin).
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/tax/settings/:
+    get:
+      operationId: tax_settings_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - tax
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+          description: ''
+    patch:
+      operationId: tax_settings_partial_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - tax
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+          description: ''
   /api/v1/users/:
     get:
       operationId: users_list
@@ -8287,6 +8881,30 @@ components:
       description: |-
         * `approve` - approve
         * `reject` - reject
+    DeclarationInRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+        regime:
+          $ref: '#/components/schemas/RegimeEnum'
+        rent_metro:
+          type: boolean
+        landlord_name:
+          type: string
+        landlord_pan:
+          oneOf:
+          - type: string
+            pattern: ^([A-Z]{5}[0-9]{4}[A-Z])?$
+          - type: string
+            maxLength: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemInRequest'
+        submit:
+          type: boolean
+          default: false
     Department:
       type: object
       description: Restrict FK choices to the active company (no cross-company references).
@@ -9097,6 +9715,62 @@ components:
       required:
       - employer
       - from_date
+    FBPHead:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        category:
+          type: string
+        category_name:
+          type: string
+          readOnly: true
+        annual_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+      required:
+      - annual_limit
+      - category
+      - category_name
+      - public_id
+    FBPHeadRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          minLength: 1
+        annual_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+      required:
+      - annual_limit
+      - category
+    FBPInRequest:
+      type: object
+      properties:
+        amounts:
+          type: object
+          additionalProperties:
+            type: string
+            format: decimal
+            pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      required:
+      - amounts
+    FBPSettleRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+      required:
+      - fy
     FamilyMember:
       type: object
       properties:
@@ -9400,6 +10074,22 @@ components:
       required:
       - file
       - kind
+    ItemInRequest:
+      type: object
+      properties:
+        head:
+          type: string
+          minLength: 1
+        declared_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        details:
+          type: object
+          additionalProperties: {}
+      required:
+      - declared_amount
+      - head
     JobChangeEventEnum:
       enum:
       - transfer
@@ -11125,6 +11815,30 @@ components:
           maxLength: 120
         is_active:
           type: boolean
+    PatchedDeclarationInRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+        regime:
+          $ref: '#/components/schemas/RegimeEnum'
+        rent_metro:
+          type: boolean
+        landlord_name:
+          type: string
+        landlord_pan:
+          oneOf:
+          - type: string
+            pattern: ^([A-Z]{5}[0-9]{4}[A-Z])?$
+          - type: string
+            maxLength: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemInRequest'
+        submit:
+          type: boolean
+          default: false
     PatchedDepartmentRequest:
       type: object
       description: Restrict FK choices to the active company (no cross-company references).
@@ -11332,6 +12046,18 @@ components:
           type: string
           format: date
           nullable: true
+    PatchedFBPHeadRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          minLength: 1
+        annual_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
     PatchedFamilyMemberRequest:
       type: object
       properties:
@@ -11730,6 +12456,37 @@ components:
           format: date
       required:
       - annual_ctc
+    PreviousInRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+        employer_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        taxable_salary:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        provident_fund:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          default: '0.00'
+        professional_tax:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          default: '0.00'
+        tds:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - employer_name
+      - taxable_salary
     ProcessMonthRequest:
       type: object
       properties:
@@ -11774,6 +12531,58 @@ components:
           maxLength: 300
       required:
       - changes
+    ProofInRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+        head:
+          type: string
+          minLength: 1
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        file:
+          type: string
+          format: binary
+      required:
+      - amount
+      - file
+      - head
+    ProofReviewRequest:
+      type: object
+      properties:
+        proof:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/ProofReviewStatusEnum'
+        accepted_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        remarks:
+          type: string
+      required:
+      - proof
+      - status
+    ProofReviewStatusEnum:
+      enum:
+      - accepted
+      - rejected
+      type: string
+      description: |-
+        * `accepted` - accepted
+        * `rejected` - rejected
+    ProofUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     ProrationEnum:
       enum:
       - calendar
@@ -11794,6 +12603,14 @@ components:
         * `revision` - revision
         * `promotion` - promotion
         * `correction` - correction
+    RegimeEnum:
+      enum:
+      - old
+      - new
+      type: string
+      description: |-
+        * `old` - old
+        * `new` - new
     Regularization:
       type: object
       properties:
@@ -12870,6 +13687,25 @@ components:
           type: boolean
       required:
       - name
+    WhatIfRequest:
+      type: object
+      properties:
+        claims:
+          type: object
+          additionalProperties:
+            type: string
+            format: decimal
+            pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        rent_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        rent_metro:
+          type: boolean
+        parents_senior:
+          type: boolean
+      required:
+      - claims
     _S:
       type: object
       properties:

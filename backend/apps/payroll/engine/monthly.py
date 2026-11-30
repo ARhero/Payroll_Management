@@ -127,6 +127,7 @@ class MonthInput:
     loans: tuple[LoanDue, ...] = ()
     arrears: tuple[ArrearItem, ...] = ()
     tds: Decimal = ZERO
+    tds_rule: dict[str, Any] | None = None
 
     @property
     def month(self) -> int:
@@ -171,6 +172,7 @@ class MonthInput:
                 for a in d["arrears"]
             ),
             tds=decimal(d["tds"]),
+            tds_rule=d.get("tds_rule"),
         )
 
 
@@ -380,7 +382,12 @@ def compute_month(inp: MonthInput, opts: Options, rules: Rules) -> MonthResult:
         add("LWF_EE", DEDUCTION, lwf.employee, wages["lwf"], lwf.ref)
         add("LWF_ER", EMPLOYER, lwf.employer, wages["lwf"], lwf.ref)
     if inp.tds > 0:
-        add("TDS", DEDUCTION, round_money(inp.tds), None, None)
+        tds = round_money(inp.tds)
+        lines.append(
+            Line("TDS", SYSTEM_NAMES["TDS"], DEDUCTION, tds, ORDER["TDS"], rule=inp.tds_rule)
+        )
+        if inp.tds_rule:
+            versions["tds"] = inp.tds_rule
 
     # ---- arrears (differences for past months, outside this month's statutory bases)
     for a in inp.arrears:

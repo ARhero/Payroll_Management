@@ -705,9 +705,22 @@ class RunViewSet(
         if pe is None:
             raise Http404
         snap = pe.input_snapshot.get("input", {})
+        tax = getattr(pe, "tax_computation", None)
         return Response(
             {
                 **RunEmployeeSerializer(pe).data,
+                "tax": (
+                    {
+                        "regime": tax.regime,
+                        "total_tax": str(tax.total_tax),
+                        "tds_till_date": str(tax.tds_till_date),
+                        "months_remaining": tax.months_remaining,
+                        "monthly_tds": str(tax.monthly_tds),
+                        "lines": tax.lines,
+                    }
+                    if tax
+                    else None
+                ),
                 "lines": RunLineSerializer(pe.lines.all(), many=True).data,
                 "rule_versions": pe.rule_versions,
                 "inputs": {

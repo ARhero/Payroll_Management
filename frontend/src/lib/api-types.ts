@@ -1896,6 +1896,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/tax/declaration/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_tax_declaration_retrieve"];
+        /** @description Resolve the active company before permission checks run. */
+        put: operations["me_tax_declaration_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tax/fbp/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_tax_fbp_retrieve"];
+        /** @description Resolve the active company before permission checks run. */
+        put: operations["me_tax_fbp_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tax/previous-employment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Resolve the active company before permission checks run. */
+        put: operations["me_tax_previous_employment_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tax/projection/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET: old vs new regime with saved declarations. POST: the same with what-if amounts. */
+        get: operations["me_tax_projection_retrieve"];
+        put?: never;
+        /** @description GET: old vs new regime with saved declarations. POST: the same with what-if amounts. */
+        post: operations["me_tax_projection_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tax/proofs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_tax_proofs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/": {
         parameters: {
             query?: never;
@@ -2784,6 +2872,182 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tax/declarations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["tax_declarations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/declarations/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["tax_declarations_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["tax_declarations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tax/declarations/{public_id}/proof/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["tax_declarations_proof_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/declarations/{public_id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["tax_declarations_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/declarations/{public_id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["tax_declarations_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/fbp-heads/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["tax_fbp_heads_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["tax_fbp_heads_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/fbp-heads/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["tax_fbp_heads_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["tax_fbp_heads_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["tax_fbp_heads_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["tax_fbp_heads_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tax/fbp-heads/settle/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["tax_fbp_heads_settle_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/rules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Read-only tax rules for a FY (edited by the platform admin). */
+        get: operations["tax_rules_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["tax_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["tax_settings_partial_update"];
+        trace?: never;
+    };
     "/api/v1/users/": {
         parameters: {
             query?: never;
@@ -3354,6 +3618,16 @@ export interface components {
          * @enum {string}
          */
         DecisionEnum: "approve" | "reject";
+        DeclarationInRequest: {
+            fy?: number;
+            regime?: components["schemas"]["RegimeEnum"];
+            rent_metro?: boolean;
+            landlord_name?: string;
+            landlord_pan?: string;
+            items?: components["schemas"]["ItemInRequest"][];
+            /** @default false */
+            submit: boolean;
+        };
         /** @description Restrict FK choices to the active company (no cross-company references). */
         Department: {
             /** Format: uuid */
@@ -3668,6 +3942,29 @@ export interface components {
             /** Format: date */
             to_date?: string | null;
         };
+        FBPHead: {
+            /** Format: uuid */
+            readonly public_id: string;
+            category: string;
+            readonly category_name: string;
+            /** Format: decimal */
+            annual_limit: string;
+            is_active?: boolean;
+        };
+        FBPHeadRequest: {
+            category: string;
+            /** Format: decimal */
+            annual_limit: string;
+            is_active?: boolean;
+        };
+        FBPInRequest: {
+            amounts: {
+                [key: string]: string;
+            };
+        };
+        FBPSettleRequest: {
+            fy: number;
+        };
         FamilyMember: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3786,6 +4083,14 @@ export interface components {
             kind: string;
             /** Format: binary */
             file: string;
+        };
+        ItemInRequest: {
+            head: string;
+            /** Format: decimal */
+            declared_amount: string;
+            details?: {
+                [key: string]: unknown;
+            };
         };
         /**
          * @description * `transfer` - Transfer
@@ -4735,6 +5040,16 @@ export interface components {
             name?: string;
             is_active?: boolean;
         };
+        PatchedDeclarationInRequest: {
+            fy?: number;
+            regime?: components["schemas"]["RegimeEnum"];
+            rent_metro?: boolean;
+            landlord_name?: string;
+            landlord_pan?: string;
+            items?: components["schemas"]["ItemInRequest"][];
+            /** @default false */
+            submit: boolean;
+        };
         /** @description Restrict FK choices to the active company (no cross-company references). */
         PatchedDepartmentRequest: {
             name?: string;
@@ -4816,6 +5131,12 @@ export interface components {
             from_date?: string;
             /** Format: date */
             to_date?: string | null;
+        };
+        PatchedFBPHeadRequest: {
+            category?: string;
+            /** Format: decimal */
+            annual_limit?: string;
+            is_active?: boolean;
         };
         PatchedFamilyMemberRequest: {
             name?: string;
@@ -4997,6 +5318,27 @@ export interface components {
             /** Format: date */
             effective_from?: string;
         };
+        PreviousInRequest: {
+            fy?: number;
+            employer_name: string;
+            /** Format: decimal */
+            taxable_salary: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            provident_fund: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            professional_tax: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            tds: string;
+        };
         ProcessMonthRequest: {
             month: string;
         };
@@ -5014,6 +5356,31 @@ export interface components {
             changes: unknown;
             reason?: string;
         };
+        ProofInRequest: {
+            fy?: number;
+            head: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: binary */
+            file: string;
+        };
+        ProofReviewRequest: {
+            /** Format: uuid */
+            proof: string;
+            status: components["schemas"]["ProofReviewStatusEnum"];
+            /** Format: decimal */
+            accepted_amount?: string | null;
+            remarks?: string;
+        };
+        /**
+         * @description * `accepted` - accepted
+         *     * `rejected` - rejected
+         * @enum {string}
+         */
+        ProofReviewStatusEnum: "accepted" | "rejected";
+        ProofUrl: {
+            url: string;
+        };
         /**
          * @description * `calendar` - Calendar days of the month
          *     * `fixed` - Fixed divisor (e.g. 30)
@@ -5028,6 +5395,12 @@ export interface components {
          * @enum {string}
          */
         ReasonEnum: "join" | "revision" | "promotion" | "correction";
+        /**
+         * @description * `old` - old
+         *     * `new` - new
+         * @enum {string}
+         */
+        RegimeEnum: "old" | "new";
         Regularization: {
             /** Format: uuid */
             readonly public_id: string;
@@ -5508,6 +5881,15 @@ export interface components {
             name: string;
             rules?: unknown;
             is_default?: boolean;
+        };
+        WhatIfRequest: {
+            claims: {
+                [key: string]: string;
+            };
+            /** Format: decimal */
+            rent_paid?: string;
+            rent_metro?: boolean;
+            parents_senior?: boolean;
         };
         _S: {
             /** Format: uuid */
@@ -10031,6 +10413,204 @@ export interface operations {
             };
         };
     };
+    me_tax_declaration_retrieve: {
+        parameters: {
+            query?: {
+                fy?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_declaration_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclarationInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DeclarationInRequest"];
+                "multipart/form-data": components["schemas"]["DeclarationInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_fbp_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_fbp_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FBPInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FBPInRequest"];
+                "multipart/form-data": components["schemas"]["FBPInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_previous_employment_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviousInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PreviousInRequest"];
+                "multipart/form-data": components["schemas"]["PreviousInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_projection_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_projection_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["WhatIfRequest"];
+                "multipart/form-data": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tax_proofs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ProofInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     notifications_list: {
         parameters: {
             query?: {
@@ -11699,6 +12279,390 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["State"];
+                };
+            };
+        };
+    };
+    tax_declarations_retrieve: {
+        parameters: {
+            query?: {
+                fy?: number;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_declarations_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_declarations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDeclarationInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDeclarationInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDeclarationInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_declarations_proof_retrieve: {
+        parameters: {
+            query: {
+                proof: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProofUrl"];
+                };
+            };
+        };
+    };
+    tax_declarations_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProofReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProofReviewRequest"];
+                "multipart/form-data": components["schemas"]["ProofReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_declarations_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_fbp_heads_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FBPHead"][];
+                };
+            };
+        };
+    };
+    tax_fbp_heads_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FBPHeadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FBPHeadRequest"];
+                "multipart/form-data": components["schemas"]["FBPHeadRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FBPHead"];
+                };
+            };
+        };
+    };
+    tax_fbp_heads_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FBPHead"];
+                };
+            };
+        };
+    };
+    tax_fbp_heads_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FBPHeadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FBPHeadRequest"];
+                "multipart/form-data": components["schemas"]["FBPHeadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FBPHead"];
+                };
+            };
+        };
+    };
+    tax_fbp_heads_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    tax_fbp_heads_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFBPHeadRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFBPHeadRequest"];
+                "multipart/form-data": components["schemas"]["PatchedFBPHeadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FBPHead"];
+                };
+            };
+        };
+    };
+    tax_fbp_heads_settle_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FBPSettleRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FBPSettleRequest"];
+                "multipart/form-data": components["schemas"]["FBPSettleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_rules_retrieve: {
+        parameters: {
+            query?: {
+                fy?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    tax_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settings"];
+                };
+            };
+        };
+    };
+    tax_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settings"];
                 };
             };
         };

@@ -16,6 +16,7 @@ from django.utils import timezone
 from apps.attendance.models import AttendancePeriod
 from apps.employees.models import Employee
 from apps.org.models import Company
+from apps.tax import demo as tax_demo
 
 from . import inputs, loans, services
 from .models import (
@@ -91,6 +92,7 @@ def seed_company(company: Company, rng: random.Random) -> dict[str, object]:
     phone = ReimbursementCategory.objects.get(company=company, code="PHONE")
     incentive = SalaryComponent.objects.get(company=company, code="INCENTIVE")
     bonus = SalaryComponent.objects.get(company=company, code="BONUS")
+    tax_stats = tax_demo.seed_company(company, rng, first, staff)
     times: dict[str, float] = {}
     revised = 0
     for index, period in enumerate(periods):
@@ -162,4 +164,5 @@ def seed_company(company: Company, rng: random.Random) -> dict[str, object]:
         "runs": PayrollRun.objects.filter(company=company).count(),
         "revisions_with_arrears": revised,
         "process_seconds": times,
+        **tax_stats,
     }

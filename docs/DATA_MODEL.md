@@ -882,6 +882,8 @@ erDiagram
 
 Section numbers and form names are labels in `DEDUCTION_HEAD.section_label` / `TAX_REGIME.act`, because the Income-tax Act, 2025 renumbers them from tax year 2026-27 (see D-008).
 
+**As built (Phase 4):** rebate fields live on `TaxRegime`; `EXEMPTION_LIMIT` is folded into per-FY `DeductionHead` rows (limit, senior limit, params) plus `DeductionGroup` for shared limits; `TAX_COMPUTATION_LINE` is a JSON `lines` column on `TaxComputation`; `OPENING_YTD` is `OpeningTaxBalance` (amounts by tax purpose, not per component). FBP adds `FBPHead` (claim category + yearly limit) and `FBPAllocation` (employee, FY, head, amount, effective month). See D-035 and D-036.
+
 ---
 
 ## 6. Statutory rule tables (global, effective-dated)

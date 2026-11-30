@@ -97,6 +97,14 @@ def submit_claim(
                     "amount": f"Monthly limit for {category.name} is ₹{category.monthly_limit}; ₹{used} already claimed."
                 }
             )
+    from apps.tax.services import fbp_balance
+
+    balance = fbp_balance(employee, category.pk, bill_date)
+    if balance is not None and amount > balance:
+        left = max(balance, Decimal("0"))
+        raise ValidationError(
+            {"amount": f"Only ₹{left} of your {category.name} allocation is left."}
+        )
     claim = ReimbursementClaim.objects.create(
         tenant_id=employee.tenant_id,
         company_id=employee.company_id,
@@ -171,9 +179,12 @@ def add_adjustment(
     component: SalaryComponent,
     amount: Decimal,
     remarks: str,
+    *,
+    allow_system: bool = False,
 ) -> PayrollAdjustment:
+    """`allow_system` is for internal callers (e.g. FBP settlement) posting system pay heads."""
     period_start = _month(period_start)
-    if component.company_id != employee.company_id or component.is_system:
+    if component.company_id != employee.company_id or (component.is_system and not allow_system):
         raise ValidationError({"component": "Choose one of the company's own pay heads."})
     if component.kind not in ("earning", "deduction"):
         raise ValidationError({"component": "Only earnings and deductions can be adjusted."})

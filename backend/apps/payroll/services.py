@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import Any
 
@@ -22,6 +22,10 @@ from apps.leave.engine import month_bounds
 from apps.org.models import Company
 from apps.statutory import engine as stat
 from apps.statutory.selectors import MissingRule, RuleBook
+from apps.tax import selectors as tax_selectors
+from apps.tax import services as tax_services
+from apps.tax.engine import TaxRuleError
+from apps.tax.models import FBPAllocation, TaxComputation
 
 from .engine import monthly as m
 from .engine.structure import (
@@ -72,6 +76,20 @@ SYSTEM_COMPONENTS: list[tuple[str, str, str, int, dict[str, bool]]] = [
         {"is_taxable": False, "is_prorated": False},
     ),
     ("REIMB_TAX", "Taxable reimbursement", ComponentKind.EARNING, 81, {"is_prorated": False}),
+    (
+        "FBP",
+        "Flexible benefits (paid as claims)",
+        ComponentKind.REIMBURSEMENT,
+        82,
+        {"is_taxable": False},
+    ),
+    (
+        "FBP_TAXABLE",
+        "Unclaimed flexible benefits",
+        ComponentKind.EARNING,
+        83,
+        {"is_prorated": False},
+    ),
     ("PF_EE", "Provident Fund", ComponentKind.DEDUCTION, 500, {"is_taxable": False}),
     ("ESI_EE", "ESI", ComponentKind.DEDUCTION, 510, {"is_taxable": False}),
     ("PT", "Professional Tax", ComponentKind.DEDUCTION, 520, {"is_taxable": False}),
@@ -85,6 +103,9 @@ SYSTEM_COMPONENTS: list[tuple[str, str, str, int, dict[str, bool]]] = [
     ("ESI_ER", "Employer ESI", ComponentKind.EMPLOYER, 740, {}),
     ("LWF_ER", "Employer LWF", ComponentKind.EMPLOYER, 750, {}),
 ]
+
+# component.tax_head values read by the tax engine (HRA exemption needs basic and HRA)
+TAX_HEADS = {"BASIC": "basic", "HRA": "hra"}
 
 STARTER_COMPONENTS: list[tuple[str, str, str, int, dict[str, bool]]] = [
     (
@@ -169,6 +190,10 @@ def ensure_setup(company: Company) -> None:
                 **{"is_taxable": True, **flags},
             },
         )
+    for code, head in TAX_HEADS.items():
+        SalaryComponent.objects.filter(company=company, code=code, tax_head="").update(
+            tax_head=head
+        )
     if not SalaryComponent.objects.filter(company=company, is_system=False).exists():
         comps = {}
         for code, name, kind, order, flags in STARTER_COMPONENTS:
@@ -179,6 +204,7 @@ def ensure_setup(company: Company) -> None:
                 name=name,
                 kind=kind,
                 payslip_order=order,
+                tax_head=TAX_HEADS.get(code, ""),
                 **flags,
             )
         structure = SalaryStructure.objects.create(
@@ -281,6 +307,15 @@ def structure_lines(structure: SalaryStructure) -> list[StructureLine]:
         )
         for sc in structure.lines.select_related("component", "base_component")
     ]
+
+
+def balancing_component(structure: SalaryStructure) -> SalaryComponent | None:
+    line = (
+        structure.lines.filter(calc_type=StructureComponent.CalcType.BALANCING)
+        .select_related("component")
+        .first()
+    )
+    return line.component if line else None
 
 
 def breakup_for(
@@ -411,6 +446,8 @@ class _Shared:
     defs: dict[str, ComponentDef]
     salary_lines: dict[int, list[EmployeeSalaryLine]]
     locked_runs: dict[dt.date, PayrollRun]
+    fbp: dict[int, list[Any]] = field(default_factory=dict)  # employee -> FBP allocations
+    balancing: dict[int, str] = field(default_factory=dict)  # structure id -> component code
 
 
 def _segments(
@@ -432,8 +469,38 @@ def _segments(
             m.SalaryAmount(shared.defs[line.component.code], line.monthly_amount)
             for line in shared.salary_lines.get(s.pk, [])
         )
+        amounts = _apply_fbp(amounts, shared, employee, s, lo)
         segments.append(m.SalarySegment(s.pk, (hi - lo).days + 1, amounts))
     return tuple(segments)
+
+
+def _apply_fbp(
+    amounts: tuple[m.SalaryAmount, ...],
+    shared: _Shared,
+    employee: Employee,
+    salary: EmployeeSalary,
+    day: dt.date,
+) -> tuple[m.SalaryAmount, ...]:
+    """Move the employee's FBP allocation out of the balancing pay head into the (claim-paid,
+    non-taxable) FBP head, from the allocation's effective month within its FY (D-036)."""
+    allocations = [
+        a
+        for a in shared.fbp.get(employee.pk, [])
+        if a.effective_from <= day and tax_selectors.fy_of(day) == a.fy_start_year
+    ]
+    code = shared.balancing.get(salary.structure_id)
+    if not allocations or code is None or "FBP" not in shared.defs:
+        return amounts
+    monthly = sum((tax_services.allocation_monthly(a) for a in allocations), ZERO)
+    out = []
+    for a in amounts:
+        if a.component.code == code:
+            monthly = min(monthly, a.monthly)
+            out.append(m.SalaryAmount(a.component, a.monthly - monthly))
+        else:
+            out.append(a)
+    out.append(m.SalaryAmount(shared.defs["FBP"], monthly))
+    return tuple(out)
 
 
 def _esi_covered(
@@ -681,13 +748,30 @@ def process_run(run: PayrollRun) -> PayrollRun:
         run.save(update_fields=["status", "error", "updated_at"])
     try:
         _compute(run)
-    except (MissingRule, ValidationError) as exc:
+    except (MissingRule, ValidationError, TaxRuleError) as exc:
         run.status = Status.FAILED
         run.error = "; ".join(exc.messages) if isinstance(exc, ValidationError) else str(exc)
         run.save(update_fields=["status", "error", "updated_at"])
         audit.record("process_failed", run, after={"error": run.error})
         return run
     return run
+
+
+def _fbp_for(employee_ids: list[int]) -> dict[int, list[FBPAllocation]]:
+    out: dict[int, list[FBPAllocation]] = defaultdict(list)
+    for a in FBPAllocation.objects.filter(
+        employee_id__in=employee_ids, head__is_active=True
+    ).select_related("head"):
+        out[a.employee_id].append(a)
+    return out
+
+
+def _balancing_codes(company: Company) -> dict[int, str]:
+    return dict(
+        StructureComponent.objects.filter(
+            structure__company=company, calc_type=StructureComponent.CalcType.BALANCING
+        ).values_list("structure_id", "component__code")
+    )
 
 
 @transaction.atomic
@@ -737,8 +821,12 @@ def _compute(run: PayrollRun) -> None:
         {c: component_def(x) for c, x in components.items()},
         salary_lines,
         locked_runs,
+        fbp=_fbp_for(ids),
+        balancing=_balancing_codes(company),
     )
     extras = _load_extras(run, ids, shared)
+    tds = tax_services.TDSContext.load(run, ids, shared.defs)
+    computations = []
     holds = set(
         SalaryHold.objects.filter(
             employee_id__in=ids, period_start=run.period_start, released_at__isnull=True
@@ -767,8 +855,15 @@ def _compute(run: PayrollRun) -> None:
             )
             continue
         inp, meta = _employee_input(employee, shared, summaries[employee.pk], own, extras)
-        result = m.compute_month(inp, shared.options, rules_for(book, inp.profile.state))
+        rules = rules_for(book, inp.profile.state)
+        result = m.compute_month(inp, shared.options, rules)
+        tax = tds.compute(employee, inp, result)
+        if tax.monthly_tds > 0:  # second pass with TDS (pure and cheap)
+            inp = replace(inp, tds=tax.monthly_tds, tds_rule=tds.book.regime(tax.regime).ref())
+            result = m.compute_month(inp, shared.options, rules)
         messages = list(result.messages)
+        if employee.pk in tds.warnings:
+            messages.append(tds.warnings[employee.pk])
         if employee.pk not in banks and result.net_pay > 0:
             messages.append("No primary bank account: excluded from the bank file.")
         pe = PayrollEmployee.objects.create(
@@ -790,6 +885,9 @@ def _compute(run: PayrollRun) -> None:
             rule_versions=result.rule_versions,
             bank_account=banks.get(employee.pk),
         )
+        computation = tds.save(pe)
+        if computation is not None:
+            computations.append(computation)
         for line in result.lines:
             comp = components.get(line.code)
             created_lines.append(
@@ -824,6 +922,7 @@ def _compute(run: PayrollRun) -> None:
             created_lines = []
             PayrollRun.objects.filter(pk=run.pk).update(processed_employees=count)
     PayrollLine.objects.bulk_create(created_lines)
+    TaxComputation.objects.bulk_create(computations)
     run.total_employees = len(employees)
     run.processed_employees = count
     run.total_gross, run.total_deductions = totals["gross"], totals["deductions"]

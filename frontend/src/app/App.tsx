@@ -24,6 +24,8 @@ import { MyPayPage } from '@/features/payroll/MyPayPage';
 import { RunDetailPage } from '@/features/payroll/RunDetailPage';
 import { RunsPage } from '@/features/payroll/RunsPage';
 import { SetupPage } from '@/features/payroll/SetupPage';
+import { MyTaxPage } from '@/features/tax/MyTaxPage';
+import { TaxAdminPage } from '@/features/tax/TaxAdminPage';
 import { TimeSettingsPage } from '@/features/time/TimeSettingsPage';
 import { ApiError } from '@/lib/api';
 
@@ -92,6 +94,15 @@ export function AppRoutes() {
         <Route path="me/attendance" element={<MyAttendancePage />} />
         <Route path="me/leave" element={<MyLeavePage />} />
         <Route path="me/pay" element={<MyPayPage />} />
+        <Route path="me/tax" element={<MyTaxPage />} />
+        <Route
+          path="payroll/tax"
+          element={
+            <RequirePermission code="tax.view" scope="company">
+              <TaxAdminPage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="payroll/runs"
           element={

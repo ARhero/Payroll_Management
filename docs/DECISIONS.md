@@ -179,3 +179,22 @@ Viewsets can require a minimum role scope (`min_scope="company"`). Employees hol
 - Finance reviews runs and marks them paid; the payroll admin processes and locks.
 - Bank file formats are illustrative layouts; confirm with the bank before use.
 - Proration is by calendar days or a fixed divisor (company setting). The employee's state for PT/LWF is taken from their current branch.
+
+## D-035 Income-tax rules per financial year; FY 2026-27 labels to verify — Accepted, items to verify
+
+- Tax rules live in `apps/tax` as per-FY tables: `TaxRegime` (standard deduction, cess, rebate ceiling/maximum and marginal relief, rounding multiples, senior-citizen ages), `TaxSlab` (per age band), `TaxSurcharge`, `DeductionGroup` (shared limits such as the 80C family) and `DeductionHead` (exemption / deduction / auto, limits, senior limits, params such as the HRA percentages). Rebate fields sit on the regime rather than a separate table. Every row is versioned and carries a verification date; the admin UI shows "Verify rates before production use" until checked.
+- FY 2025-26 is seeded with Finance Act 2025 values and 1961-Act labels. FY 2026-27 falls under the Income-tax Act, 2025: slabs and limits are seeded **unchanged** from FY 2025-26 and section labels read "<old section> equivalent (verify)". **To verify:** FY 2026-27 slabs and limits under the Finance Act 2026, and the new section numbers for TDS on salary, rebate, standard deduction and each deduction.
+- Engine: taxable income and tax rounded to ₹10 (configurable multiples); rebate marginal relief (new regime) and surcharge marginal relief; employee PF and professional tax are filled from payroll ("auto" heads) and PF fills the 80C group before declared investments; HRA exemption is the least of HRA received, rent less a % of salary, and a metro/non-metro % of salary, with rent prorated to the months HRA was received.
+- Not yet modelled: employer NPS (80CCD(2)), perquisites, income from other sources and house-property loss beyond the home-loan-interest head, LTA block-year tracking. They are heads/config to add, not engine rewrites.
+
+## D-036 Monthly TDS and flexible benefits — Accepted
+
+- **Projection:** taxable pay already paid this FY (locked, paid and reversed runs, so reversals net out) + go-live opening balance + this month + the current month's recurring taxable pay × remaining months (shortened by a known exit). PF and PT are projected from this month. Monthly TDS = (annual tax − TDS already deducted by this and any previous employer) ÷ months left including this one, never negative. The run computes the month twice (without, then with TDS); each run stores a `TaxComputation` with the rule versions, and the TDS line references the regime row.
+- **Go-live mid-year:** an `OpeningTaxBalance` per employee holds pay and TDS from this employer before payroll ran here. Runs warn when an employee has no earlier pay recorded for the FY. Bulk import of opening balances is a follow-up; the demo seeds them.
+- **Declared vs verified:** declared amounts count until the company's "verified only from" month (default January); after that, or once HR marks a declaration verified, only accepted proof amounts count. Items that need no proof keep the declared amount on verification.
+- **Regime:** the employee's declaration decides; otherwise the FY's default regime (new). Employees edit while the window is open and the declaration is not verified; payroll/HR can always edit.
+- **FBP:** an FBP head is a non-taxable claim category with a yearly limit. An allocation starts next month and moves (allocation ÷ months left) per month out of the structure's balancing pay head into a non-paid `FBP` head, so gross, PF/ESI wages and taxable pay drop. Claims against the category are capped by the allocation (employees without an allocation claim under the category's normal rules). Year-end settlement pays unclaimed amounts as the taxable `FBP_TAXABLE` earning in March.
+
+## D-037 Landlord PAN and tax proofs — Accepted
+
+Landlord PAN is stored encrypted and masked for admins (the employee sees their own). Proof files get the same type/size checks as claim bills; opening one writes an audit row.
