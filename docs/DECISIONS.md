@@ -198,3 +198,24 @@ Viewsets can require a minimum role scope (`min_scope="company"`). Employees hol
 ## D-037 Landlord PAN and tax proofs — Accepted
 
 Landlord PAN is stored encrypted and masked for admins (the employee sees their own). Proof files get the same type/size checks as claim bills; opening one writes an audit row.
+
+## D-038 Compliance file layouts — Accepted, items to verify
+
+- Portal layouts live in `apps/compliance/formats.py` with a version label stored on each filing: PF ECR 2.0 text (11 fields separated by `#~#`, whole rupees: UAN, name, gross, EPF/EPS/EDLI wages, EE share, EPS, ER share, NCP days, refunds); ESIC monthly upload (IP number, name, days, wages, reason code for zero days, last working day); PT and LWF as summary + employee workbooks; 24Q as a workbook with Deductor, Challans, Annexure I and (Q4) Annexure II sheets to key into the return-preparation utility. Layouts are file formats, not statutory numbers, so they stay in code. **To verify:** current ECR/ESIC/RPU specifications and the 24Q/Form 16 replacements under the Income-tax Act, 2025 before filing.
+- Arrear PF/ESI paid in a month is included in that month's ECR/ESI file (no separate arrear ECR yet). NCP days are the month's LOP days.
+- UAN, ESI IP and PAN appear in full only inside the generated files (needed by the portals). API rows show at most the last four characters; downloads write an audit row and need `compliance.export`.
+
+## D-039 Form 16 — Accepted
+
+- Part B is generated per employee from locked payroll and the FY's latest tax computation (HTML/PDF via the PDF adapter). Part A is uploaded as a zip of TRACES PDFs named by PAN and matched through the PAN blind index.
+- Digital-signature hook: `FORM16_SIGNER` names a callable `sign(content, content_type) -> (bytes, status)`. The default leaves documents unsigned; a failing signer marks the document "failed" and keeps the unsigned copy.
+- Employees see Form 16 in My tax only after payroll publishes it; publishing marks the FORM16 calendar item filed.
+
+## D-040 Filings, revisions, calendar, bonus and gratuity — Accepted
+
+- Every output is a `Filing` (return type, state, period, due date, totals, rows, rule versions, source runs, warnings). Regenerating an unfiled return replaces it; a filed/paid return can only be replaced by an explicit revision (new version, `revises` link, old one "superseded"); a revised 24Q carries the original token number.
+- Returns need a locked payroll for every month of the period; 24Q instead warns for months with no payroll on this system (mid-year go-live) so the earlier rows can be added in the utility. Calendar periods that end before the company's first payroll run show "before go-live" rather than overdue.
+- Status: generated → filed (acknowledgement no.) → paid (challans covering the amount due). TDS deposits are recorded per month with challan serial and BSR code and feed the 24Q challan sheet.
+- Due dates come from `ComplianceDueDate` rules (monthly / quarterly / half-yearly / annual JSON rules, per state for PT/LWF); seeded values are unverified, especially state dates.
+- **Bonus:** a month counts when the monthly bonus-wage rate is within the eligibility ceiling; the counted wage is capped at the calculation ceiling (or the company's minimum wage when higher) and pro-rated by what was earned; employees need the minimum days worked in the year. The percentage is chosen per run between the rule's minimum and maximum. Posting adds a `STAT_BONUS` one-time earning in a chosen payroll month, once.
+- **Gratuity:** service counts a part year of more than the rule's months as a full year; eligibility uses actual service (fixed-term employees use the shorter period from the Code on Social Security rule). The monthly provision shows the capped liability for everyone and the change since the previous provision; payout belongs to full & final (Phase 6).

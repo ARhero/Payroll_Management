@@ -74,7 +74,7 @@ def breakup_json(b: Breakup) -> dict[str, Any]:
 
 
 # ============================================================================ settings
-class SettingsSerializer(serializers.ModelSerializer):
+class PayrollSettingsSerializer(serializers.ModelSerializer):
     debit_account_number = serializers.CharField(write_only=True, required=False, allow_blank=True)
     debit_account_masked = serializers.SerializerMethodField()
     bank_file_format = serializers.SlugRelatedField(
@@ -105,21 +105,21 @@ class SettingsView(CompanyContextMixin, APIView):
     def get_permission_code(self, request: Request) -> str | None:
         return "payroll.view" if request.method == "GET" else "payroll.edit"
 
-    @extend_schema(responses=SettingsSerializer)
+    @extend_schema(responses=PayrollSettingsSerializer)
     def get(self, request: Request) -> Response:
         company = self.require_company(request)
         services.ensure_setup(company)
-        return Response(SettingsSerializer(services.settings_for(company)).data)
+        return Response(PayrollSettingsSerializer(services.settings_for(company)).data)
 
-    @extend_schema(request=SettingsSerializer, responses=SettingsSerializer)
+    @extend_schema(request=PayrollSettingsSerializer, responses=PayrollSettingsSerializer)
     def patch(self, request: Request) -> Response:
         obj = services.settings_for(self.require_company(request))
-        s = SettingsSerializer(obj, data=request.data, partial=True)
+        s = PayrollSettingsSerializer(obj, data=request.data, partial=True)
         s.is_valid(raise_exception=True)
         before = audit.snapshot(obj)
         obj = s.save()
         audit.record("update", obj, before=before, after=audit.snapshot(obj))
-        return Response(SettingsSerializer(obj).data)
+        return Response(PayrollSettingsSerializer(obj).data)
 
 
 class StatutoryRulesView(CompanyContextMixin, APIView):

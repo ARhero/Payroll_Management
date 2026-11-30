@@ -185,3 +185,77 @@ def active(qs: models.QuerySet, on: Any) -> models.QuerySet:
     return qs.filter(effective_from__lte=on).filter(
         Q(effective_to__isnull=True) | Q(effective_to__gte=on)
     )
+
+
+class GratuityRule(RuleBase):
+    """Payment of Gratuity Act / Code on Social Security: eligibility and formula."""
+
+    jurisdiction = models.CharField(max_length=2, default="IN", editable=False)
+    min_years = models.DecimalField(max_digits=5, decimal_places=2)
+    min_years_fixed_term = models.DecimalField(
+        max_digits=5, decimal_places=2, null=True, blank=True
+    )
+    days_numerator = models.PositiveSmallIntegerField(help_text="Days of wages per year (e.g. 15)")
+    days_denominator = models.PositiveSmallIntegerField(help_text="Days in a month (e.g. 26)")
+    max_amount = money_field()
+    round_up_after_months = models.PositiveSmallIntegerField(
+        help_text="A part year of more than this many months counts as a full year"
+    )
+
+    class Meta:
+        db_table = "statutory_gratuity_rule"
+        ordering = ["-effective_from"]
+
+    def __str__(self) -> str:
+        return f"Gratuity from {self.effective_from:%d-%m-%Y}"
+
+
+class BonusRule(RuleBase):
+    """Payment of Bonus Act / Code on Wages: eligibility, calculation ceiling, min/max %."""
+
+    jurisdiction = models.CharField(max_length=2, default="IN", editable=False)
+    eligibility_wage_ceiling = money_field(help_text="Monthly wage at or below which bonus is due")
+    calculation_wage_ceiling = money_field(
+        help_text="Monthly wage used for the calculation is capped here (or the minimum wage)"
+    )
+    min_percent = rate_field()
+    max_percent = rate_field()
+    min_days_worked = models.PositiveSmallIntegerField()
+
+    class Meta:
+        db_table = "statutory_bonus_rule"
+        ordering = ["-effective_from"]
+
+    def __str__(self) -> str:
+        return f"Bonus from {self.effective_from:%d-%m-%Y}"
+
+
+class ComplianceDueDate(RuleBase):
+    """When a return or payment is due. `rule` examples:
+    monthly  {"day": 15}                         -> 15th of the following month
+    monthly  {"day": 7, "month_overrides": {"3": "04-30"}}
+    quarterly {"quarters": {"1": "07-31", "2": "10-31", "3": "01-31", "4": "05-31"}}
+    half_yearly {"periods": [{"months": [4,5,6,7,8,9], "due": "10-15"}, ...]}
+    annual   {"due": "06-15"}                    -> date in the following FY / year
+    """
+
+    class Frequency(models.TextChoices):
+        MONTHLY = "monthly"
+        QUARTERLY = "quarterly"
+        HALF_YEARLY = "half_yearly"
+        ANNUAL = "annual"
+
+    return_type = models.CharField(max_length=30)
+    label = models.CharField(max_length=120, help_text="Return / challan name shown to users")
+    state = models.ForeignKey(
+        "org.State", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    frequency = models.CharField(max_length=12, choices=Frequency.choices)
+    rule = models.JSONField(default=dict)
+
+    class Meta:
+        db_table = "statutory_compliance_due_date"
+        ordering = ["return_type", "state"]
+
+    def __str__(self) -> str:
+        return f"{self.label} {self.state_id or ''}".strip()

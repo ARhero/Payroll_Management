@@ -233,6 +233,8 @@ FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
 TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
 OTP_TOTP_ISSUER = "Payrolls"
 ATTENDANCE_REGULARIZATION_DAYS = env.int("ATTENDANCE_REGULARIZATION_DAYS", default=30)
+# Form 16 digital signature: dotted path to `sign(content, content_type) -> (bytes, status)`
+FORM16_SIGNER = env("FORM16_SIGNER", default="apps.compliance.signing.no_signature")
 # "weasyprint" (Docker/production) or "html" where Pango/GTK is missing (D-032)
 PDF_BACKEND = env("PDF_BACKEND", default="weasyprint")
 

@@ -1,0 +1,81 @@
+{% load humanize %}<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Form 16 Part B {{ fy }} – {{ employee.full_name }}</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10px; color: #0f172a; }
+  h1 { font-size: 15px; margin: 0 0 2px; }
+  h2 { font-size: 11px; margin: 14px 0 4px; background: #f1f5f9; padding: 4px; }
+  .muted { color: #475569; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 3px 4px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .total td { font-weight: bold; border-top: 1px solid #94a3b8; }
+  .two { display: flex; gap: 16px; }
+  .two > div { flex: 1; }
+  .sign { margin-top: 28px; display: flex; justify-content: space-between; }
+  .foot { margin-top: 14px; font-size: 8.5px; color: #64748b; }
+</style>
+</head>
+<body>
+<h1>Form 16 — Part B</h1>
+<div class="muted">Certificate of tax deducted at source on salary · {{ assessment_label }} · Financial year {{ fy }}</div>
+
+<div class="two" style="margin-top:10px">
+  <div>
+    <h2>Employer (deductor)</h2>
+    <table>
+      <tr><td>Name</td><td>{{ company.legal_name }}</td></tr>
+      <tr><td>Address</td><td>{{ address }}</td></tr>
+      <tr><td>TAN</td><td>{{ company.tan|default:"—" }}</td></tr>
+      <tr><td>PAN</td><td>{{ company.pan|default:"—" }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Employee</h2>
+    <table>
+      <tr><td>Name</td><td>{{ employee.full_name }}</td></tr>
+      <tr><td>Employee code</td><td>{{ employee.employee_code }}</td></tr>
+      <tr><td>PAN</td><td>{{ employee.pan|default:"Not available" }}</td></tr>
+      <tr><td>Period with employer</td><td>{{ period_from|date:"d-m-Y" }} to {{ period_to|date:"d-m-Y" }}</td></tr>
+      <tr><td>Tax regime</td><td>{{ regime }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>1. Salary paid</h2>
+<table>
+  {% for name, amount in earnings %}<tr><td>{{ name }}</td><td class="n">{{ amount|floatformat:2|intcomma }}</td></tr>{% endfor %}
+  {% if previous %}<tr><td>Salary from previous employer ({{ previous.employer_name }})</td><td class="n">{{ previous.taxable_salary|floatformat:2|intcomma }}</td></tr>{% endif %}
+  <tr class="total"><td>Gross salary</td><td class="n">{{ comp.gross_salary|floatformat:2|intcomma }}</td></tr>
+</table>
+
+<h2>2. Exemptions, deductions and tax</h2>
+<table>
+  <thead><tr><th>Item</th><th>Section</th><th class="n">Amount (₹)</th></tr></thead>
+  <tbody>
+  {% for l in lines %}{% if l.code != "GROSS" and l.code != "PREV" %}
+    <tr{% if l.code == "TOTAL" or l.code == "TAXABLE" %} class="total"{% endif %}><td>{{ l.label }}</td><td>{{ l.section }}</td><td class="n">{{ l.amount|floatformat:2|intcomma }}</td></tr>
+  {% endif %}{% endfor %}
+  </tbody>
+</table>
+
+<h2>3. Tax deducted and deposited (by quarter)</h2>
+<table>
+  {% for q, amount in quarters %}<tr><td>{{ q }}</td><td class="n">{{ amount|floatformat:2|intcomma }}</td></tr>{% endfor %}
+  {% if previous %}<tr><td>Deducted by previous employer</td><td class="n">{{ previous.tds|floatformat:2|intcomma }}</td></tr>{% endif %}
+  <tr class="total"><td>Total deducted by this employer</td><td class="n">{{ tds_total|floatformat:2|intcomma }}</td></tr>
+</table>
+
+<div class="sign">
+  <div>Place: {{ signatory.form16_signatory_place|default:"—" }}<br>Date: {{ generated_on|date:"d-m-Y" }}</div>
+  <div style="text-align:right">
+    {{ signatory.responsible_person_name|default:"Authorised signatory" }}<br>
+    {{ signatory.responsible_person_designation }}
+  </div>
+</div>
+<p class="foot">Part A (from TRACES) is issued separately. Figures come from payroll; check against the TDS return before issue.</p>
+</body>
+</html>

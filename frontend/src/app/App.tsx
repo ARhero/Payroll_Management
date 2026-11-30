@@ -19,6 +19,7 @@ import { LeaveSettingsPage } from '@/features/time/LeaveSettingsPage';
 import { MyAttendancePage } from '@/features/time/MyAttendancePage';
 import { MyLeavePage } from '@/features/time/MyLeavePage';
 import { AttendanceLockPage, RegisterPage, TeamLeavePage } from '@/features/time/TeamPages';
+import { CompliancePage } from '@/features/compliance/CompliancePage';
 import { InputsPage } from '@/features/payroll/InputsPage';
 import { MyPayPage } from '@/features/payroll/MyPayPage';
 import { RunDetailPage } from '@/features/payroll/RunDetailPage';
@@ -95,6 +96,14 @@ export function AppRoutes() {
         <Route path="me/leave" element={<MyLeavePage />} />
         <Route path="me/pay" element={<MyPayPage />} />
         <Route path="me/tax" element={<MyTaxPage />} />
+        <Route
+          path="payroll/compliance"
+          element={
+            <RequirePermission code="compliance.view" scope="company">
+              <CompliancePage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="payroll/tax"
           element={

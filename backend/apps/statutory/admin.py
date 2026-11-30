@@ -5,7 +5,16 @@ from typing import Any
 from django.contrib import admin, messages
 from django.http import HttpRequest
 
-from .models import ESIRule, LWFRule, PFRule, PTSlab, WageDefinitionRule
+from .models import (
+    BonusRule,
+    ComplianceDueDate,
+    ESIRule,
+    GratuityRule,
+    LWFRule,
+    PFRule,
+    PTSlab,
+    WageDefinitionRule,
+)
 
 BANNER = (
     "Verify rates before production use: every row without a 'verified on' date was seeded "
@@ -98,6 +107,49 @@ class WageDefinitionRuleAdmin(RuleAdmin):
         "effective_from",
         "effective_to",
         "exclusion_cap_percent",
+        "version",
+        "verified_on",
+    )
+
+
+@admin.register(GratuityRule)
+class GratuityRuleAdmin(RuleAdmin):
+    list_filter = ("verified_on",)
+    list_display = (
+        "effective_from",
+        "effective_to",
+        "min_years",
+        "min_years_fixed_term",
+        "max_amount",
+        "version",
+        "verified_on",
+    )
+
+
+@admin.register(BonusRule)
+class BonusRuleAdmin(RuleAdmin):
+    list_filter = ("verified_on",)
+    list_display = (
+        "effective_from",
+        "effective_to",
+        "eligibility_wage_ceiling",
+        "calculation_wage_ceiling",
+        "min_percent",
+        "max_percent",
+        "version",
+        "verified_on",
+    )
+
+
+@admin.register(ComplianceDueDate)
+class ComplianceDueDateAdmin(RuleAdmin):
+    list_filter = ("return_type", "frequency", "verified_on")
+    list_display = (
+        "return_type",
+        "label",
+        "state",
+        "frequency",
+        "effective_from",
         "version",
         "verified_on",
     )

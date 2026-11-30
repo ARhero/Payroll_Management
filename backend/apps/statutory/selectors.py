@@ -9,7 +9,16 @@ from decimal import Decimal
 from django.db.models import Q
 
 from . import engine as e
-from .models import ESIRule, LWFRule, PFRule, PTSlab, WageDefinitionRule
+from .models import (
+    BonusRule,
+    ComplianceDueDate,
+    ESIRule,
+    GratuityRule,
+    LWFRule,
+    PFRule,
+    PTSlab,
+    WageDefinitionRule,
+)
 
 
 def _ref(table: str, obj: object) -> e.RuleRef:
@@ -128,4 +137,25 @@ def unverified_counts() -> dict[str, int]:
         "pt": PTSlab.objects.filter(verified_on__isnull=True).count(),
         "lwf": LWFRule.objects.filter(verified_on__isnull=True).count(),
         "wage_definition": WageDefinitionRule.objects.filter(verified_on__isnull=True).count(),
+        "gratuity": GratuityRule.objects.filter(verified_on__isnull=True).count(),
+        "bonus": BonusRule.objects.filter(verified_on__isnull=True).count(),
+        "due_dates": ComplianceDueDate.objects.filter(verified_on__isnull=True).count(),
     }
+
+
+def bonus_rule(on: dt.date) -> BonusRule:
+    rule = BonusRule.objects.filter(_on(on)).first()
+    if rule is None:
+        raise MissingRule(f"No statutory bonus rule in force on {on:%d-%m-%Y}.")
+    return rule
+
+
+def gratuity_rule(on: dt.date) -> GratuityRule:
+    rule = GratuityRule.objects.filter(_on(on)).first()
+    if rule is None:
+        raise MissingRule(f"No gratuity rule in force on {on:%d-%m-%Y}.")
+    return rule
+
+
+def due_dates(on: dt.date) -> list[ComplianceDueDate]:
+    return list(ComplianceDueDate.objects.filter(_on(on)).order_by("return_type", "state_id"))

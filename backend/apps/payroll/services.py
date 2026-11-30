@@ -90,6 +90,7 @@ SYSTEM_COMPONENTS: list[tuple[str, str, str, int, dict[str, bool]]] = [
         83,
         {"is_prorated": False},
     ),
+    ("STAT_BONUS", "Statutory bonus", ComponentKind.EARNING, 84, {"is_prorated": False}),
     ("PF_EE", "Provident Fund", ComponentKind.DEDUCTION, 500, {"is_taxable": False}),
     ("ESI_EE", "ESI", ComponentKind.DEDUCTION, 510, {"is_taxable": False}),
     ("PT", "Professional Tax", ComponentKind.DEDUCTION, 520, {"is_taxable": False}),

@@ -1040,6 +1040,8 @@ erDiagram
     }
 ```
 
+**As built (Phase 5):** `Filing` adds `version`, `params`, `rule_versions`, `source_runs`, `warnings` and a "superseded" status for revisions; `FilingLine` keeps per-employee values (identifiers trimmed to the last four characters); `Challan` adds the BSR code; `Form16` holds Part A/Part B files, a summary, signature status and a published flag; `ComplianceSettings` holds the deductor's responsible person, LWF registrations and bonus choices. Gratuity and bonus rules are effective-dated rows rather than per-FY. See D-038 to D-040.
+
 ---
 
 ## 8. Lifecycle and engagement modules (Phases 6–7)

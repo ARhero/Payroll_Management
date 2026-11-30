@@ -199,6 +199,20 @@ class Command(BaseCommand):
                 stats = demo.seed_company(company, self.rng)
             if stats:
                 self.stdout.write(f"  {company}: payroll {stats}")
+        self._seed_phase5()
+
+    def _seed_phase5(self) -> None:
+        """Compliance settings and filings for the demo payroll months (Phase 5)."""
+        from apps.compliance import demo
+        from apps.compliance.models import Filing
+        from apps.org.models import Company
+
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                if Filing.objects.filter(company=company).exists():
+                    continue
+                stats = demo.seed_company(company, "A. Mishra (demo signatory)")
+            self.stdout.write(f"  {company}: compliance {stats}")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

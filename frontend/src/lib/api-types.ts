@@ -764,6 +764,262 @@ export interface paths {
         patch: operations["companies_partial_update"];
         trace?: never;
     };
+    "/api/v1/compliance/calendar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_calendar_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_filings_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_filings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/{public_id}/challans/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_filings_challans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/{public_id}/download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_filings_download_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/{public_id}/filed/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_filings_filed_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/{public_id}/post-bonus/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_filings_post_bonus_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/generate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_filings_generate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/filings/tds-payment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_filings_tds_payment_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/form16/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_form16_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/form16/{public_id}/download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_form16_download_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/form16/generate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_form16_generate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/form16/part-a/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_form16_part_a_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/form16/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["compliance_form16_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/compliance/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["compliance_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["compliance_settings_partial_update"];
+        trace?: never;
+    };
     "/api/v1/cost-centres/": {
         parameters: {
             query?: never;
@@ -1596,6 +1852,40 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_attendance_punch_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/form16/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_form16_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/form16/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_form16_retrieve_2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3467,6 +3757,14 @@ export interface components {
             requires_bill?: boolean;
             is_active?: boolean;
         };
+        ChallanInRequest: {
+            challan_no: string;
+            bsr_code?: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: date */
+            paid_on: string;
+        };
         Claim: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3536,6 +3834,22 @@ export interface components {
             state?: string | null;
             employee_code_prefix?: string;
             is_active?: boolean;
+        };
+        ComplianceSettings: {
+            responsible_person_name?: string;
+            responsible_person_designation?: string;
+            readonly responsible_person_pan_masked: string | null;
+            responsible_person_email?: string;
+            responsible_person_phone?: string;
+            deductor_category?: string;
+            lwf_registrations?: {
+                [key: string]: string;
+            };
+            /** Format: decimal */
+            bonus_percent?: string | null;
+            /** Format: decimal */
+            bonus_minimum_wage?: string | null;
+            form16_signatory_place?: string;
         };
         Component: {
             /** Format: uuid */
@@ -3942,6 +4256,15 @@ export interface components {
             /** Format: date */
             to_date?: string | null;
         };
+        F16GenRequest: {
+            fy: number;
+        };
+        F16PubRequest: {
+            fy: number;
+        };
+        F16Url: {
+            url: string;
+        };
         FBPHead: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3986,6 +4309,14 @@ export interface components {
         FileUrl: {
             url: string;
         };
+        FiledRequest: {
+            acknowledgement_no: string;
+            /** Format: date */
+            filed_on: string;
+        };
+        FilingUrl: {
+            url: string;
+        };
         /**
          * @description * `full` - Full
          *     * `first_half` - First Half
@@ -4000,6 +4331,17 @@ export interface components {
          * @enum {string}
          */
         Gender0acEnum: "male" | "female" | "other";
+        GenerateInRequest: {
+            return_type: components["schemas"]["ReturnTypeEnum"];
+            /** Format: date */
+            period_start?: string;
+            month?: string;
+            state?: string;
+            /** @default false */
+            revise: boolean;
+            /** Format: decimal */
+            percent?: string;
+        };
         Grade: {
             /** Format: uuid */
             readonly public_id: string;
@@ -4416,6 +4758,9 @@ export interface components {
          * @enum {string}
          */
         ManualDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "auto";
+        MyF16Url: {
+            url: string;
+        };
         MyPayslipUrl: {
             url: string;
         };
@@ -4944,6 +5289,11 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["_S"][];
         };
+        PartARequest: {
+            fy: number;
+            /** Format: binary */
+            file: string;
+        };
         PasswordChangeRequest: {
             current_password: string;
             new_password: string;
@@ -5013,6 +5363,22 @@ export interface components {
             state?: string | null;
             employee_code_prefix?: string;
             is_active?: boolean;
+        };
+        PatchedComplianceSettingsRequest: {
+            responsible_person_name?: string;
+            responsible_person_designation?: string;
+            responsible_person_pan?: string;
+            responsible_person_email?: string;
+            responsible_person_phone?: string;
+            deductor_category?: string;
+            lwf_registrations?: {
+                [key: string]: string;
+            };
+            /** Format: decimal */
+            bonus_percent?: string | null;
+            /** Format: decimal */
+            bonus_minimum_wage?: string | null;
+            form16_signatory_place?: string;
         };
         PatchedComponentRequest: {
             code?: string;
@@ -5216,7 +5582,7 @@ export interface components {
             color?: string;
             is_active?: boolean;
         };
-        PatchedSettingsRequest: {
+        PatchedPayrollSettingsRequest: {
             debit_account_number?: string;
             bank_file_format?: string | null;
             pf_enabled?: boolean;
@@ -5269,6 +5635,18 @@ export interface components {
             is_active?: boolean;
             components?: components["schemas"]["StructureLineRequest"][];
         };
+        PatchedTaxSettingsRequest: {
+            declarations_open?: boolean;
+            /** Format: date */
+            declaration_deadline?: string | null;
+            proofs_open?: boolean;
+            /** Format: date */
+            proof_deadline?: string | null;
+            /** @description From this calendar month, only proof-verified amounts count for TDS */
+            verified_only_from_month?: number;
+            fbp_enabled?: boolean;
+            fbp_window_open?: boolean;
+        };
         PatchedTenantRequest: {
             name?: string;
             status?: components["schemas"]["TenantStatusEnum"];
@@ -5287,6 +5665,31 @@ export interface components {
             paid_on: string;
             reference: string;
         };
+        PayrollSettings: {
+            readonly debit_account_masked: string | null;
+            bank_file_format?: string | null;
+            pf_enabled?: boolean;
+            pf_employee_on_actual?: boolean;
+            pf_employer_on_actual?: boolean;
+            pf_include_admin_charges?: boolean;
+            /** @description PF wages follow the Labour Codes' 50% wage test. */
+            apply_labour_code_wage?: boolean;
+            esi_enabled?: boolean;
+            pt_enabled?: boolean;
+            lwf_enabled?: boolean;
+            proration?: components["schemas"]["ProrationEnum"];
+            fixed_divisor_days?: number;
+            net_pay_rounding?: components["schemas"]["NetPayRoundingEnum"];
+            overtime_from_attendance?: boolean;
+            /** Format: decimal */
+            overtime_multiplier?: string;
+            overtime_divisor_days?: number;
+            /** Format: decimal */
+            overtime_hours_per_day?: string;
+            debit_ifsc?: string;
+            payslip_note?: string;
+            email_payslips?: boolean;
+        };
         PayslipUrl: {
             url: string;
         };
@@ -5303,6 +5706,9 @@ export interface components {
             locked_at?: string | null;
             locked_by?: string;
             consumed_by_payroll?: boolean;
+        };
+        PostBonusRequest: {
+            month: string;
         };
         PrepayRequest: {
             /** Format: decimal */
@@ -5431,6 +5837,19 @@ export interface components {
             /** Format: uuid */
             employee: string;
         };
+        /**
+         * @description * `PF_ECR` - PF ECR
+         *     * `ESI` - ESI contribution
+         *     * `PT` - Professional tax
+         *     * `LWF` - Labour welfare fund
+         *     * `TDS_PAYMENT` - TDS deposit
+         *     * `TDS_24Q` - TDS return (24Q)
+         *     * `FORM16` - Form 16
+         *     * `BONUS` - Statutory bonus
+         *     * `GRATUITY` - Gratuity provision
+         * @enum {string}
+         */
+        ReturnTypeEnum: "PF_ECR" | "ESI" | "PT" | "LWF" | "TDS_PAYMENT" | "TDS_24Q" | "FORM16" | "BONUS" | "GRATUITY";
         ReverseRunRequest: {
             reason: string;
         };
@@ -5614,31 +6033,6 @@ export interface components {
             last_seen_at?: string;
             readonly current: boolean;
         };
-        Settings: {
-            readonly debit_account_masked: string | null;
-            bank_file_format?: string | null;
-            pf_enabled?: boolean;
-            pf_employee_on_actual?: boolean;
-            pf_employer_on_actual?: boolean;
-            pf_include_admin_charges?: boolean;
-            /** @description PF wages follow the Labour Codes' 50% wage test. */
-            apply_labour_code_wage?: boolean;
-            esi_enabled?: boolean;
-            pt_enabled?: boolean;
-            lwf_enabled?: boolean;
-            proration?: components["schemas"]["ProrationEnum"];
-            fixed_divisor_days?: number;
-            net_pay_rounding?: components["schemas"]["NetPayRoundingEnum"];
-            overtime_from_attendance?: boolean;
-            /** Format: decimal */
-            overtime_multiplier?: string;
-            overtime_divisor_days?: number;
-            /** Format: decimal */
-            overtime_hours_per_day?: string;
-            debit_ifsc?: string;
-            payslip_note?: string;
-            email_payslips?: boolean;
-        };
         Shift: {
             /** Format: uuid */
             readonly public_id: string;
@@ -5807,6 +6201,27 @@ export interface components {
          * @enum {string}
          */
         TaxRegimeEnum: "old" | "new";
+        TaxSettings: {
+            declarations_open?: boolean;
+            /** Format: date */
+            declaration_deadline?: string | null;
+            proofs_open?: boolean;
+            /** Format: date */
+            proof_deadline?: string | null;
+            /** @description From this calendar month, only proof-verified amounts count for TDS */
+            verified_only_from_month?: number;
+            fbp_enabled?: boolean;
+            fbp_window_open?: boolean;
+        };
+        TdsPaymentRequest: {
+            month: string;
+            challan_no: string;
+            bsr_code: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: date */
+            paid_on: string;
+        };
         Tenant: {
             /** Format: uuid */
             readonly public_id: string;
@@ -7442,6 +7857,407 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Company"];
+                };
+            };
+        };
+    };
+    compliance_calendar_retrieve: {
+        parameters: {
+            query?: {
+                fy?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_list: {
+        parameters: {
+            query?: {
+                fy?: number;
+                return_type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_challans_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChallanInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChallanInRequest"];
+                "multipart/form-data": components["schemas"]["ChallanInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_download_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FilingUrl"];
+                };
+            };
+        };
+    };
+    compliance_filings_filed_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FiledRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FiledRequest"];
+                "multipart/form-data": components["schemas"]["FiledRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_post_bonus_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostBonusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PostBonusRequest"];
+                "multipart/form-data": components["schemas"]["PostBonusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_generate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GenerateInRequest"];
+                "multipart/form-data": components["schemas"]["GenerateInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_filings_tds_payment_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TdsPaymentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TdsPaymentRequest"];
+                "multipart/form-data": components["schemas"]["TdsPaymentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_form16_retrieve: {
+        parameters: {
+            query?: {
+                fy?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_form16_download_retrieve: {
+        parameters: {
+            query?: {
+                part?: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["F16Url"];
+                };
+            };
+        };
+    };
+    compliance_form16_generate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F16GenRequest"];
+                "multipart/form-data": components["schemas"]["F16GenRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["F16GenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_form16_part_a_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["PartARequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_form16_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["F16PubRequest"];
+                "multipart/form-data": components["schemas"]["F16PubRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["F16PubRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    compliance_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplianceSettings"];
+                };
+            };
+        };
+    };
+    compliance_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedComplianceSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedComplianceSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedComplianceSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplianceSettings"];
                 };
             };
         };
@@ -9903,6 +10719,50 @@ export interface operations {
             };
         };
     };
+    me_form16_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_form16_retrieve_2: {
+        parameters: {
+            query?: {
+                part?: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyF16Url"];
+                };
+            };
+        };
+    };
     me_holidays_retrieve: {
         parameters: {
             query?: {
@@ -11812,7 +12672,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Settings"];
+                    "application/json": components["schemas"]["PayrollSettings"];
                 };
             };
         };
@@ -11826,9 +12686,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedSettingsRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedSettingsRequest"];
-                "multipart/form-data": components["schemas"]["PatchedSettingsRequest"];
+                "application/json": components["schemas"]["PatchedPayrollSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPayrollSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPayrollSettingsRequest"];
             };
         };
         responses: {
@@ -11837,7 +12697,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Settings"];
+                    "application/json": components["schemas"]["PayrollSettings"];
                 };
             };
         };
@@ -12637,7 +13497,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Settings"];
+                    "application/json": components["schemas"]["TaxSettings"];
                 };
             };
         };
@@ -12651,9 +13511,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedSettingsRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedSettingsRequest"];
-                "multipart/form-data": components["schemas"]["PatchedSettingsRequest"];
+                "application/json": components["schemas"]["PatchedTaxSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedTaxSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedTaxSettingsRequest"];
             };
         };
         responses: {
@@ -12662,7 +13522,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Settings"];
+                    "application/json": components["schemas"]["TaxSettings"];
                 };
             };
         };

@@ -1679,6 +1679,423 @@ paths:
               schema:
                 $ref: '#/components/schemas/Company'
           description: ''
+  /api/v1/compliance/calendar/:
+    get:
+      operationId: compliance_calendar_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/:
+    get:
+      operationId: compliance_filings_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      - in: query
+        name: return_type
+        schema:
+          type: string
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/{public_id}/:
+    get:
+      operationId: compliance_filings_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/{public_id}/challans/:
+    post:
+      operationId: compliance_filings_challans_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChallanInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChallanInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChallanInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/{public_id}/download/:
+    get:
+      operationId: compliance_filings_download_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FilingUrl'
+          description: ''
+  /api/v1/compliance/filings/{public_id}/filed/:
+    post:
+      operationId: compliance_filings_filed_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FiledRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FiledRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FiledRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/{public_id}/post-bonus/:
+    post:
+      operationId: compliance_filings_post_bonus_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostBonusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PostBonusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PostBonusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/generate/:
+    post:
+      operationId: compliance_filings_generate_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GenerateInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GenerateInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/filings/tds-payment/:
+    post:
+      operationId: compliance_filings_tds_payment_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TdsPaymentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TdsPaymentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TdsPaymentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/form16/:
+    get:
+      operationId: compliance_form16_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: fy
+        schema:
+          type: integer
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/form16/{public_id}/download/:
+    get:
+      operationId: compliance_form16_download_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: part
+        schema:
+          type: string
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/F16Url'
+          description: ''
+  /api/v1/compliance/form16/generate/:
+    post:
+      operationId: compliance_form16_generate_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/F16GenRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/F16GenRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/F16GenRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/form16/part-a/:
+    post:
+      operationId: compliance_form16_part_a_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PartARequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/form16/publish/:
+    post:
+      operationId: compliance_form16_publish_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/F16PubRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/F16PubRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/F16PubRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/compliance/settings/:
+    get:
+      operationId: compliance_settings_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceSettings'
+          description: ''
+    patch:
+      operationId: compliance_settings_partial_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - compliance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedComplianceSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedComplianceSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedComplianceSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceSettings'
+          description: ''
   /api/v1/cost-centres/:
     get:
       operationId: cost_centres_list
@@ -4553,6 +4970,48 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/me/form16/:
+    get:
+      operationId: me_form16_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/form16/{public_id}/:
+    get:
+      operationId: me_form16_retrieve_2
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: part
+        schema:
+          type: string
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyF16Url'
+          description: ''
   /api/v1/me/holidays/:
     get:
       operationId: me_holidays_retrieve
@@ -6577,7 +7036,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Settings'
+                $ref: '#/components/schemas/PayrollSettings'
           description: ''
     patch:
       operationId: payroll_settings_partial_update
@@ -6588,13 +7047,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedPayrollSettingsRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedPayrollSettingsRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedPayrollSettingsRequest'
       security:
       - jwtAuth: []
       responses:
@@ -6602,7 +7061,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Settings'
+                $ref: '#/components/schemas/PayrollSettings'
           description: ''
   /api/v1/payroll/statutory-rules/:
     get:
@@ -7463,7 +7922,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Settings'
+                $ref: '#/components/schemas/TaxSettings'
           description: ''
     patch:
       operationId: tax_settings_partial_update
@@ -7474,13 +7933,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedTaxSettingsRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedTaxSettingsRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedSettingsRequest'
+              $ref: '#/components/schemas/PatchedTaxSettingsRequest'
       security:
       - jwtAuth: []
       responses:
@@ -7488,7 +7947,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Settings'
+                $ref: '#/components/schemas/TaxSettings'
           description: ''
   /api/v1/users/:
     get:
@@ -8522,6 +8981,26 @@ components:
       required:
       - code
       - name
+    ChallanInRequest:
+      type: object
+      properties:
+        challan_no:
+          type: string
+          minLength: 1
+        bsr_code:
+          type: string
+          minLength: 1
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        paid_on:
+          type: string
+          format: date
+      required:
+      - amount
+      - challan_no
+      - paid_on
     Claim:
       type: object
       properties:
@@ -8696,6 +9175,45 @@ components:
           type: boolean
       required:
       - legal_name
+    ComplianceSettings:
+      type: object
+      properties:
+        responsible_person_name:
+          type: string
+        responsible_person_designation:
+          type: string
+        responsible_person_pan_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        responsible_person_email:
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        responsible_person_phone:
+          type: string
+        deductor_category:
+          type: string
+        lwf_registrations:
+          type: object
+          additionalProperties:
+            type: string
+        bonus_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        bonus_minimum_wage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        form16_signatory_place:
+          type: string
+      required:
+      - responsible_person_pan_masked
     Component:
       type: object
       properties:
@@ -9715,6 +10233,27 @@ components:
       required:
       - employer
       - from_date
+    F16GenRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+      required:
+      - fy
+    F16PubRequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+      required:
+      - fy
+    F16Url:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     FBPHead:
       type: object
       properties:
@@ -9829,6 +10368,25 @@ components:
           type: string
       required:
       - url
+    FiledRequest:
+      type: object
+      properties:
+        acknowledgement_no:
+          type: string
+          minLength: 1
+        filed_on:
+          type: string
+          format: date
+      required:
+      - acknowledgement_no
+      - filed_on
+    FilingUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     FromSessionEnum:
       enum:
       - full
@@ -9849,6 +10407,28 @@ components:
         * `male` - Male
         * `female` - Female
         * `other` - Other
+    GenerateInRequest:
+      type: object
+      properties:
+        return_type:
+          $ref: '#/components/schemas/ReturnTypeEnum'
+        period_start:
+          type: string
+          format: date
+        month:
+          type: string
+          minLength: 1
+        state:
+          type: string
+        revise:
+          type: boolean
+          default: false
+        percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+      required:
+      - return_type
     Grade:
       type: object
       properties:
@@ -10708,6 +11288,13 @@ components:
         * `WO` - WO
         * `H` - H
         * `auto` - auto
+    MyF16Url:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     MyPayslipUrl:
       type: object
       properties:
@@ -11563,6 +12150,17 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/_S'
+    PartARequest:
+      type: object
+      properties:
+        fy:
+          type: integer
+        file:
+          type: string
+          format: binary
+      required:
+      - file
+      - fy
     PasswordChangeRequest:
       type: object
       properties:
@@ -11755,6 +12353,47 @@ components:
           maxLength: 10
         is_active:
           type: boolean
+    PatchedComplianceSettingsRequest:
+      type: object
+      properties:
+        responsible_person_name:
+          type: string
+        responsible_person_designation:
+          type: string
+        responsible_person_pan:
+          writeOnly: true
+          oneOf:
+          - type: string
+            pattern: ^([A-Z]{5}[0-9]{4}[A-Z])?$
+          - type: string
+            maxLength: 0
+        responsible_person_email:
+          oneOf:
+          - type: string
+            format: email
+          - type: string
+            maxLength: 0
+        responsible_person_phone:
+          type: string
+        deductor_category:
+          type: string
+          minLength: 1
+        lwf_registrations:
+          type: object
+          additionalProperties:
+            type: string
+        bonus_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        bonus_minimum_wage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        form16_signatory_place:
+          type: string
     PatchedComponentRequest:
       type: object
       properties:
@@ -12217,7 +12856,7 @@ components:
           maxLength: 7
         is_active:
           type: boolean
-    PatchedSettingsRequest:
+    PatchedPayrollSettingsRequest:
       type: object
       properties:
         debit_account_number:
@@ -12346,6 +12985,31 @@ components:
           items:
             $ref: '#/components/schemas/StructureLineRequest'
           writeOnly: true
+    PatchedTaxSettingsRequest:
+      type: object
+      properties:
+        declarations_open:
+          type: boolean
+        declaration_deadline:
+          type: string
+          format: date
+          nullable: true
+        proofs_open:
+          type: boolean
+        proof_deadline:
+          type: string
+          format: date
+          nullable: true
+        verified_only_from_month:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: From this calendar month, only proof-verified amounts count
+            for TDS
+        fbp_enabled:
+          type: boolean
+        fbp_window_open:
+          type: boolean
     PatchedTenantRequest:
       type: object
       properties:
@@ -12390,6 +13054,65 @@ components:
       required:
       - paid_on
       - reference
+    PayrollSettings:
+      type: object
+      properties:
+        debit_account_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        bank_file_format:
+          type: string
+          nullable: true
+        pf_enabled:
+          type: boolean
+        pf_employee_on_actual:
+          type: boolean
+        pf_employer_on_actual:
+          type: boolean
+        pf_include_admin_charges:
+          type: boolean
+        apply_labour_code_wage:
+          type: boolean
+          description: PF wages follow the Labour Codes' 50% wage test.
+        esi_enabled:
+          type: boolean
+        pt_enabled:
+          type: boolean
+        lwf_enabled:
+          type: boolean
+        proration:
+          $ref: '#/components/schemas/ProrationEnum'
+        fixed_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        net_pay_rounding:
+          $ref: '#/components/schemas/NetPayRoundingEnum'
+        overtime_from_attendance:
+          type: boolean
+        overtime_multiplier:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        overtime_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        overtime_hours_per_day:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        debit_ifsc:
+          type: string
+          maxLength: 11
+        payslip_note:
+          type: string
+          maxLength: 300
+        email_payslips:
+          type: boolean
+      required:
+      - debit_account_masked
     PayslipUrl:
       type: object
       properties:
@@ -12428,6 +13151,14 @@ components:
       - period_end
       - period_start
       - public_id
+    PostBonusRequest:
+      type: object
+      properties:
+        month:
+          type: string
+          minLength: 1
+      required:
+      - month
     PrepayRequest:
       type: object
       properties:
@@ -12678,6 +13409,28 @@ components:
           format: uuid
       required:
       - employee
+    ReturnTypeEnum:
+      enum:
+      - PF_ECR
+      - ESI
+      - PT
+      - LWF
+      - TDS_PAYMENT
+      - TDS_24Q
+      - FORM16
+      - BONUS
+      - GRATUITY
+      type: string
+      description: |-
+        * `PF_ECR` - PF ECR
+        * `ESI` - ESI contribution
+        * `PT` - Professional tax
+        * `LWF` - Labour welfare fund
+        * `TDS_PAYMENT` - TDS deposit
+        * `TDS_24Q` - TDS return (24Q)
+        * `FORM16` - Form 16
+        * `BONUS` - Statutory bonus
+        * `GRATUITY` - Gratuity provision
     ReverseRunRequest:
       type: object
       properties:
@@ -13067,65 +13820,6 @@ components:
       - created_at
       - current
       - public_id
-    Settings:
-      type: object
-      properties:
-        debit_account_masked:
-          type: string
-          nullable: true
-          readOnly: true
-        bank_file_format:
-          type: string
-          nullable: true
-        pf_enabled:
-          type: boolean
-        pf_employee_on_actual:
-          type: boolean
-        pf_employer_on_actual:
-          type: boolean
-        pf_include_admin_charges:
-          type: boolean
-        apply_labour_code_wage:
-          type: boolean
-          description: PF wages follow the Labour Codes' 50% wage test.
-        esi_enabled:
-          type: boolean
-        pt_enabled:
-          type: boolean
-        lwf_enabled:
-          type: boolean
-        proration:
-          $ref: '#/components/schemas/ProrationEnum'
-        fixed_divisor_days:
-          type: integer
-          maximum: 32767
-          minimum: 0
-        net_pay_rounding:
-          $ref: '#/components/schemas/NetPayRoundingEnum'
-        overtime_from_attendance:
-          type: boolean
-        overtime_multiplier:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
-        overtime_divisor_days:
-          type: integer
-          maximum: 32767
-          minimum: 0
-        overtime_hours_per_day:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
-        debit_ifsc:
-          type: string
-          maxLength: 11
-        payslip_note:
-          type: string
-          maxLength: 300
-        email_payslips:
-          type: boolean
-      required:
-      - debit_account_masked
     Shift:
       type: object
       properties:
@@ -13518,6 +14212,56 @@ components:
       description: |-
         * `old` - Old
         * `new` - New
+    TaxSettings:
+      type: object
+      properties:
+        declarations_open:
+          type: boolean
+        declaration_deadline:
+          type: string
+          format: date
+          nullable: true
+        proofs_open:
+          type: boolean
+        proof_deadline:
+          type: string
+          format: date
+          nullable: true
+        verified_only_from_month:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: From this calendar month, only proof-verified amounts count
+            for TDS
+        fbp_enabled:
+          type: boolean
+        fbp_window_open:
+          type: boolean
+    TdsPaymentRequest:
+      type: object
+      properties:
+        month:
+          type: string
+          minLength: 1
+        challan_no:
+          type: string
+          minLength: 1
+        bsr_code:
+          type: string
+          minLength: 1
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        paid_on:
+          type: string
+          format: date
+      required:
+      - amount
+      - bsr_code
+      - challan_no
+      - month
+      - paid_on
     Tenant:
       type: object
       properties:

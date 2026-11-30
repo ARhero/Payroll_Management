@@ -1,5 +1,39 @@
 # Changelog
 
+## Phase 5 — Compliance (2026-11-30)
+
+### Added
+- **Rule tables** (statutory app, effective-dated, unverified): gratuity (years, 15/26 style formula, cap, round-up, fixed-term years), statutory bonus (eligibility and calculation ceilings, minimum and maximum %, minimum days), compliance due dates for PF, ESI, TDS deposits, 24Q, Form 16, bonus and state PT/LWF.
+- **Pure compliance engine** (`apps/compliance/engine`): due-date calendar for monthly, quarterly, half-yearly and annual returns; bonus; gratuity and length of service.
+- **Returns from locked payroll**: PF ECR text file with A/c 1/2/10/21 challan split; ESI monthly upload; PT per state with slab summary; LWF per state and period; TDS deposits with challan and BSR; quarterly 24Q workbook (Annexure II in Q4); revised returns with the original token number; acknowledgement and challan tracking (generated → filed → paid).
+- **Registers**: statutory bonus register with "pay through payroll" (STAT_BONUS), monthly gratuity provision with the change since last month.
+- **Form 16**: Part B PDF per employee from payroll and the final tax computation, Part A zip upload matched by PAN, digital-signature hook, publish to ESS (My tax → Form 16).
+- **Compliance calendar** per FY with due dates, status (not due / due / overdue / generated / filed / paid / before go-live) and amounts; only the company's branch states for PT/LWF.
+- **Screens**: Payroll → Compliance (calendar, filings with detail/download/file/challan/revise, bonus and gratuity, Form 16, settings); Django admin for the new rules with the verification banner.
+- `seed_demo`: TAN/PF/ESI codes, PT registrations and ESI IP numbers; PF, ESI and PT returns for August–October (August and September filed and paid), TDS deposits, a filed Q2 24Q and an October gratuity provision.
+
+### Changed
+- Payroll system head `STAT_BONUS`; internal callers may post system pay heads as adjustments.
+- Payroll, tax and compliance settings serializers renamed so the OpenAPI schema no longer merges them.
+
+### Tests
+- Backend: 377 tests; compliance engine 100%, all calculation engines 98% (calendar edge cases, last-day and override rules, bonus ceilings/minimum wage/eligibility/days, gratuity rounding, fixed term, cap).
+- Integration: ECR content against payroll, missing UAN, ESI/PT totals, period locking, TDS deposits, 24Q sheets, filing and revision, challans and paid status, bonus register and posting, gratuity change, calendar statuses, Form 16 generation/Part A/publish/ESS, signer hook, permissions and tenant isolation.
+- Frontend: 32 tests.
+- Clicked through in the browser: calendar, PF ECR reconciliation and marking it filed, Form 16 generation.
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+Sign in as the **Payroll Admin** → Compliance. On the calendar, open October's EPF ECR (download the text file, mark it filed, add a challan) and generate any open return. Filings → open the Q2 24Q and "Generate revised return". Bonus & gratuity → generate a bonus register (8.33%) and pay it through payroll. Form 16 → Generate Part B, then Publish; the **Employee** sees it under My tax → Form 16.
+
+### Not yet
+- Verify due dates (especially state PT/LWF), the bonus/gratuity rules and the portal layouts before filing (D-038).
+- Separate arrear ECR; ESI/PF return acknowledgements by API; e-filing integrations.
+- Gratuity payout and final TDS come with full & final settlement (Phase 6).
+
 ## Phase 4 — Income tax, declarations, TDS, FBP (2026-11-30)
 
 ### Added

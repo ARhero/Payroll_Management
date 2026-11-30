@@ -62,7 +62,7 @@ def money(value: Any, field: str) -> Decimal:
 
 
 # ============================================================================ serializers
-class SettingsSerializer(serializers.ModelSerializer):
+class TaxSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = TaxSettings
         fields = [
@@ -180,21 +180,21 @@ class SettingsView(CompanyContextMixin, APIView):
     def get_permission_code(self, request: Request) -> str | None:
         return "tax.view" if request.method == "GET" else "tax.edit"
 
-    @extend_schema(responses=SettingsSerializer)
+    @extend_schema(responses=TaxSettingsSerializer)
     def get(self, request: Request) -> Response:
         return Response(
-            SettingsSerializer(services.settings_for(self.require_company(request))).data
+            TaxSettingsSerializer(services.settings_for(self.require_company(request))).data
         )
 
-    @extend_schema(request=SettingsSerializer, responses=SettingsSerializer)
+    @extend_schema(request=TaxSettingsSerializer, responses=TaxSettingsSerializer)
     def patch(self, request: Request) -> Response:
         obj = services.settings_for(self.require_company(request))
-        s = SettingsSerializer(obj, data=request.data, partial=True)
+        s = TaxSettingsSerializer(obj, data=request.data, partial=True)
         s.is_valid(raise_exception=True)
         before = audit.snapshot(obj)
         obj = s.save()
         audit.record("update", obj, before=before, after=audit.snapshot(obj))
-        return Response(SettingsSerializer(obj).data)
+        return Response(TaxSettingsSerializer(obj).data)
 
 
 class RulesView(CompanyContextMixin, APIView):
@@ -406,7 +406,7 @@ class MyDeclarationView(CompanyContextMixin, APIView):
         return Response(
             {
                 **declaration_json(decl, unmask=True),
-                "window": SettingsSerializer(settings).data,
+                "window": TaxSettingsSerializer(settings).data,
                 "regimes": [{"code": r.code, "label": r.label} for r in book.regimes.values()],
                 "default_regime": book.default_regime,
             }

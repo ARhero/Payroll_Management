@@ -23,7 +23,7 @@ import { formatDate, formatINR, formatMonth } from '@/lib/format';
 import { useDebounced } from '../employees/hooks';
 import type { FBP, Head, MyDeclaration, Projection, Rules, TaxResult } from './types';
 
-type Tab = 'declaration' | 'proofs' | 'calculator' | 'fbp';
+type Tab = 'declaration' | 'proofs' | 'calculator' | 'fbp' | 'form16';
 
 export function MyTaxPage() {
   const [tab, setTab] = useState<Tab>('declaration');
@@ -41,12 +41,14 @@ export function MyTaxPage() {
           { value: 'proofs', label: 'Proofs' },
           { value: 'calculator', label: 'Old vs new regime' },
           { value: 'fbp', label: 'Flexible benefits' },
+          { value: 'form16', label: 'Form 16' },
         ]}
       />
       {tab === 'declaration' && <DeclarationTab />}
       {tab === 'proofs' && <ProofsTab />}
       {tab === 'calculator' && <CalculatorTab />}
       {tab === 'fbp' && <FBPTab />}
+      {tab === 'form16' && <MyForm16 />}
     </>
   );
 }
@@ -721,6 +723,79 @@ function FBPTab() {
             Save allocation
           </Button>
         </div>
+      )}
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------- Form 16
+type MyF16 = {
+  public_id: string;
+  fy: number;
+  has_part_a: boolean;
+  has_part_b: boolean;
+  summary: { total_tax?: string; tds?: string };
+};
+
+function MyForm16() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['my-form16'],
+    queryFn: () => api<MyF16[]>('/me/form16/'),
+  });
+  const open = useMutation({
+    mutationFn: ({ id, part }: { id: string; part: 'a' | 'b' }) =>
+      api<{ url: string }>(`/me/form16/${id}/`, { query: { part } }),
+    onSuccess: ({ url }) => window.open(url, '_blank', 'noopener'),
+  });
+  if (isLoading) return <Spinner />;
+  if (error) return <ErrorMessage error={error} />;
+  return (
+    <Card>
+      <CardHeader title="Form 16" />
+      <ErrorMessage error={open.error} />
+      {!data?.length ? (
+        <EmptyState title="No Form 16 yet">
+          Your employer issues Form 16 after the financial year ends.
+        </EmptyState>
+      ) : (
+        <ul className="divide-y divide-slate-100">
+          {data.map((f) => (
+            <li
+              key={f.public_id}
+              className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
+            >
+              <span>
+                FY {f.fy}-{String((f.fy + 1) % 100).padStart(2, '0')}
+                {f.summary.tds && (
+                  <span className="text-slate-500">
+                    {' '}
+                    · tax deducted {formatINR(f.summary.tds, { whole: true })}
+                  </span>
+                )}
+              </span>
+              <span className="flex gap-2">
+                {f.has_part_a && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => open.mutate({ id: f.public_id, part: 'a' })}
+                  >
+                    Part A
+                  </Button>
+                )}
+                {f.has_part_b && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => open.mutate({ id: f.public_id, part: 'b' })}
+                  >
+                    Part B
+                  </Button>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
     </Card>
   );
