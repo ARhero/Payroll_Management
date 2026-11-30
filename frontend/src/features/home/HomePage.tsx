@@ -7,6 +7,8 @@ import { Card, PageHeader } from '@/components/ui';
 import { api, type Paginated } from '@/lib/api';
 import type { ApprovalRequest, EmployeeListItem } from '@/lib/types';
 
+import { MyOnboardingCard } from '../lifecycle/LifecyclePages';
+
 function Tile({
   to,
   icon: Icon,
@@ -59,6 +61,11 @@ export function HomePage() {
         title={`Hello, ${first}`}
         description={me?.company ? `You are working in ${me.company.name}.` : undefined}
       />
+      {me?.employee && (
+        <div className="mb-4">
+          <MyOnboardingCard />
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Tile
           to="/approvals"

@@ -16,7 +16,7 @@ from apps.core.fields import blind_index, normalize_identifier
 from apps.core.models import ApprovalRequest, ApproverType, Role, RoleAssignment, User
 from apps.org.models import Company
 
-from .models import BankAccount, Employee, JobHistory, ProfileChangeRequest
+from .models import BankAccount, Employee, JobHistory, ProfileChangeRequest, TransferRequest
 
 JOB_FIELDS = ("branch", "department", "designation", "grade", "cost_centre", "reporting_manager")
 PAN_RE = r"^[A-Z]{5}[0-9]{4}[A-Z]$"
@@ -386,3 +386,112 @@ def register_workflows() -> None:
             default_steps=[workflows.StepSpec(ApproverType.ROLE, role_code="hr_manager")],
         ),
     )
+    workflows.register(
+        "transfer",
+        workflows.Handler(
+            on_approved=_apply_transfer,  # type: ignore[arg-type]
+            on_rejected=_reject_transfer,  # type: ignore[arg-type]
+            default_steps=[
+                workflows.StepSpec(ApproverType.REPORTING_MANAGER, fallback_role_code="hr_manager"),
+                workflows.StepSpec(ApproverType.ROLE, role_code="hr_manager"),
+            ],
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------- transfers
+@transaction.atomic
+def request_transfer(employee: Employee, data: dict[str, Any], user: User) -> TransferRequest:
+    """HR proposes a move; the current manager and HR approve before job history changes."""
+    _check_same_company(
+        employee.company, {k: v for k, v in data.items() if k.startswith("to_") and v}
+    )
+    if employee.status in ("separated", "inactive"):
+        raise ValidationError("This employee has left.")
+    if data["effective_from"] <= timezone.localdate() - dt.timedelta(days=31):
+        raise ValidationError(
+            {"effective_from": "A transfer cannot be back-dated by more than a month."}
+        )
+    same = (
+        data["to_branch"] == employee.branch
+        and data.get("to_department") in (None, employee.department)
+        and data.get("to_designation") in (None, employee.designation)
+        and data.get("to_manager") in (None, employee.reporting_manager)
+    )
+    if same:
+        raise ValidationError("Nothing changes with this transfer.")
+    if TransferRequest.objects.filter(
+        employee=employee, status=TransferRequest.Status.PENDING
+    ).exists():
+        raise ValidationError("A transfer for this employee is already awaiting approval.")
+    if data.get("to_manager") is not None:
+        _check_manager(employee, data["to_manager"])
+    tr = TransferRequest.objects.create(
+        tenant_id=employee.tenant_id,
+        company_id=employee.company_id,
+        employee=employee,
+        requested_by=user,
+        **data,
+    )
+    workflows.submit(
+        tr,
+        module="transfer",
+        company_id=employee.company_id,
+        requester=user,
+        title=f"Transfer: {employee.full_name} to {tr.to_branch.name}",
+        # approvers are resolved for the employee being moved (their manager, then HR);
+        # the requesting user is still excluded from approving their own request
+        requester_employee_id=employee.pk,
+    )
+    audit.record(
+        "create",
+        tr,
+        after={"to_branch": tr.to_branch.name, "effective_from": str(tr.effective_from)},
+    )
+    return tr
+
+
+def _apply_transfer(tr: TransferRequest, req: ApprovalRequest) -> None:
+    from apps.letters import services as letters
+
+    employee = tr.employee
+    before = {"branch": employee.branch.name, "department": employee.department.name}
+    changes: dict[str, Any] = {"branch": tr.to_branch}
+    if tr.to_department_id:
+        changes["department"] = tr.to_department
+    if tr.to_designation_id:
+        changes["designation"] = tr.to_designation
+    if tr.to_manager_id:
+        changes["reporting_manager"] = tr.to_manager
+    changes = {k: v for k, v in changes.items() if getattr(employee, f"{k}_id") != v.pk}
+    tr.job_history = change_job(
+        employee,
+        effective_from=tr.effective_from,
+        event=JobHistory.Event.TRANSFER,
+        changes=changes,
+        remarks=tr.reason[:200],
+    )
+    tr.status = TransferRequest.Status.APPROVED
+    letter = letters.generate(
+        employee.company,
+        "transfer",
+        context={
+            "transfer": {
+                "from_branch": before["branch"],
+                "to_branch": tr.to_branch.name,
+                "from_department": before["department"],
+                "to_department": (tr.to_department or employee.department).name,
+                "effective_from": tr.effective_from.strftime("%d-%m-%Y"),
+            }
+        },
+        recipient_name=employee.full_name,
+        employee=employee,
+        source={"transfer": str(tr.public_id)},
+    )
+    tr.letter_id = letter.public_id
+    tr.save()
+
+
+def _reject_transfer(tr: TransferRequest, req: ApprovalRequest) -> None:
+    tr.status = TransferRequest.Status.REJECTED
+    tr.save(update_fields=["status", "updated_at"])

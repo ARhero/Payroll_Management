@@ -130,7 +130,7 @@ function DeclarationTab() {
   if (!decl.data || !rules.data) return <ErrorMessage error={decl.error ?? rules.error} />;
   const d = decl.data;
   const locked = d.status === 'verified' || !d.window.declarations_open;
-  const heads = rules.data.heads.filter((h) => h.kind !== 'auto');
+  const heads = rules.data.heads.filter((h) => h.kind !== 'auto' && !h.system);
   const oldOnly = regime === 'new';
   return (
     <div className="space-y-4">

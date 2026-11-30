@@ -35,6 +35,7 @@ from .models import (
     FamilyMember,
     JobHistory,
     ProfileChangeRequest,
+    TransferRequest,
 )
 from .selectors import employees_for
 
@@ -913,3 +914,126 @@ class MyProfileChangeViewSet(
         pcr.status = ProfileChangeRequest.Status.CANCELLED
         pcr.save(update_fields=["status", "updated_at"])
         return Response(ProfileChangeSerializer(pcr).data)
+
+
+# ============================================================================ transfers
+def transfer_json(t: TransferRequest) -> dict[str, Any]:
+    e = t.employee
+    return {
+        "public_id": str(t.public_id),
+        "employee": {
+            "public_id": str(e.public_id),
+            "name": e.full_name,
+            "employee_code": e.employee_code,
+        },
+        "from_branch": e.branch.name if t.status == "pending" else None,
+        "to_branch": {"public_id": str(t.to_branch.public_id), "name": t.to_branch.name},
+        "to_department": (
+            {"public_id": str(t.to_department.public_id), "name": t.to_department.name}
+            if t.to_department
+            else None
+        ),
+        "to_designation": (
+            {"public_id": str(t.to_designation.public_id), "name": t.to_designation.name}
+            if t.to_designation
+            else None
+        ),
+        "to_manager": (
+            {"public_id": str(t.to_manager.public_id), "name": t.to_manager.full_name}
+            if t.to_manager
+            else None
+        ),
+        "effective_from": t.effective_from,
+        "reason": t.reason,
+        "status": t.status,
+        "letter_id": str(t.letter_id) if t.letter_id else None,
+        "created_at": t.created_at,
+    }
+
+
+class TransferViewSet(CompanyContextMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
+    permission_module = "job_history"
+    lookup_field = "public_id"
+    action_permissions = {"create": "create"}
+
+    def get_queryset(self) -> QuerySet[TransferRequest]:
+        company = self.require_company(self.request)
+        allowed = employees_for(
+            self.request.user.pk, company.pk, self.request.perms, "job_history.view"
+        )
+        qs = TransferRequest.objects.filter(company=company, employee__in=allowed).select_related(
+            "employee__branch", "to_branch", "to_department", "to_designation", "to_manager"
+        )
+        if s := self.request.query_params.get("status"):
+            qs = qs.filter(status__in=s.split(","))
+        if emp := self.request.query_params.get("employee"):
+            qs = qs.filter(employee__public_id=emp)
+        return qs.order_by("-created_at")
+
+    def get_serializer_class(self) -> type[serializers.Serializer]:
+        return serializers.Serializer
+
+    @extend_schema(
+        parameters=[OpenApiParameter("status", str), OpenApiParameter("employee", str)],
+        responses={200: dict},
+    )
+    def list(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        page = self.paginate_queryset(self.get_queryset())
+        return self.get_paginated_response([transfer_json(t) for t in page or []])
+
+    @extend_schema(
+        request=inline_serializer(
+            "TransferIn",
+            {
+                "employee": serializers.UUIDField(),
+                "to_branch": serializers.UUIDField(),
+                "to_department": serializers.UUIDField(required=False),
+                "to_designation": serializers.UUIDField(required=False),
+                "to_manager": serializers.UUIDField(required=False),
+                "effective_from": serializers.DateField(),
+                "reason": serializers.CharField(),
+            },
+        ),
+        responses={201: dict},
+    )
+    def create(self, request: Request) -> Response:
+        company = self.require_company(request)
+        employee = (
+            employees_for(request.user.pk, company.pk, request.perms, "job_history.create")
+            .filter(public_id=request.data.get("employee"))
+            .first()
+        )
+        if employee is None:
+            raise Http404
+        d = request.data
+
+        def fk(model: Any, key: str, required: bool = False) -> Any:
+            value = d.get(key)
+            if value in (None, ""):
+                if required:
+                    raise serializers.ValidationError({key: "Required."})
+                return None
+            obj = model.objects.filter(company=company, public_id=value).first()
+            if obj is None:
+                raise serializers.ValidationError({key: "Unknown."})
+            return obj
+
+        try:
+            effective = dt.date.fromisoformat(str(d.get("effective_from")))
+        except ValueError as exc:
+            raise serializers.ValidationError({"effective_from": "Use YYYY-MM-DD."}) from exc
+        if not str(d.get("reason", "")).strip():
+            raise serializers.ValidationError({"reason": "Give a reason."})
+        tr = services.request_transfer(
+            employee,
+            {
+                "to_branch": fk(Branch, "to_branch", True),
+                "to_department": fk(Department, "to_department"),
+                "to_designation": fk(Designation, "to_designation"),
+                "to_manager": fk(Employee, "to_manager"),
+                "effective_from": effective,
+                "reason": str(d.get("reason"))[:500],
+            },
+            request.user,
+        )
+        return Response(transfer_json(tr), status=status.HTTP_201_CREATED)

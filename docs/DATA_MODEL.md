@@ -1125,6 +1125,8 @@ erDiagram
 
 Details for these modules (columns, states) are added to this document at the start of their phase.
 
+**As built (Phase 6):** letters (`LetterTemplate` versioned by type + name, `GeneratedLetter` with rendered context and a link to the document vault); recruitment (`JobOpening`, `Candidate`, `Application` with stage, `Interview` with interviewers, `Feedback`, `Offer` with response token and converted `employee`); onboarding (`OnboardingTemplate`/`TemplateTask`, `OnboardingTask` with owner and due date); `employees.TransferRequest`; exit (`ExitSettings`, `ExitRequest`, `Clearance`, `Settlement` + `SettlementLine`). The F&F settlement does not create a payroll run: the last salary comes from the regular run (D-044).
+
 ---
 
 ## 9. Key constraints and indexes

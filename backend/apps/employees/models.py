@@ -363,3 +363,39 @@ class ProfileChangeRequest(CompanyScopedModel):
         if unknown:
             raise ValueError(f"fields not editable via ESS: {sorted(unknown)}")
         super().save(*args, **kwargs)
+
+
+class TransferRequest(CompanyScopedModel):
+    """A branch / department / manager move, approved before it changes job history."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending"
+        APPROVED = "approved"
+        REJECTED = "rejected"
+        CANCELLED = "cancelled"
+
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, related_name="transfers")
+    to_branch = models.ForeignKey("org.Branch", on_delete=models.PROTECT, related_name="+")
+    to_department = models.ForeignKey(
+        "org.Department", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    to_designation = models.ForeignKey(
+        "org.Designation", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    to_manager = models.ForeignKey(
+        Employee, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    effective_from = models.DateField()
+    reason = models.CharField(max_length=500)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    job_history = models.ForeignKey(
+        JobHistory, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    letter_id = models.UUIDField(null=True, blank=True)
+    requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta(CompanyScopedModel.Meta):
+        db_table = "employees_transfer_request"
+        ordering = ["-created_at"]

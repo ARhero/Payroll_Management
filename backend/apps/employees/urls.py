@@ -16,6 +16,7 @@ router.register(f"{EMP}/experience", api.ExperienceViewSet, basename="employee-e
 router.register(f"{EMP}/family", api.FamilyMemberViewSet, basename="employee-family")
 router.register(f"{EMP}/bank-accounts", api.BankAccountViewSet, basename="employee-bank-account")
 router.register(f"{EMP}/documents", api.DocumentViewSet, basename="employee-document")
+router.register("transfers", api.TransferViewSet, basename="transfer")
 router.register("me/profile-changes", api.MyProfileChangeViewSet, basename="my-profile-change")
 
 urlpatterns = [

@@ -70,6 +70,7 @@ export type Head = {
   senior_max_amount: string | null;
   senior_basis: 'none' | 'self' | 'parents';
   requires_proof: boolean;
+  system?: boolean;
   help_text: string;
   version: number;
   verified_on: string | null;

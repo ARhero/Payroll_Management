@@ -1521,6 +1521,161 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/exit/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["exit_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["exit_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/exits/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["exits_retrieve"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["exits_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/adjust/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_adjust_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/clearance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_clearance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/compute/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_compute_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/settlement/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_settlement_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/settlement/pay/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_settlement_pay_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exits/{public_id}/settlement/reopen/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["exits_settlement_reopen_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/grades/": {
         parameters: {
             query?: never;
@@ -1824,6 +1979,143 @@ export interface paths {
         patch: operations["leave_types_partial_update"];
         trace?: never;
     };
+    "/api/v1/letters/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/{public_id}/download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_download_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/generate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["letters_generate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/templates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_templates_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["letters_templates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/templates/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_templates_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/templates/{public_id}/versions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_templates_versions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/templates/placeholders/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["letters_templates_placeholders_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/letters/templates/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["letters_templates_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/attendance/": {
         parameters: {
             query?: never;
@@ -1852,6 +2144,41 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_attendance_punch_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/exit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description ESS: see and submit / withdraw my resignation. */
+        get: operations["me_exit_retrieve"];
+        put?: never;
+        /** @description ESS: see and submit / withdraw my resignation. */
+        post: operations["me_exit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/exit/withdraw/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_exit_withdraw_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1990,6 +2317,40 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_loans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/onboarding/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_onboarding_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/onboarding/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_onboarding_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2357,6 +2718,92 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/tasks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Tasks for employees in the caller's scope (HR: company, managers: their team). */
+        get: operations["onboarding_tasks_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/tasks/{public_id}/update/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Tasks for employees in the caller's scope (HR: company, managers: their team). */
+        post: operations["onboarding_tasks_update_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/tasks/start/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Tasks for employees in the caller's scope (HR: company, managers: their team). */
+        post: operations["onboarding_tasks_start_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/templates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["onboarding_templates_retrieve"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["onboarding_templates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding/templates/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["onboarding_templates_partial_update"];
         trace?: never;
     };
     "/api/v1/org-chart/": {
@@ -3059,6 +3506,380 @@ export interface paths {
         patch: operations["platform_tenants_partial_update"];
         trace?: never;
     };
+    "/api/v1/public/careers/{company_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_careers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/careers/{company_id}/openings/{opening_id}/apply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["public_careers_openings_apply_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/offers/{token}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["public_offers_retrieve"];
+        put?: never;
+        post: operations["public_offers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_applications_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_applications_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/interviews/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_interviews_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/move/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_move_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_offer_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/convert/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_offer_convert_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/letter/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_applications_offer_letter_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/response/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_offer_response_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/send/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_offer_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/offer/withdraw/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_applications_offer_withdraw_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/applications/{public_id}/resume/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_applications_resume_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/interviews/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Interviews assigned to the signed-in user; feedback; HR can cancel. */
+        get: operations["recruitment_interviews_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/interviews/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Interviews assigned to the signed-in user; feedback; HR can cancel. */
+        post: operations["recruitment_interviews_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/interviews/{public_id}/feedback/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Interviews assigned to the signed-in user; feedback; HR can cancel. */
+        post: operations["recruitment_interviews_feedback_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/interviews/{public_id}/resume/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Interviews assigned to the signed-in user; feedback; HR can cancel. */
+        get: operations["recruitment_interviews_resume_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/openings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_openings_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_openings_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/openings/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_openings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["recruitment_openings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/recruitment/openings/{public_id}/pipeline/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["recruitment_openings_pipeline_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recruitment/openings/{public_id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["recruitment_openings_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/role-assignments/": {
         parameters: {
             query?: never;
@@ -3338,6 +4159,24 @@ export interface paths {
         patch: operations["tax_settings_partial_update"];
         trace?: never;
     };
+    "/api/v1/transfers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["transfers_retrieve"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["transfers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/": {
         parameters: {
             query?: never;
@@ -3500,6 +4339,18 @@ export interface components {
             /** Format: decimal */
             amount: string;
             remarks: string;
+        };
+        ApplicationInRequest: {
+            /** Format: uuid */
+            opening: string;
+            first_name: string;
+            last_name?: string;
+            /** Format: email */
+            email: string;
+            phone?: string;
+            source?: string;
+            /** Format: binary */
+            resume?: string;
         };
         ApplyRequest: {
             /** Format: uuid */
@@ -3748,6 +4599,16 @@ export interface components {
             requires_bill?: boolean;
             is_active?: boolean;
         };
+        /**
+         * @description * `documents` - Documents
+         *     * `assets` - Assets
+         *     * `accounts` - Accounts
+         *     * `induction` - Induction
+         *     * `payroll` - Payroll
+         *     * `other` - Other
+         * @enum {string}
+         */
+        CategoryEnum: "documents" | "assets" | "accounts" | "induction" | "payroll" | "other";
         CategoryRequest: {
             code: string;
             name: string;
@@ -3805,6 +4666,13 @@ export interface components {
          * @enum {string}
          */
         ClaimStatusEnum: "pending" | "approved" | "rejected" | "cancelled" | "paid";
+        ClearanceInRequest: {
+            id: number;
+            status: string;
+            /** Format: decimal */
+            recovery_amount?: string;
+            remarks?: string;
+        };
         Company: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3904,6 +4772,18 @@ export interface components {
             show_on_payslip?: boolean;
             payslip_order?: number;
             is_active?: boolean;
+        };
+        ComputeFnFRequest: {
+            manual?: {
+                [key: string]: unknown;
+            }[];
+        };
+        ConvertRequest: {
+            gender: string;
+            /** Format: date */
+            date_of_birth?: string;
+            /** Format: email */
+            work_email?: string;
         };
         CostCentre: {
             /** Format: uuid */
@@ -4238,6 +5118,42 @@ export interface components {
          * @enum {string}
          */
         EmploymentTypeEnum: "permanent" | "contract" | "fixed_term" | "intern" | "consultant";
+        /**
+         * @description * `gross` - Monthly gross
+         *     * `basic` - Basic (+DA)
+         * @enum {string}
+         */
+        EncashmentBasisEnum: "gross" | "basic";
+        ExitAdjustRequest: {
+            /** Format: date */
+            approved_last_day?: string;
+            notice_waived?: boolean;
+            remarks?: string;
+            exit_interview_notes?: string;
+        };
+        ExitInRequest: {
+            /** Format: uuid */
+            employee: string;
+            exit_type: string;
+            /** Format: date */
+            resignation_date: string;
+            /** Format: date */
+            requested_last_day: string;
+            reason?: string;
+        };
+        ExitSettings: {
+            default_notice_days?: number;
+            /** @description grade code -> days */
+            notice_days_by_grade?: unknown;
+            recover_notice_shortfall?: boolean;
+            notice_pay_basis?: components["schemas"]["NoticePayBasisEnum"];
+            /** @description Days per month for notice pay; 0 = calendar days of the month */
+            notice_divisor_days?: number;
+            encashment_basis?: components["schemas"]["EncashmentBasisEnum"];
+            encashment_divisor_days?: number;
+            include_bonus_in_fnf?: boolean;
+            clearance_items?: unknown;
+        };
         Experience: {
             /** Format: uuid */
             readonly public_id: string;
@@ -4306,6 +5222,11 @@ export interface components {
             gender?: components["schemas"]["Gender0acEnum"] | components["schemas"]["BlankEnum"];
             is_dependent?: boolean;
         };
+        FeedbackInRequest: {
+            rating: number;
+            recommendation: string;
+            comments?: string;
+        };
         FileUrl: {
             url: string;
         };
@@ -4316,6 +5237,11 @@ export interface components {
         };
         FilingUrl: {
             url: string;
+        };
+        FnFPayRequest: {
+            /** Format: date */
+            paid_on: string;
+            payment_reference: string;
         };
         /**
          * @description * `full` - Full
@@ -4426,6 +5352,16 @@ export interface components {
             /** Format: binary */
             file: string;
         };
+        InterviewInRequest: {
+            round_name: string;
+            /** Format: date-time */
+            scheduled_at: string;
+            duration_minutes?: number;
+            mode?: string;
+            location?: string;
+            interviewers?: number[];
+            interviewer_employees?: string[];
+        };
         ItemInRequest: {
             head: string;
             /** Format: decimal */
@@ -4433,6 +5369,9 @@ export interface components {
             details?: {
                 [key: string]: unknown;
             };
+        };
+        IvResume: {
+            url: string;
         };
         /**
          * @description * `transfer` - Transfer
@@ -4672,6 +5611,51 @@ export interface components {
             color?: string;
             is_active?: boolean;
         };
+        /**
+         * @description * `confirmation` - confirmation
+         *     * `increment` - increment
+         *     * `experience` - experience
+         *     * `custom` - custom
+         *     * `appointment` - appointment
+         * @enum {string}
+         */
+        LetterGenerateInLetterTypeEnum: "confirmation" | "increment" | "experience" | "custom" | "appointment";
+        LetterGenerateInRequest: {
+            letter_type: components["schemas"]["LetterGenerateInLetterTypeEnum"];
+            /** Format: uuid */
+            employee: string;
+            /** Format: uuid */
+            template?: string;
+            /** Format: date */
+            confirmation_date?: string;
+        };
+        LetterPreviewRequest: {
+            body: string;
+            subject?: string;
+        };
+        /**
+         * @description * `offer` - Offer
+         *     * `appointment` - Appointment
+         *     * `confirmation` - Confirmation
+         *     * `increment` - Increment
+         *     * `transfer` - Transfer
+         *     * `experience` - Experience
+         *     * `relieving` - Relieving
+         *     * `fnf` - Full & final statement
+         *     * `custom` - Custom
+         * @enum {string}
+         */
+        LetterTemplateInLetterTypeEnum: "offer" | "appointment" | "confirmation" | "increment" | "transfer" | "experience" | "relieving" | "fnf" | "custom";
+        LetterTemplateInRequest: {
+            letter_type: components["schemas"]["LetterTemplateInLetterTypeEnum"];
+            name: string;
+            /** @default  */
+            subject: string;
+            body: string;
+        };
+        LetterUrl: {
+            url: string;
+        };
         Loan: {
             /** Format: uuid */
             readonly public_id: string;
@@ -4758,11 +5742,19 @@ export interface components {
          * @enum {string}
          */
         ManualDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "auto";
+        MoveRequest: {
+            stage: string;
+            reason?: string;
+        };
         MyF16Url: {
             url: string;
         };
         MyPayslipUrl: {
             url: string;
+        };
+        MyTaskUpdateRequest: {
+            status: string;
+            notes?: string;
         };
         /**
          * @description * `nearest_rupee` - nearest_rupee
@@ -4772,6 +5764,12 @@ export interface components {
          * @enum {string}
          */
         NetPayRoundingEnum: "nearest_rupee" | "up_rupee" | "down_rupee" | "paise";
+        /**
+         * @description * `gross` - Monthly gross
+         *     * `basic` - Basic (+DA)
+         * @enum {string}
+         */
+        NoticePayBasisEnum: "gross" | "basic";
         Notification: {
             /** Format: uuid */
             readonly public_id: string;
@@ -4783,6 +5781,94 @@ export interface components {
             readonly created_at: string;
             /** Format: date-time */
             read_at?: string | null;
+        };
+        OfferInRequest: {
+            /** Format: uuid */
+            designation: string;
+            /** Format: uuid */
+            department: string;
+            /** Format: uuid */
+            branch: string;
+            /** Format: uuid */
+            grade?: string | null;
+            /** Format: uuid */
+            reporting_manager?: string | null;
+            /** @default permanent */
+            employment_type: string;
+            /** Format: date */
+            joining_date: string;
+            /** Format: decimal */
+            annual_ctc: string;
+            /** Format: uuid */
+            structure: string;
+            /** Format: date */
+            valid_until: string;
+        };
+        OfferLetterUrl: {
+            url: string;
+        };
+        OfferResponseRequest: {
+            accept: boolean;
+            reason?: string;
+        };
+        OfferWithdrawRequest: {
+            reason: string;
+        };
+        OnboardStartRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: uuid */
+            template?: string;
+        };
+        OnboardingTemplateInRequest: {
+            name: string;
+            /** @default false */
+            is_default: boolean;
+            tasks: components["schemas"]["OnboardingTemplateTaskInRequest"][];
+        };
+        OnboardingTemplateTaskInRequest: {
+            title: string;
+            /** @default  */
+            description: string;
+            /** @default other */
+            category: components["schemas"]["CategoryEnum"];
+            /** @default hr */
+            owner: components["schemas"]["OwnerEnum"];
+            /** @default 0 */
+            due_offset_days: number;
+        };
+        OpeningInRequest: {
+            title: string;
+            /** Format: uuid */
+            department: string;
+            /** Format: uuid */
+            designation: string;
+            /** Format: uuid */
+            branch: string;
+            /** @default permanent */
+            employment_type: string;
+            /** @default 1 */
+            positions: number;
+            /** @default  */
+            description: string;
+            /** @default  */
+            requirements: string;
+            /** @default 0 */
+            experience_min: number;
+            experience_max?: number | null;
+            /** Format: decimal */
+            ctc_min?: string | null;
+            /** Format: decimal */
+            ctc_max?: string | null;
+            /** Format: uuid */
+            hiring_manager?: string | null;
+            /** @default true */
+            is_public: boolean;
+            /** Format: date */
+            closes_on?: string | null;
+        };
+        OpeningStatusRequest: {
+            status: string;
         };
         OrgChartNode: {
             /** Format: uuid */
@@ -4824,6 +5910,15 @@ export interface components {
          * @enum {string}
          */
         OvertimeStatusEnum: "approved" | "cancelled";
+        /**
+         * @description * `hr` - HR
+         *     * `it` - IT
+         *     * `manager` - Reporting manager
+         *     * `employee` - Employee
+         *     * `payroll` - Payroll
+         * @enum {string}
+         */
+        OwnerEnum: "hr" | "it" | "manager" | "employee" | "payroll";
         PaginatedAdjustmentList: {
             /** @example 123 */
             count: number;
@@ -5490,6 +6585,19 @@ export interface components {
             is_international_worker?: boolean;
             is_disabled_person?: boolean;
         };
+        PatchedExitSettingsRequest: {
+            default_notice_days?: number;
+            /** @description grade code -> days */
+            notice_days_by_grade?: unknown;
+            recover_notice_shortfall?: boolean;
+            notice_pay_basis?: components["schemas"]["NoticePayBasisEnum"];
+            /** @description Days per month for notice pay; 0 = calendar days of the month */
+            notice_divisor_days?: number;
+            encashment_basis?: components["schemas"]["EncashmentBasisEnum"];
+            encashment_divisor_days?: number;
+            include_bonus_in_fnf?: boolean;
+            clearance_items?: unknown;
+        };
         PatchedExperienceRequest: {
             employer?: string;
             designation?: string;
@@ -5581,6 +6689,42 @@ export interface components {
             allow_half_day?: boolean;
             color?: string;
             is_active?: boolean;
+        };
+        PatchedOnboardingTemplateInRequest: {
+            name?: string;
+            /** @default false */
+            is_default: boolean;
+            tasks?: components["schemas"]["OnboardingTemplateTaskInRequest"][];
+        };
+        PatchedOpeningInRequest: {
+            title?: string;
+            /** Format: uuid */
+            department?: string;
+            /** Format: uuid */
+            designation?: string;
+            /** Format: uuid */
+            branch?: string;
+            /** @default permanent */
+            employment_type: string;
+            /** @default 1 */
+            positions: number;
+            /** @default  */
+            description: string;
+            /** @default  */
+            requirements: string;
+            /** @default 0 */
+            experience_min: number;
+            experience_max?: number | null;
+            /** Format: decimal */
+            ctc_min?: string | null;
+            /** Format: decimal */
+            ctc_max?: string | null;
+            /** Format: uuid */
+            hiring_manager?: string | null;
+            /** @default true */
+            is_public: boolean;
+            /** Format: date */
+            closes_on?: string | null;
         };
         PatchedPayrollSettingsRequest: {
             debit_account_number?: string;
@@ -5793,6 +6937,22 @@ export interface components {
          * @enum {string}
          */
         ProrationEnum: "calendar" | "fixed";
+        PublicApplyRequest: {
+            first_name: string;
+            last_name?: string;
+            /** Format: email */
+            email: string;
+            phone?: string;
+            /** Format: decimal */
+            experience_years?: string;
+            /** Format: binary */
+            resume: string;
+            consent: boolean;
+        };
+        PublicOfferResponseRequest: {
+            accept: boolean;
+            reason?: string;
+        };
         /**
          * @description * `join` - join
          *     * `revision` - revision
@@ -5836,6 +6996,14 @@ export interface components {
         ReleaseRequest: {
             /** Format: uuid */
             employee: string;
+        };
+        ResignRequest: {
+            /** Format: date */
+            requested_last_day?: string;
+            reason: string;
+        };
+        ResumeUrl: {
+            url: string;
         };
         /**
          * @description * `PF_ECR` - PF ECR
@@ -6195,6 +7363,10 @@ export interface components {
             paid_days: string;
             ot_minutes: number;
         };
+        TaskUpdateRequest: {
+            status: string;
+            notes?: string;
+        };
         /**
          * @description * `old` - Old
          *     * `new` - New
@@ -6262,6 +7434,21 @@ export interface components {
         TotpDisableRequest: {
             password: string;
             code: string;
+        };
+        TransferInRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: uuid */
+            to_branch: string;
+            /** Format: uuid */
+            to_department?: string;
+            /** Format: uuid */
+            to_designation?: string;
+            /** Format: uuid */
+            to_manager?: string;
+            /** Format: date */
+            effective_from: string;
+            reason: string;
         };
         UnlockMonthRequest: {
             reason: string;
@@ -9953,6 +11140,285 @@ export interface operations {
             };
         };
     };
+    exit_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExitSettings"];
+                };
+            };
+        };
+    };
+    exit_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedExitSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedExitSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedExitSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExitSettings"];
+                };
+            };
+        };
+    };
+    exits_retrieve: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExitInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExitInRequest"];
+                "multipart/form-data": components["schemas"]["ExitInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_adjust_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExitAdjustRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExitAdjustRequest"];
+                "multipart/form-data": components["schemas"]["ExitAdjustRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_clearance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClearanceInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClearanceInRequest"];
+                "multipart/form-data": components["schemas"]["ClearanceInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_compute_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ComputeFnFRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ComputeFnFRequest"];
+                "multipart/form-data": components["schemas"]["ComputeFnFRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_settlement_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_settlement_pay_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FnFPayRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FnFPayRequest"];
+                "multipart/form-data": components["schemas"]["FnFPayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    exits_settlement_reopen_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     grades_list: {
         parameters: {
             query?: {
@@ -10674,6 +12140,220 @@ export interface operations {
             };
         };
     };
+    letters_retrieve: {
+        parameters: {
+            query?: {
+                employee?: string;
+                letter_type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_download_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LetterUrl"];
+                };
+            };
+        };
+    };
+    letters_generate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LetterGenerateInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LetterGenerateInRequest"];
+                "multipart/form-data": components["schemas"]["LetterGenerateInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LetterTemplateInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LetterTemplateInRequest"];
+                "multipart/form-data": components["schemas"]["LetterTemplateInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_versions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_placeholders_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    letters_templates_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LetterPreviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LetterPreviewRequest"];
+                "multipart/form-data": components["schemas"]["LetterPreviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     me_attendance_retrieve: {
         parameters: {
             query?: {
@@ -10708,6 +12388,75 @@ export interface operations {
         requestBody?: never;
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_exit_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_exit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResignRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResignRequest"];
+                "multipart/form-data": components["schemas"]["ResignRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_exit_withdraw_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10951,6 +12700,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    me_onboarding_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_onboarding_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MyTaskUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MyTaskUpdateRequest"];
+                "multipart/form-data": components["schemas"]["MyTaskUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -11569,6 +13368,164 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
+    onboarding_tasks_retrieve: {
+        parameters: {
+            query?: {
+                employee?: string;
+                owner?: string;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    onboarding_tasks_update_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TaskUpdateRequest"];
+                "multipart/form-data": components["schemas"]["TaskUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    onboarding_tasks_start_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnboardStartRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OnboardStartRequest"];
+                "multipart/form-data": components["schemas"]["OnboardStartRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    onboarding_templates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    onboarding_templates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnboardingTemplateInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OnboardingTemplateInRequest"];
+                "multipart/form-data": components["schemas"]["OnboardingTemplateInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    onboarding_templates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOnboardingTemplateInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOnboardingTemplateInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedOnboardingTemplateInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -12988,6 +14945,668 @@ export interface operations {
             };
         };
     };
+    public_careers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    public_careers_openings_apply_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+                opening_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["PublicApplyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    public_offers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    public_offers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicOfferResponseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PublicOfferResponseRequest"];
+                "multipart/form-data": components["schemas"]["PublicOfferResponseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_list: {
+        parameters: {
+            query?: {
+                opening?: string;
+                stage?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ApplicationInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_interviews_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterviewInRequest"];
+                "multipart/form-data": components["schemas"]["InterviewInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InterviewInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_move_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveRequest"];
+                "multipart/form-data": components["schemas"]["MoveRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MoveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferInRequest"];
+                "multipart/form-data": components["schemas"]["OfferInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OfferInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_convert_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvertRequest"];
+                "multipart/form-data": components["schemas"]["ConvertRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConvertRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_letter_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferLetterUrl"];
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_response_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferResponseRequest"];
+                "multipart/form-data": components["schemas"]["OfferResponseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OfferResponseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_send_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_offer_withdraw_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferWithdrawRequest"];
+                "multipart/form-data": components["schemas"]["OfferWithdrawRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OfferWithdrawRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_applications_resume_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResumeUrl"];
+                };
+            };
+        };
+    };
+    recruitment_interviews_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_interviews_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_interviews_feedback_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FeedbackInRequest"];
+                "multipart/form-data": components["schemas"]["FeedbackInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_interviews_resume_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IvResume"];
+                };
+            };
+        };
+    };
+    recruitment_openings_list: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_openings_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpeningInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OpeningInRequest"];
+                "multipart/form-data": components["schemas"]["OpeningInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_openings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_openings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOpeningInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOpeningInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedOpeningInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_openings_pipeline_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    recruitment_openings_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpeningStatusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OpeningStatusRequest"];
+                "multipart/form-data": components["schemas"]["OpeningStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     role_assignments_list: {
         parameters: {
             query?: {
@@ -13523,6 +16142,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TaxSettings"];
+                };
+            };
+        };
+    };
+    transfers_retrieve: {
+        parameters: {
+            query?: {
+                employee?: string;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    transfers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TransferInRequest"];
+                "multipart/form-data": components["schemas"]["TransferInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };

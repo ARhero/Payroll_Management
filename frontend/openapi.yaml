@@ -4144,6 +4144,301 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/exit/settings/:
+    get:
+      operationId: exit_settings_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - exit
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitSettings'
+          description: ''
+    patch:
+      operationId: exit_settings_partial_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - exit
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExitSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExitSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExitSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExitSettings'
+          description: ''
+  /api/v1/exits/:
+    get:
+      operationId: exits_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - exits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: exits_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - exits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/:
+    get:
+      operationId: exits_retrieve_2
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/adjust/:
+    post:
+      operationId: exits_adjust_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExitAdjustRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExitAdjustRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExitAdjustRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/clearance/:
+    post:
+      operationId: exits_clearance_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClearanceInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClearanceInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClearanceInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/compute/:
+    post:
+      operationId: exits_compute_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComputeFnFRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComputeFnFRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComputeFnFRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/settlement/approve/:
+    post:
+      operationId: exits_settlement_approve_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/settlement/pay/:
+    post:
+      operationId: exits_settlement_pay_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FnFPayRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FnFPayRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FnFPayRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/exits/{public_id}/settlement/reopen/:
+    post:
+      operationId: exits_settlement_reopen_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exits
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/grades/:
     get:
       operationId: grades_list
@@ -4932,6 +5227,212 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/letters/:
+    get:
+      operationId: letters_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+      - in: query
+        name: letter_type
+        schema:
+          type: string
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/{public_id}/download/:
+    get:
+      operationId: letters_download_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LetterUrl'
+          description: ''
+  /api/v1/letters/generate/:
+    post:
+      operationId: letters_generate_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - letters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LetterGenerateInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LetterGenerateInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LetterGenerateInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/templates/:
+    get:
+      operationId: letters_templates_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: letters_templates_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - letters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LetterTemplateInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LetterTemplateInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LetterTemplateInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/templates/{public_id}/:
+    get:
+      operationId: letters_templates_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/templates/{public_id}/versions/:
+    get:
+      operationId: letters_templates_versions_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/templates/placeholders/:
+    get:
+      operationId: letters_templates_placeholders_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - letters
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/letters/templates/preview/:
+    post:
+      operationId: letters_templates_preview_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - letters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LetterPreviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LetterPreviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LetterPreviewRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/me/attendance/:
     get:
       operationId: me_attendance_retrieve
@@ -4964,6 +5465,65 @@ paths:
       - jwtAuth: []
       responses:
         '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/exit/:
+    get:
+      operationId: me_exit_retrieve
+      description: 'ESS: see and submit / withdraw my resignation.'
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: me_exit_create
+      description: 'ESS: see and submit / withdraw my resignation.'
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResignRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResignRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResignRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/exit/withdraw/:
+    post:
+      operationId: me_exit_withdraw_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
           content:
             application/json:
               schema:
@@ -5210,6 +5770,57 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/me/onboarding/:
+    get:
+      operationId: me_onboarding_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/onboarding/{public_id}/:
+    post:
+      operationId: me_onboarding_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyTaskUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MyTaskUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MyTaskUpdateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
           description: ''
   /api/v1/me/payslips/:
     get:
@@ -5810,6 +6421,177 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/onboarding/tasks/:
+    get:
+      operationId: onboarding_tasks_retrieve
+      description: 'Tasks for employees in the caller''s scope (HR: company, managers:
+        their team).'
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+      - in: query
+        name: owner
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - onboarding
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/onboarding/tasks/{public_id}/update/:
+    post:
+      operationId: onboarding_tasks_update_create
+      description: 'Tasks for employees in the caller''s scope (HR: company, managers:
+        their team).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - onboarding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TaskUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TaskUpdateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/onboarding/tasks/start/:
+    post:
+      operationId: onboarding_tasks_start_create
+      description: 'Tasks for employees in the caller''s scope (HR: company, managers:
+        their team).'
+      tags:
+      - onboarding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardStartRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OnboardStartRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OnboardStartRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/onboarding/templates/:
+    get:
+      operationId: onboarding_templates_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - onboarding
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: onboarding_templates_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - onboarding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardingTemplateInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OnboardingTemplateInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OnboardingTemplateInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/onboarding/templates/{public_id}/:
+    patch:
+      operationId: onboarding_templates_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - onboarding
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOnboardingTemplateInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOnboardingTemplateInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOnboardingTemplateInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
           description: ''
   /api/v1/org-chart/:
     get:
@@ -7380,6 +8162,713 @@ paths:
               schema:
                 $ref: '#/components/schemas/Tenant'
           description: ''
+  /api/v1/public/careers/{company_id}/:
+    get:
+      operationId: public_careers_retrieve
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/public/careers/{company_id}/openings/{opening_id}/apply/:
+    post:
+      operationId: public_careers_openings_apply_create
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: opening_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublicApplyRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/public/offers/{token}/:
+    get:
+      operationId: public_offers_retrieve
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: public_offers_create
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicOfferResponseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublicOfferResponseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublicOfferResponseRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/:
+    get:
+      operationId: recruitment_applications_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: opening
+        schema:
+          type: string
+      - in: query
+        name: stage
+        schema:
+          type: string
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: recruitment_applications_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplicationInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/:
+    get:
+      operationId: recruitment_applications_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/interviews/:
+    post:
+      operationId: recruitment_applications_interviews_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InterviewInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InterviewInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InterviewInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/move/:
+    post:
+      operationId: recruitment_applications_move_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MoveRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MoveRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MoveRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/:
+    post:
+      operationId: recruitment_applications_offer_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OfferInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OfferInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/convert/:
+    post:
+      operationId: recruitment_applications_offer_convert_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConvertRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConvertRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConvertRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/letter/:
+    get:
+      operationId: recruitment_applications_offer_letter_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferLetterUrl'
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/response/:
+    post:
+      operationId: recruitment_applications_offer_response_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferResponseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OfferResponseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OfferResponseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/send/:
+    post:
+      operationId: recruitment_applications_offer_send_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/offer/withdraw/:
+    post:
+      operationId: recruitment_applications_offer_withdraw_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferWithdrawRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OfferWithdrawRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OfferWithdrawRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/applications/{public_id}/resume/:
+    get:
+      operationId: recruitment_applications_resume_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeUrl'
+          description: ''
+  /api/v1/recruitment/interviews/:
+    get:
+      operationId: recruitment_interviews_retrieve
+      description: Interviews assigned to the signed-in user; feedback; HR can cancel.
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/interviews/{public_id}/cancel/:
+    post:
+      operationId: recruitment_interviews_cancel_create
+      description: Interviews assigned to the signed-in user; feedback; HR can cancel.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/interviews/{public_id}/feedback/:
+    post:
+      operationId: recruitment_interviews_feedback_create
+      description: Interviews assigned to the signed-in user; feedback; HR can cancel.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FeedbackInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FeedbackInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/interviews/{public_id}/resume/:
+    get:
+      operationId: recruitment_interviews_resume_retrieve
+      description: Interviews assigned to the signed-in user; feedback; HR can cancel.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IvResume'
+          description: ''
+  /api/v1/recruitment/openings/:
+    get:
+      operationId: recruitment_openings_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: recruitment_openings_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpeningInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OpeningInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OpeningInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/openings/{public_id}/:
+    get:
+      operationId: recruitment_openings_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: recruitment_openings_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOpeningInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOpeningInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOpeningInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/openings/{public_id}/pipeline/:
+    get:
+      operationId: recruitment_openings_pipeline_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/recruitment/openings/{public_id}/status/:
+    post:
+      operationId: recruitment_openings_status_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - recruitment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpeningStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OpeningStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OpeningStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/role-assignments/:
     get:
       operationId: role_assignments_list
@@ -7949,6 +9438,58 @@ paths:
               schema:
                 $ref: '#/components/schemas/TaxSettings'
           description: ''
+  /api/v1/transfers/:
+    get:
+      operationId: transfers_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - transfers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: transfers_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - transfers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TransferInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TransferInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/users/:
     get:
       operationId: users_list
@@ -8350,6 +9891,35 @@ components:
       - employee
       - month
       - remarks
+    ApplicationInRequest:
+      type: object
+      properties:
+        opening:
+          type: string
+          format: uuid
+        first_name:
+          type: string
+          minLength: 1
+        last_name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+          minLength: 1
+        phone:
+          type: string
+          minLength: 1
+        source:
+          type: string
+          minLength: 1
+        resume:
+          type: string
+          format: binary
+      required:
+      - email
+      - first_name
+      - opening
     ApplyRequest:
       type: object
       properties:
@@ -8956,6 +10526,22 @@ components:
       - code
       - name
       - public_id
+    CategoryEnum:
+      enum:
+      - documents
+      - assets
+      - accounts
+      - induction
+      - payroll
+      - other
+      type: string
+      description: |-
+        * `documents` - Documents
+        * `assets` - Assets
+        * `accounts` - Accounts
+        * `induction` - Induction
+        * `payroll` - Payroll
+        * `other` - Other
     CategoryRequest:
       type: object
       properties:
@@ -9088,6 +10674,24 @@ components:
         * `rejected` - Rejected
         * `cancelled` - Cancelled
         * `paid` - Paid
+    ClearanceInRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          minLength: 1
+        recovery_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          minLength: 1
+      required:
+      - id
+      - status
     Company:
       type: object
       properties:
@@ -9336,6 +10940,29 @@ components:
       - code
       - kind
       - name
+    ComputeFnFRequest:
+      type: object
+      properties:
+        manual:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+    ConvertRequest:
+      type: object
+      properties:
+        gender:
+          type: string
+          minLength: 1
+        date_of_birth:
+          type: string
+          format: date
+        work_email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - gender
     CostCentre:
       type: object
       properties:
@@ -10189,6 +11816,78 @@ components:
         * `fixed_term` - Fixed Term
         * `intern` - Intern
         * `consultant` - Consultant
+    EncashmentBasisEnum:
+      enum:
+      - gross
+      - basic
+      type: string
+      description: |-
+        * `gross` - Monthly gross
+        * `basic` - Basic (+DA)
+    ExitAdjustRequest:
+      type: object
+      properties:
+        approved_last_day:
+          type: string
+          format: date
+        notice_waived:
+          type: boolean
+        remarks:
+          type: string
+          minLength: 1
+        exit_interview_notes:
+          type: string
+          minLength: 1
+    ExitInRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        exit_type:
+          type: string
+          minLength: 1
+        resignation_date:
+          type: string
+          format: date
+        requested_last_day:
+          type: string
+          format: date
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - employee
+      - exit_type
+      - requested_last_day
+      - resignation_date
+    ExitSettings:
+      type: object
+      properties:
+        default_notice_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        notice_days_by_grade:
+          description: grade code -> days
+        recover_notice_shortfall:
+          type: boolean
+        notice_pay_basis:
+          $ref: '#/components/schemas/NoticePayBasisEnum'
+        notice_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Days per month for notice pay; 0 = calendar days of the month
+        encashment_basis:
+          $ref: '#/components/schemas/EncashmentBasisEnum'
+        encashment_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        include_bonus_in_fnf:
+          type: boolean
+        clearance_items: {}
     Experience:
       type: object
       properties:
@@ -10361,6 +12060,20 @@ components:
       required:
       - name
       - relation
+    FeedbackInRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+        recommendation:
+          type: string
+          minLength: 1
+        comments:
+          type: string
+          minLength: 1
+      required:
+      - rating
+      - recommendation
     FileUrl:
       type: object
       properties:
@@ -10387,6 +12100,18 @@ components:
           type: string
       required:
       - url
+    FnFPayRequest:
+      type: object
+      properties:
+        paid_on:
+          type: string
+          format: date
+        payment_reference:
+          type: string
+          minLength: 1
+      required:
+      - paid_on
+      - payment_reference
     FromSessionEnum:
       enum:
       - full
@@ -10654,6 +12379,35 @@ components:
       required:
       - file
       - kind
+    InterviewInRequest:
+      type: object
+      properties:
+        round_name:
+          type: string
+          minLength: 1
+        scheduled_at:
+          type: string
+          format: date-time
+        duration_minutes:
+          type: integer
+        mode:
+          type: string
+          minLength: 1
+        location:
+          type: string
+          minLength: 1
+        interviewers:
+          type: array
+          items:
+            type: integer
+        interviewer_employees:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - round_name
+      - scheduled_at
     ItemInRequest:
       type: object
       properties:
@@ -10670,6 +12424,13 @@ components:
       required:
       - declared_amount
       - head
+    IvResume:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     JobChangeEventEnum:
       enum:
       - transfer
@@ -11116,6 +12877,96 @@ components:
       required:
       - code
       - name
+    LetterGenerateInLetterTypeEnum:
+      enum:
+      - confirmation
+      - increment
+      - experience
+      - custom
+      - appointment
+      type: string
+      description: |-
+        * `confirmation` - confirmation
+        * `increment` - increment
+        * `experience` - experience
+        * `custom` - custom
+        * `appointment` - appointment
+    LetterGenerateInRequest:
+      type: object
+      properties:
+        letter_type:
+          $ref: '#/components/schemas/LetterGenerateInLetterTypeEnum'
+        employee:
+          type: string
+          format: uuid
+        template:
+          type: string
+          format: uuid
+        confirmation_date:
+          type: string
+          format: date
+      required:
+      - employee
+      - letter_type
+    LetterPreviewRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+        subject:
+          type: string
+          minLength: 1
+      required:
+      - body
+    LetterTemplateInLetterTypeEnum:
+      enum:
+      - offer
+      - appointment
+      - confirmation
+      - increment
+      - transfer
+      - experience
+      - relieving
+      - fnf
+      - custom
+      type: string
+      description: |-
+        * `offer` - Offer
+        * `appointment` - Appointment
+        * `confirmation` - Confirmation
+        * `increment` - Increment
+        * `transfer` - Transfer
+        * `experience` - Experience
+        * `relieving` - Relieving
+        * `fnf` - Full & final statement
+        * `custom` - Custom
+    LetterTemplateInRequest:
+      type: object
+      properties:
+        letter_type:
+          $ref: '#/components/schemas/LetterTemplateInLetterTypeEnum'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        subject:
+          type: string
+          default: ''
+        body:
+          type: string
+          minLength: 1
+      required:
+      - body
+      - letter_type
+      - name
+    LetterUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     Loan:
       type: object
       properties:
@@ -11288,6 +13139,17 @@ components:
         * `WO` - WO
         * `H` - H
         * `auto` - auto
+    MoveRequest:
+      type: object
+      properties:
+        stage:
+          type: string
+          minLength: 1
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - stage
     MyF16Url:
       type: object
       properties:
@@ -11302,6 +13164,17 @@ components:
           type: string
       required:
       - url
+    MyTaskUpdateRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+        notes:
+          type: string
+          minLength: 1
+      required:
+      - status
     NetPayRoundingEnum:
       enum:
       - nearest_rupee
@@ -11314,6 +13187,14 @@ components:
         * `up_rupee` - up_rupee
         * `down_rupee` - down_rupee
         * `paise` - paise
+    NoticePayBasisEnum:
+      enum:
+      - gross
+      - basic
+      type: string
+      description: |-
+        * `gross` - Monthly gross
+        * `basic` - Basic (+DA)
     Notification:
       type: object
       properties:
@@ -11345,6 +13226,199 @@ components:
       - public_id
       - template_code
       - title
+    OfferInRequest:
+      type: object
+      properties:
+        designation:
+          type: string
+          format: uuid
+        department:
+          type: string
+          format: uuid
+        branch:
+          type: string
+          format: uuid
+        grade:
+          type: string
+          format: uuid
+          nullable: true
+        reporting_manager:
+          type: string
+          format: uuid
+          nullable: true
+        employment_type:
+          type: string
+          minLength: 1
+          default: permanent
+        joining_date:
+          type: string
+          format: date
+        annual_ctc:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        structure:
+          type: string
+          format: uuid
+        valid_until:
+          type: string
+          format: date
+      required:
+      - annual_ctc
+      - branch
+      - department
+      - designation
+      - joining_date
+      - structure
+      - valid_until
+    OfferLetterUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    OfferResponseRequest:
+      type: object
+      properties:
+        accept:
+          type: boolean
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - accept
+    OfferWithdrawRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - reason
+    OnboardStartRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        template:
+          type: string
+          format: uuid
+      required:
+      - employee
+    OnboardingTemplateInRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_default:
+          type: boolean
+          default: false
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/OnboardingTemplateTaskInRequest'
+      required:
+      - name
+      - tasks
+    OnboardingTemplateTaskInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          default: ''
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          default: other
+        owner:
+          allOf:
+          - $ref: '#/components/schemas/OwnerEnum'
+          default: hr
+        due_offset_days:
+          type: integer
+          default: 0
+      required:
+      - title
+    OpeningInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        department:
+          type: string
+          format: uuid
+        designation:
+          type: string
+          format: uuid
+        branch:
+          type: string
+          format: uuid
+        employment_type:
+          type: string
+          minLength: 1
+          default: permanent
+        positions:
+          type: integer
+          minimum: 1
+          default: 1
+        description:
+          type: string
+          default: ''
+        requirements:
+          type: string
+          default: ''
+        experience_min:
+          type: integer
+          minimum: 0
+          default: 0
+        experience_max:
+          type: integer
+          minimum: 0
+          nullable: true
+        ctc_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        ctc_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        hiring_manager:
+          type: string
+          format: uuid
+          nullable: true
+        is_public:
+          type: boolean
+          default: true
+        closes_on:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - branch
+      - department
+      - designation
+      - title
+    OpeningStatusRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+      required:
+      - status
     OrgChartNode:
       type: object
       properties:
@@ -11437,6 +13511,20 @@ components:
       description: |-
         * `approved` - Approved
         * `cancelled` - Cancelled
+    OwnerEnum:
+      enum:
+      - hr
+      - it
+      - manager
+      - employee
+      - payroll
+      type: string
+      description: |-
+        * `hr` - HR
+        * `it` - IT
+        * `manager` - Reporting manager
+        * `employee` - Employee
+        * `payroll` - Payroll
     PaginatedAdjustmentList:
       type: object
       required:
@@ -12668,6 +14756,33 @@ components:
           type: boolean
         is_disabled_person:
           type: boolean
+    PatchedExitSettingsRequest:
+      type: object
+      properties:
+        default_notice_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        notice_days_by_grade:
+          description: grade code -> days
+        recover_notice_shortfall:
+          type: boolean
+        notice_pay_basis:
+          $ref: '#/components/schemas/NoticePayBasisEnum'
+        notice_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Days per month for notice pay; 0 = calendar days of the month
+        encashment_basis:
+          $ref: '#/components/schemas/EncashmentBasisEnum'
+        encashment_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        include_bonus_in_fnf:
+          type: boolean
+        clearance_items: {}
     PatchedExperienceRequest:
       type: object
       properties:
@@ -12856,6 +14971,79 @@ components:
           maxLength: 7
         is_active:
           type: boolean
+    PatchedOnboardingTemplateInRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        is_default:
+          type: boolean
+          default: false
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/OnboardingTemplateTaskInRequest'
+    PatchedOpeningInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        department:
+          type: string
+          format: uuid
+        designation:
+          type: string
+          format: uuid
+        branch:
+          type: string
+          format: uuid
+        employment_type:
+          type: string
+          minLength: 1
+          default: permanent
+        positions:
+          type: integer
+          minimum: 1
+          default: 1
+        description:
+          type: string
+          default: ''
+        requirements:
+          type: string
+          default: ''
+        experience_min:
+          type: integer
+          minimum: 0
+          default: 0
+        experience_max:
+          type: integer
+          minimum: 0
+          nullable: true
+        ctc_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        ctc_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        hiring_manager:
+          type: string
+          format: uuid
+          nullable: true
+        is_public:
+          type: boolean
+          default: true
+        closes_on:
+          type: string
+          format: date
+          nullable: true
     PatchedPayrollSettingsRequest:
       type: object
       properties:
@@ -13322,6 +15510,46 @@ components:
       description: |-
         * `calendar` - Calendar days of the month
         * `fixed` - Fixed divisor (e.g. 30)
+    PublicApplyRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+        last_name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+          minLength: 1
+        phone:
+          type: string
+          minLength: 1
+        experience_years:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+        resume:
+          type: string
+          format: binary
+        consent:
+          type: boolean
+      required:
+      - consent
+      - email
+      - first_name
+      - resume
+    PublicOfferResponseRequest:
+      type: object
+      properties:
+        accept:
+          type: boolean
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - accept
     ReasonEnum:
       enum:
       - join
@@ -13409,6 +15637,24 @@ components:
           format: uuid
       required:
       - employee
+    ResignRequest:
+      type: object
+      properties:
+        requested_last_day:
+          type: string
+          format: date
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - reason
+    ResumeUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     ReturnTypeEnum:
       enum:
       - PF_ECR
@@ -14204,6 +16450,17 @@ components:
       - public_id
       - unpaid_leave_days
       - weekly_offs
+    TaskUpdateRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+        notes:
+          type: string
+          minLength: 1
+      required:
+      - status
     TaxRegimeEnum:
       enum:
       - old
@@ -14363,6 +16620,35 @@ components:
       required:
       - code
       - password
+    TransferInRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        to_branch:
+          type: string
+          format: uuid
+        to_department:
+          type: string
+          format: uuid
+        to_designation:
+          type: string
+          format: uuid
+        to_manager:
+          type: string
+          format: uuid
+        effective_from:
+          type: string
+          format: date
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - effective_from
+      - employee
+      - reason
+      - to_branch
     UnlockMonthRequest:
       type: object
       properties:

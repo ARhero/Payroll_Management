@@ -213,6 +213,21 @@ class Command(BaseCommand):
                     continue
                 stats = demo.seed_company(company, "A. Mishra (demo signatory)")
             self.stdout.write(f"  {company}: compliance {stats}")
+        self._seed_phase6()
+
+    def _seed_phase6(self) -> None:
+        """Letters, recruitment, onboarding, a transfer and exits (Phase 6)."""
+        from apps.org.models import Company
+        from apps.recruitment import demo
+        from apps.recruitment.models import JobOpening
+
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                if JobOpening.objects.filter(company=company).exists():
+                    continue
+                stats = demo.seed_company(company, self.rng)
+                stats.update(demo.seed_lifecycle(company, self.rng))
+            self.stdout.write(f"  {company}: lifecycle {stats}")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

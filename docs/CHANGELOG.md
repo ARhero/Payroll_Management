@@ -1,5 +1,38 @@
 # Changelog
 
+## Phase 6 — Lifecycle: recruitment, onboarding, transfers, exits, letters (2026-11-30)
+
+### Added
+- **Letters**: versioned templates with placeholders (restricted engine, sandboxed preview), defaults for offer, appointment, confirmation, increment, transfer, experience, relieving and F&F statement; generated letters filed in the employee's documents (D-041).
+- **Recruitment**: openings, public careers page with applications (resume + consent), pipeline board with drag-and-drop stages, interviews with notifications and interviewer feedback, offers with letter and candidate accept/decline link, conversion of an accepted offer into an employee with salary, onboarding checklist, resume and appointment letter (D-042).
+- **Onboarding**: checklist templates; tasks for HR, IT, payroll, manager and employee; employee checklist on Home.
+- **Transfers**: approval by the current manager and HR, then a job-history change and transfer letter (D-043).
+- **Exits**: ESS resignation and withdrawal, HR-recorded separations, clearance with recoveries, full & final settlement (notice recovery, leave encashment, gratuity, bonus, claims, loans, manual items, final TDS with gratuity/leave-encashment exemptions), approval gated on clearance and locked final payroll, payment closing loans/claims/leave and issuing F&F, experience and relieving letters (D-044).
+- **Screens**: Recruitment, pipeline and candidate detail, My interviews, Careers and Offer pages (public), Onboarding, Transfers, Exits and exit detail, Resignation (ESS), Letters.
+- `seed_demo`: three openings per company with candidates across stages, interviews and feedback, a sent offer, a converted joiner in onboarding, a transfer awaiting approval, a resignation awaiting approval and an approved exit with a draft settlement.
+
+### Changed
+- Roles: employees can resign and complete their own onboarding tasks; managers see team exits and onboarding; finance can approve settlements. `EffectivePermissions.at_least(code, scope)` added.
+- Import-linter purity contracts now also cover the compliance and exit engines.
+- Tax: system-only exemption heads for gratuity and leave encashment (hidden from declarations).
+
+### Tests
+- Backend: 406 tests; exit engine 100%, calculation engines 98%.
+- Integration: restricted templates and versions, careers page and public apply, pipeline rules, interviews and feedback, offer send/accept/convert, onboarding by owner, transfers approve/reject, resignation → approval → clearance → settlement → payment side effects, terminations, final TDS, permissions and tenant isolation.
+- Frontend: 34 tests.
+- Clicked through in the browser: pipeline board, candidate detail and scheduling an interview, exit with draft settlement, template editor preview, careers page.
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+Sign in as the **HR Manager**: Recruitment → open an opening, drag a candidate, schedule an interview, make and send an offer; open the careers link shown at the top of Recruitment in a private window. Exits → open the approved exit, clear the checklist, Calculate, Approve, Mark paid. Letters → edit a template and watch the preview. Sign in as the **Reporting Manager** for My interviews, Approvals (resignation and transfer) and Onboarding; as the **Employee** for Resignation.
+
+### Not yet
+- Asset recovery from an asset register (Phase 7); access for separated employees to past payslips/Form 16.
+- Verify the gratuity/leave-encashment exemption caps (seeded unverified).
+
 ## Phase 5 — Compliance (2026-11-30)
 
 ### Added

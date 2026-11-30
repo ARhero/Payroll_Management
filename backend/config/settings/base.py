@@ -153,7 +153,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
     "COERCE_DECIMAL_TO_STRING": True,
     "DATE_FORMAT": "%Y-%m-%d",
-    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "anon": "60/min"},
+    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "anon": "60/min", "public": "30/min"},
 }
 
 SIMPLE_JWT = {

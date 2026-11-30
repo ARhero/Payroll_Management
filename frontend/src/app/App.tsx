@@ -20,6 +20,21 @@ import { MyAttendancePage } from '@/features/time/MyAttendancePage';
 import { MyLeavePage } from '@/features/time/MyLeavePage';
 import { AttendanceLockPage, RegisterPage, TeamLeavePage } from '@/features/time/TeamPages';
 import { CompliancePage } from '@/features/compliance/CompliancePage';
+import { LettersPage } from '@/features/letters/LettersPage';
+import {
+  ExitDetailPage,
+  ExitsPage,
+  MyExitPage,
+  OnboardingPage,
+  TransfersPage,
+} from '@/features/lifecycle/LifecyclePages';
+import {
+  CareersPage,
+  MyInterviewsPage,
+  OfferResponsePage,
+  OpeningsPage,
+  PipelinePage,
+} from '@/features/recruitment/RecruitmentPages';
 import { InputsPage } from '@/features/payroll/InputsPage';
 import { MyPayPage } from '@/features/payroll/MyPayPage';
 import { RunDetailPage } from '@/features/payroll/RunDetailPage';
@@ -83,6 +98,8 @@ export function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/careers/:companyId" element={<CareersPage />} />
+      <Route path="/offer/:token" element={<OfferResponsePage />} />
       <Route
         element={
           <RequireAuth>
@@ -96,6 +113,64 @@ export function AppRoutes() {
         <Route path="me/leave" element={<MyLeavePage />} />
         <Route path="me/pay" element={<MyPayPage />} />
         <Route path="me/tax" element={<MyTaxPage />} />
+        <Route path="me/exit" element={<MyExitPage />} />
+        <Route path="me/interviews" element={<MyInterviewsPage />} />
+        <Route
+          path="recruitment"
+          element={
+            <RequirePermission code="recruitment.view" scope="company">
+              <OpeningsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="recruitment/:id"
+          element={
+            <RequirePermission code="recruitment.view" scope="company">
+              <PipelinePage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="onboarding"
+          element={
+            <RequirePermission code="onboarding.view" scope="team">
+              <OnboardingPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="transfers"
+          element={
+            <RequirePermission code="job_history.view" scope="team">
+              <TransfersPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="exits"
+          element={
+            <RequirePermission code="exit.view" scope="team">
+              <ExitsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="exits/:id"
+          element={
+            <RequirePermission code="exit.view" scope="team">
+              <ExitDetailPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/letters"
+          element={
+            <RequirePermission code="letter.view" scope="company">
+              <LettersPage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="payroll/compliance"
           element={

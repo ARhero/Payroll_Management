@@ -219,3 +219,28 @@ Landlord PAN is stored encrypted and masked for admins (the employee sees their 
 - Due dates come from `ComplianceDueDate` rules (monthly / quarterly / half-yearly / annual JSON rules, per state for PT/LWF); seeded values are unverified, especially state dates.
 - **Bonus:** a month counts when the monthly bonus-wage rate is within the eligibility ceiling; the counted wage is capped at the calculation ceiling (or the company's minimum wage when higher) and pro-rated by what was earned; employees need the minimum days worked in the year. The percentage is chosen per run between the rule's minimum and maximum. Posting adds a `STAT_BONUS` one-time earning in a chosen payroll month, once.
 - **Gratuity:** service counts a part year of more than the rule's months as a full year; eligibility uses actual service (fixed-term employees use the shorter period from the Code on Social Security rule). The monthly provision shows the capped liability for everyone and the change since the previous provision; payout belongs to full & final (Phase 6).
+
+## D-041 Letter templates — Accepted
+
+- Templates are HTML with `{{ placeholders }}` rendered by a restricted Django template engine: only `if`/`for` blocks (no load/include/extends/now), autoescaping on, and a context of plain values only (never model instances), so a template cannot reach data it was not given. Saving a template with the same type and name creates a new version; the newest active version is used and every generated letter records the version and the values it was rendered with.
+- Generated letters are stored as PDF (HTML where the PDF backend is unavailable) and also filed in the employee's document vault. Defaults are seeded per company for offer, appointment, confirmation, increment, transfer, experience, relieving and F&F statement.
+- The admin preview renders template HTML in a sandboxed iframe (no scripts), because templates are authored by admins.
+
+## D-042 Recruitment and onboarding — Accepted
+
+- Pipeline stages: applied → screening → interview → offer → hired (plus rejected/withdrawn). "Hired" is only reached by converting an accepted offer. Rejection needs a reason.
+- Candidates are de-duplicated by email within a company. The public careers page lists open, public openings by the company's public id; applying needs a resume (PDF/Word, content-sniffed, 5 MB) and data-processing consent; public endpoints are throttled. Internal budget is never shown publicly.
+- Interviewers are users (picked as employees with a login); they see only their interviews and the candidate's resume for them, and give one feedback each.
+- Offers generate the offer letter from the salary structure breakup; the candidate accepts or declines through an unguessable link (or HR records the answer). Converting creates the employee (probation), assigns the offered salary from the joining date, starts the default onboarding checklist, files the resume and an appointment letter, and closes the opening when all positions are filled.
+- Onboarding tasks have an owner (HR, IT, payroll, manager, employee) and a due date relative to joining. Employees complete their own tasks in ESS; managers complete manager tasks for their team; HR can update any task.
+
+## D-043 Transfers — Accepted
+
+A transfer is proposed by HR/admin (`job_history.create`) and approved by the employee's current manager and then HR; the requesting user never approves their own request. Approval writes a job-history row (event "transfer") from the effective date and issues a transfer letter. Approver resolution uses the transferred employee as the subject.
+
+## D-044 Exit and full & final settlement — Accepted
+
+- Employees resign in ESS (manager → HR approval); HR can record other separations (termination, retirement, end of contract, death, absconding), which are approved straight away. Notice days come from the grade override in exit settings, else the employee's notice period. Approval sets the last working day and status "notice" and creates the clearance checklist.
+- Settlement (pure engine `apps/exit/engine`): notice shortfall recovery (resignations only, unless waived; monthly gross or basic ÷ a company divisor, 0 = calendar days), leave encashment of encashable balances (basic or gross ÷ divisor), gratuity via the compliance engine when eligible, optional year-to-date statutory bonus, approved but unpaid claims, loan outstanding, clearance recoveries, manual items, and final TDS: tax for the year on everything paid plus taxable settlement items, with gratuity and leave encashment exemptions (new system-only tax heads, unverified caps), less TDS already deducted. Notice recovery reduces net pay but not taxable salary.
+- The last month's salary is paid by the regular payroll run (pro-rated to the leaving date); a settlement can only be approved once that month is locked and clearance is complete, and approval recomputes against final data. Marking paid closes loans, marks claims paid, posts leave encashment to the ledger, closes job history, marks the employee separated, deactivates the login and issues the F&F statement, experience and (for resignations) relieving letters.
+- Not yet: asset recovery from the asset register (Phase 7 — use clearance recoveries for now); post-exit access to payslips/Form 16 for separated employees.

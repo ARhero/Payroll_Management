@@ -95,6 +95,8 @@ ESS_SELF = [
     *_pick("reimbursement", "view", "create"),
     *_pick("loan", "view", "create"),
     *_pick("tax", "view", "create", "edit"),
+    *_pick("exit", "view", "create"),
+    *_pick("onboarding", "view", "edit"),
     *_pick("travel", "view", "create"),
     *_pick("helpdesk", "view", "create"),
     "policy.view",
@@ -156,6 +158,7 @@ SYSTEM_ROLES: list[SystemRole] = [
         + _pick("reimbursement", "view", "approve", "export")
         + _pick("loan", "view", "approve", "export")
         + _pick("compliance", "view", "export")
+        + _pick("exit", "view", "approve")
         + _pick("approval", "view", "approve")
         + _pick("report", "view", "export")
         + ["employee.view", "org.view"],
@@ -175,6 +178,8 @@ SYSTEM_ROLES: list[SystemRole] = [
             *_pick("travel", "view", "approve"),
             *_pick("performance", "view", "edit", "approve"),
             *_pick("approval", "view", "approve"),
+            "exit.view",
+            *_pick("onboarding", "view", "edit"),
         ],
         "Team attendance and leave, approvals and appraisals for reports.",
     ),
@@ -241,6 +246,11 @@ class EffectivePermissions:
         if not grants:
             return None
         return max(grants, key=lambda g: SCOPE_RANK[g.scope]).scope
+
+    def at_least(self, code: str, scope: str) -> bool:
+        """Holds `code` with at least `scope` (e.g. company-wide)."""
+        best = self.best_scope(code)
+        return best is not None and SCOPE_RANK[best] >= SCOPE_RANK[scope]
 
     def as_dict(self) -> dict[str, list[str]]:
         return {

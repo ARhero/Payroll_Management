@@ -34,6 +34,14 @@ TEMPLATES: dict[str, Template] = {
         "Welcome to {company}",
         "Your employee self-service account is ready. Set your password here: {link}",
     ),
+    "interview.scheduled": Template(
+        "Interview: {candidate} for {opening}",
+        "{round} with {candidate} on {when} ({mode}). Add your feedback after the interview.",
+    ),
+    "exit.submitted": Template(
+        "Resignation: {employee}",
+        "{employee} submitted a resignation with last working day {last_day}.",
+    ),
     "import.finished": Template(
         "Import finished: {kind}",
         "{success} rows imported, {errors} rows with errors.",

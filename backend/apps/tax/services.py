@@ -107,7 +107,7 @@ def save_declaration(
         if not settings.declarations_open:
             raise ValidationError("The declaration window is closed.")
     book = TaxBook.load(fy)
-    heads = {h.code: h for h in book.heads if h.kind != "auto"}
+    heads = {h.code: h for h in book.heads if h.kind != "auto" and not h.params.get("system")}
     before = audit.snapshot(decl)
     if "regime" in data:
         if data["regime"] not in book.regimes:
@@ -791,3 +791,67 @@ def settle_fbp(company: Company, fy: int) -> list[dict[str, str]]:
         )
     audit.record("fbp_settle", company, after={"fy": fy, "count": len(done)})
     return done
+
+
+# ============================================================================ final settlement
+def final_tax(
+    employee: Employee,
+    on: dt.date,
+    extra_taxable: Decimal,
+    extra_claims: dict[str, Decimal],
+) -> e.TaxResult:
+    """Tax for an employee who is leaving: everything paid this FY plus `extra_taxable`
+    (settlement earnings), no further months. The balance is the TDS due in the settlement."""
+    from apps.payroll.models import SalaryComponent
+
+    fy = fy_of(on)
+    book = TaxBook.load(fy)
+    _, fy_end = fy_bounds(fy)
+    ytd = with_opening(
+        ytd_lines(employee.company_id, [employee.pk], fy, fy_end + dt.timedelta(days=1)),
+        [employee.pk],
+        fy,
+    ).get(employee.pk, {})
+    comps = {c.code: c for c in SalaryComponent.objects.filter(company_id=employee.company_id)}
+
+    def heads(tax_head: str) -> Decimal:
+        return sum(
+            (v for k, v in ytd.items() if k in comps and comps[k].tax_head == tax_head), ZERO
+        )
+
+    taxable = ytd.get(OPENING_TAXABLE, ZERO) + sum(
+        (
+            v
+            for k, v in ytd.items()
+            if k in comps and comps[k].kind == "earning" and comps[k].is_taxable
+        ),
+        ZERO,
+    )
+    decl = TaxDeclaration.objects.filter(employee=employee, fy_start_year=fy).first()
+    claims, rent, parents_senior = claims_from(decl, True)
+    claims.update(extra_claims)
+    prev = PreviousEmployment.objects.filter(employee=employee, fy_start_year=fy).first()
+    return e.compute_tax(
+        e.TaxInput(
+            fy_start_year=fy,
+            age=age_on(employee, fy_end),
+            salary=e.SalaryFigures(
+                gross_taxable=taxable + extra_taxable,
+                basic=ytd.get(OPENING_BASIC, ZERO) + heads(TAX_HEAD_BASIC),
+                hra_received=ytd.get(OPENING_HRA, ZERO) + heads(TAX_HEAD_HRA),
+                months_with_hra=_months_employed(employee, fy),
+                employee_pf=ytd.get("PF_EE", ZERO),
+                professional_tax=ytd.get("PT", ZERO),
+            ),
+            claims=claims,
+            rent_paid=rent,
+            rent_metro=bool(decl and decl.rent_metro),
+            parents_senior=parents_senior,
+            previous=_previous(prev),
+            tds_paid=ytd.get("TDS", ZERO),
+            months_remaining=1,
+        ),
+        book.regime(decl.regime if decl else book.default_regime),
+        book.heads,
+        book.groups,
+    )

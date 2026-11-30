@@ -210,6 +210,7 @@ def rules_json(fy: int) -> dict[str, Any]:
             ),
             "senior_basis": h.senior_basis,
             "requires_proof": h.requires_proof,
+            "system": bool((h.params or {}).get("system")),
             "help_text": h.help_text,
             "version": h.version,
             "verified_on": h.verified_on,

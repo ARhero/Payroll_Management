@@ -237,3 +237,21 @@ def outstanding_total(employee: Employee) -> Decimal:
         )["total"]
         or ZERO
     )
+
+
+@transaction.atomic
+def close_in_settlement(loan: Loan, on: dt.date, reference: str) -> Decimal:
+    """Recover the whole outstanding principal in full & final settlement and close the loan."""
+    loan = Loan.objects.select_for_update().get(pk=loan.pk)
+    if loan.status != Loan.Status.DISBURSED:
+        return ZERO
+    balance = loan.outstanding_principal
+    loan.emis.filter(status="due").update(status=LoanEMI.Status.CANCELLED)
+    loan.outstanding_principal = ZERO
+    loan.status = Loan.Status.CLOSED
+    loan.closed_on = on
+    loan.save()
+    audit.record(
+        "closed_in_settlement", loan, after={"amount": str(balance), "reference": reference}
+    )
+    return balance

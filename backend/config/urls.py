@@ -11,6 +11,10 @@ api_v1: list[URLPattern | URLResolver] = [
     path("", include("apps.payroll.urls")),
     path("", include("apps.tax.urls")),
     path("", include("apps.compliance.urls")),
+    path("", include("apps.letters.urls")),
+    path("", include("apps.recruitment.urls")),
+    path("", include("apps.onboarding.urls")),
+    path("", include("apps.exit.urls")),
     path("schema/", SpectacularAPIView.as_view(), name="schema"),
     path("docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
 ]
