@@ -1,5 +1,46 @@
 # Changelog
 
+## Phase 2 — Attendance, shifts, holidays, leave (2026-11-30)
+
+### Added
+- **Shifts and weekly offs**: shifts with grace, half/full-day thresholds, break, late-mark deduction, overtime, night shifts across midnight; weekly-off policies such as "Sundays + 2nd/4th Saturdays"; effective-dated shift assignment (bulk).
+- **Holidays**: yearly calendars for all branches or for specific branches (state holidays).
+- **Punches**: biometric device API with per-device keys (shown once, rotatable), ESS punch in/out, Excel/CSV import (times or status). Days are computed in bulk by a pure engine (`apps/attendance/engine`), recalculated when punches, leave or regularisations change, and hourly by a scheduled job.
+- **Regularisation**: employees correct a day (in/out times + reason); the manager approves; the day is recalculated.
+- **HR overrides**: set a day manually with a reason (audited), or return it to automatic.
+- **Monthly lock**: lock an ended month, see per-employee payroll summaries (paid days, LOP, late deduction, OT), unlock with a reason until payroll uses it.
+- **Leave**: leave types and effective-dated policies (accrual monthly/quarterly/yearly, caps, carry forward, encashment, sandwich rule, probation, gender, employment type, notice, backdating, negative balance), ledger-backed balances, half-day sessions, live preview of days and rule checks, apply → manager approval → attendance marked, cancel (returns days), accrual and year-end jobs, manual adjustments, opening-balance import.
+- **Screens**: My attendance (calendar, punch, regularise), My leave (balances, apply with preview, requests, holidays), Attendance register (monthly muster with HR edit), Team leave, Attendance lock, Time & attendance settings, Leave settings.
+- `seed_demo` now adds shifts (incl. a night shift), weekly offs, 2026 national and state holidays, five leave types, accruals for the year, ~4 months of punches with lates/absences/half days/missed punches, approved and pending leave, pending regularisations, and locks every completed month.
+
+### Changed
+- Approvals: requesters never approve their own requests; a step with no approver can fall back to a role (D-030).
+- Organisation master lists are readable by every company member (D-027).
+- Dialogs: fixed centring and background (Tailwind reset had removed them).
+
+### Fixed during this phase
+- Employees could create leave types/shifts because config writes used the `create` permission employees hold (D-025).
+- Backdated leave failed the notice-period rule.
+- Half-day workers who skipped lunch were marked absent (D-026).
+
+### Tests
+- Backend: 193 tests (93 calculation tests: attendance engine 100%, leave engine 98% coverage; plus devices, processing, night shifts, regularisation, locks and the DB guard, register scope, imports, accruals, apply/approve/cancel, sandwich rule, year end, tenant isolation).
+- Frontend: 25 tests (calendar layout, leave preview with rule errors, formatters).
+- Clicked through in the browser against PostgreSQL: employee punches in, regularises an absent day and applies for earned leave (sandwich + notice rule shown live); manager approves both from Approvals and sees the change in the team register; HR views the locked month's payroll summary and the settings screens.
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+`seed_demo` also upgrades an organisation created by Phase 1. Sign in as the **Employee** login: My attendance (punch in, click an absent day → Regularise) and My leave (apply). Sign in as the **Reporting Manager**: Approvals, Attendance register, Team leave. Sign in as the **HR Manager**: Attendance lock (October is locked; see the summary), Time & attendance and Leave settings (Jobs → run an accrual).
+
+### Not yet
+- Payroll consumes the locked summaries in Phase 3; leave encashment payouts come with payroll and full & final.
+- Holiday dates in the demo are illustrative: verify against official state lists.
+- Docker Compose was not run on the build machine (no Docker there); backend tests ran against a local PostgreSQL 16.
+
+
 ## Phase 1 — Platform, organisation and employee master (2026-11-28)
 
 ### Added

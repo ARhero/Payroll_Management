@@ -320,3 +320,16 @@ def test_department_cannot_be_its_own_ancestor(org_a):
         format="json",
     )
     assert res.status_code == 400
+
+
+def test_any_company_member_can_read_org_masters_but_not_write(org_a, org_b):
+    dev = client_for(org_a.employees["dev1"].user)
+    names = {b["name"] for b in dev.get("/api/v1/branches/", {"all": "true"}).json()}
+    assert names == {"Bhubaneswar", "Pune"}
+    assert (
+        dev.post(
+            "/api/v1/branches/", {"name": "X", "code": "X", "state": "OD"}, format="json"
+        ).status_code
+        == 403
+    )
+    assert dev.get(f"/api/v1/branches/{org_b.branch.public_id}/").status_code == 404

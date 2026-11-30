@@ -487,6 +487,8 @@ erDiagram
     }
 ```
 
+As built in Phase 2 (differences from the diagram): punches are `Punch`; `AttendanceDay` carries `paid_days`, `lop_days`, `leave_days`, `leave_type`, `source` (computed / manual / import / regularized) and `is_locked`; months are `AttendancePeriod` (lock state, `consumed_by_payroll`) with one `AttendanceSummary` per employee; `RegularizationRequest` holds requested in/out times; `AttendanceDevice` stores a key prefix and SHA-256 hash. Leave policies use `balance_mode` (accrual / unlimited) plus caps and rules (D-028); `LeaveLedger` rows carry a unique `reference` per balance; `LeaveRequest.day_breakdown` stores the charged days (JSON). Holiday calendars have a many-to-many to branches (none = all branches). Overlap triggers guard `ShiftAssignment` and `LeavePolicy`; a trigger guards locked attendance days.
+
 The **monthly attendance summary** handed to payroll is computed from `ATTENDANCE_DAY` after the period lock: `days_in_period`, `paid_days`, `lop_days`, `ot_hours` (by rate), `late_marks`. LOP from leave without balance is posted as `ATTENDANCE_DAY.status = LOP`.
 
 ---

@@ -15,6 +15,11 @@ import { ImportsPage } from '@/features/imports/ImportsPage';
 import { OrgChartPage } from '@/features/org/OrgChartPage';
 import { OrgMastersPage } from '@/features/org/OrgMastersPage';
 import { SecurityPage } from '@/features/settings/SecurityPage';
+import { LeaveSettingsPage } from '@/features/time/LeaveSettingsPage';
+import { MyAttendancePage } from '@/features/time/MyAttendancePage';
+import { MyLeavePage } from '@/features/time/MyLeavePage';
+import { AttendanceLockPage, RegisterPage, TeamLeavePage } from '@/features/time/TeamPages';
+import { TimeSettingsPage } from '@/features/time/TimeSettingsPage';
 import { ApiError } from '@/lib/api';
 
 import { AuthProvider, useAuth } from './auth';
@@ -79,6 +84,48 @@ export function AppRoutes() {
       >
         <Route index element={<HomePage />} />
         <Route path="me/profile" element={<MyProfilePage />} />
+        <Route path="me/attendance" element={<MyAttendancePage />} />
+        <Route path="me/leave" element={<MyLeavePage />} />
+        <Route
+          path="time/register"
+          element={
+            <RequirePermission code="attendance.view" scope="team">
+              <RegisterPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="time/team-leave"
+          element={
+            <RequirePermission code="leave.view" scope="team">
+              <TeamLeavePage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="time/lock"
+          element={
+            <RequirePermission code="attendance.lock">
+              <AttendanceLockPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/time"
+          element={
+            <RequirePermission code="attendance.edit" scope="company">
+              <TimeSettingsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/leave"
+          element={
+            <RequirePermission code="leave.edit" scope="company">
+              <LeaveSettingsPage />
+            </RequirePermission>
+          }
+        />
         <Route path="approvals" element={<ApprovalsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="settings/security" element={<SecurityPage />} />

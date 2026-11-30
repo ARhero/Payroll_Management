@@ -352,7 +352,7 @@ export function Dialog({
       onCancel={onClose}
       aria-labelledby="dialog-title"
       className={cn(
-        'w-[calc(100%-2rem)] rounded-lg p-0 shadow-xl backdrop:bg-slate-900/40',
+        'm-auto w-[calc(100%-2rem)] rounded-lg bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40',
         wide ? 'max-w-3xl' : 'max-w-lg',
       )}
     >

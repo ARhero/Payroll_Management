@@ -161,6 +161,13 @@ class _MasterViewSet(AuditedModelViewSet):
     permission_module = "org"
     search_fields: tuple[str, ...] = ("name",)
 
+    def get_permission_code(self, request: Request) -> str | None:
+        # Branch/department/... names are needed for filters and forms across modules and
+        # are not sensitive: any member of the company may read them; writes need org.* (D-027).
+        if self.action in ("list", "retrieve"):
+            return None
+        return super().get_permission_code(request)
+
     def get_queryset(self) -> QuerySet:
         qs = super().get_queryset()
         params = self.request.query_params

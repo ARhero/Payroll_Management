@@ -113,3 +113,45 @@ A class attribute like `queryset = Branch.objects.all()` is evaluated once, at i
 ## D-021 Employees import: lookups by code, managers must precede reports — Accepted
 
 Branch/department/grade/cost-centre are matched by code and designation by name; unknown values fail the row rather than creating masters silently. Managers are matched by employee code and must exist or appear in an earlier row. Each row runs in its own savepoint, so good rows are kept and failed rows go to a downloadable error workbook.
+
+## D-022 Which work date a punch belongs to — Accepted
+
+Each work date owns punches in a fixed 24-hour window starting 6 hours before its shift start. A night shift (22:00–06:00) therefore keeps both punches on the date it started; a day shift's late-evening punch cannot leak into the next day. Shifts that end at or before their start time cross midnight.
+
+## D-023 Day status, paid days and LOP — Accepted
+
+Precedence: not employed (`NA`) > holiday > weekly off > full-day leave > punches (plus any half-day leave). Holidays and weekly offs are paid. Working days: full-day minutes → present (1), half-day minutes → half day (0.5 paid, 0.5 LOP), less → absent (LOP). Half-day leave combines with half-day presence. Days before joining or after leaving are neither paid nor LOP, so payroll prorates by employment days. Optional holidays are listed but never applied automatically (an employee takes them as leave). A single punch is shown as absent with "missing punch" until regularised; the ESS calendar shows today as "in progress".
+
+## D-024 Monthly attendance lock — Accepted
+
+Only a month that has ended can be locked. Pending leave requests and regularisations block the lock unless HR chooses "lock anyway". Locking recomputes the month, stores a per-employee summary (present, paid/unpaid leave, absent, late marks and deduction, LOP, paid days, OT minutes) and freezes the days; a database trigger rejects changes to locked days. Leave approvals, cancellations, regularisations and manual edits that touch a locked month are refused. Unlocking needs `attendance.lock` and a reason, and is refused once payroll has consumed the month (Phase 3 sets that flag); after that, corrections go through payroll arrears.
+
+## D-025 Configuration writes require `edit` — Accepted
+
+Employees hold `attendance.create` (to punch) and `leave.create` (to apply). Config endpoints (shifts, weekly offs, holidays, devices, leave types, leave policies) therefore map create/update/delete to `<module>.edit`, which only HR/admin roles hold. Found by tests in Phase 2.
+
+## D-026 Break deduction only on full-day spans — Accepted
+
+The shift break is deducted from the punch span only when the span reaches the full-day threshold. Otherwise a half-day worker who skips lunch (e.g. 09:30–14:00) would be pushed below the half-day threshold.
+
+## D-027 Organisation master lists are readable by any company member — Accepted
+
+Branch, department, designation, grade and cost-centre names are needed for filters and forms across modules and are not sensitive. Reads need only membership of the company; writes still need `org.*`.
+
+## D-028 Leave balances and accrual rules — Accepted
+
+- The ledger (`LeaveLedger`) is the source of truth; `LeaveBalance` caches totals. Every job posts with a unique reference, so accruals, year end and cancellations are idempotent.
+- Leave year start month is a company setting (`leave_year_start_month`, default January). A request cannot cross leave years.
+- Monthly and quarterly accruals are credited at the end of the period; yearly grants at the start of the leave year. Joiners/leavers get a share of the period, rounded to the nearest half day. `max_balance` caps credits.
+- Pending requests reserve balance (available = closing − pending).
+- Notice period applies only to requests starting today or later; backdated requests are limited by `allow_backdated_days` instead.
+- Year end: carry forward up to the cap, encash up to the encashment cap, lapse the rest. Encashment is recorded in days here; the payout is made by payroll (Phase 3) and in full & final settlement (Phase 6).
+- A Loss of Pay type ("LOP", unpaid, not balance-tracked) is created for every company.
+
+## D-029 Late-mark deduction — Accepted
+
+Per shift: every N late marks in a month deduct half a day (moved from paid to LOP), never more than the days actually present. The shift on the employee's last employed day of the month decides N. 0 disables it.
+
+## D-030 Approver resolution — Accepted
+
+Nobody approves their own request: the requester is removed from every step. Leave and regularisation default to the reporting manager, falling back to the company's HR Managers when there is no manager (top of the org). Profile changes default to HR Managers.

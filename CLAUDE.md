@@ -16,7 +16,8 @@ Multi-tenant HRMS + Payroll + Statutory Compliance + ESS platform for Indian emp
 7. **Audit.** All create/update/delete of HR, payroll and compliance data go through services that write `AuditLog`. Viewing unmasked PII writes an audit row.
 8. **PII** (PAN, Aadhaar, bank a/c, UAN, ESI IP) uses encrypted fields + blind index, and is masked in API responses unless the caller has `view_sensitive`.
 9. **No class-level `queryset` on tenant-scoped viewsets**: it freezes the tenant filter at import time (D-019). Declare `model` and build querysets in `get_queryset`.
-10. Ambiguity → choose the sensible option, record it in `docs/DECISIONS.md` (next D-number), continue. Stop and ask only for hard-to-reverse decisions.
+10. **Config endpoints map writes to `<module>.edit`** (`CONFIG_WRITES` in `apps/attendance/api.py`): employees hold `create` on attendance/leave for their own punches and requests (D-025).
+11. Ambiguity → choose the sensible option, record it in `docs/DECISIONS.md` (next D-number), continue. Stop and ask only for hard-to-reverse decisions.
 
 ## Backend layout (per app)
 

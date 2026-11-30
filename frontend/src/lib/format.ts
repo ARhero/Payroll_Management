@@ -85,3 +85,40 @@ export function formatDateTime(value: string | Date | null | undefined) {
 export function formatFY(fyStartYear: number) {
   return `FY ${fyStartYear}-${String((fyStartYear + 1) % 100).padStart(2, '0')}`;
 }
+
+/** Timestamp → HH:mm in Asia/Kolkata (24-hour). */
+export function formatTime(value: string | Date | null | undefined) {
+  if (!value) return '—';
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: TIME_ZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(date);
+}
+
+/** Minutes → "7h 05m". */
+export function formatMinutes(minutes: number | null | undefined) {
+  if (!minutes) return '—';
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}m`;
+}
+
+/** Decimal day counts from the API ("1.50") → "1.5"; whole numbers without decimals. */
+export function formatDays(value: string | number | null | undefined) {
+  if (value === null || value === undefined || value === '') return '—';
+  const n = typeof value === 'string' ? Number(value) : value;
+  return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : '—';
+}
+
+/** "2026-11" → "November 2026" */
+export function formatMonth(value: string) {
+  const [y, m] = value.split('-').map(Number);
+  if (!y || !m) return value;
+  return new Intl.DateTimeFormat('en-IN', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: TIME_ZONE,
+  }).format(new Date(Date.UTC(y, m - 1, 15)));
+}

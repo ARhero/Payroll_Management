@@ -2,6 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 import {
   Bell,
   Building2,
+  CalendarCheck,
+  CalendarDays,
+  CalendarRange,
+  Clock,
+  Lock,
+  Settings2,
+  Umbrella,
   CheckSquare,
   FileSpreadsheet,
   History,
@@ -39,6 +46,8 @@ const NAV: { section: string; items: NavItem[] }[] = [
     items: [
       { to: '/', label: 'Home', icon: Home },
       { to: '/me/profile', label: 'My profile', icon: User, employeeOnly: true },
+      { to: '/me/attendance', label: 'My attendance', icon: Clock, employeeOnly: true },
+      { to: '/me/leave', label: 'My leave', icon: Umbrella, employeeOnly: true },
       { to: '/approvals', label: 'Approvals', icon: CheckSquare },
     ],
   },
@@ -57,9 +66,43 @@ const NAV: { section: string; items: NavItem[] }[] = [
     ],
   },
   {
+    section: 'Time',
+    items: [
+      {
+        to: '/time/register',
+        label: 'Attendance register',
+        icon: CalendarDays,
+        perm: 'attendance.view',
+        scope: 'team',
+      },
+      {
+        to: '/time/team-leave',
+        label: 'Team leave',
+        icon: CalendarRange,
+        perm: 'leave.view',
+        scope: 'team',
+      },
+      { to: '/time/lock', label: 'Attendance lock', icon: Lock, perm: 'attendance.lock' },
+    ],
+  },
+  {
     section: 'Settings',
     items: [
       { to: '/admin/org', label: 'Organisation', icon: Building2, perm: 'org.edit' },
+      {
+        to: '/admin/time',
+        label: 'Time & attendance',
+        icon: Settings2,
+        perm: 'attendance.edit',
+        scope: 'company',
+      },
+      {
+        to: '/admin/leave',
+        label: 'Leave settings',
+        icon: CalendarCheck,
+        perm: 'leave.edit',
+        scope: 'company',
+      },
       { to: '/admin/access', label: 'Users & roles', icon: Shield, perm: 'user.view' },
       { to: '/admin/audit', label: 'Audit log', icon: History, perm: 'audit.view' },
     ],

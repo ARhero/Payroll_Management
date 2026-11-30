@@ -57,7 +57,12 @@ function ApprovalCard({ req }: { req: ApprovalRequest }) {
             <div key={field}>
               <dt className="text-xs uppercase tracking-wide text-slate-500">{label(field)}</dt>
               <dd>
-                <span className="text-slate-500 line-through">{String(c.from || '—')}</span> →{' '}
+                {c.from !== null && c.from !== undefined && (
+                  <>
+                    <span className="text-slate-500 line-through">{String(c.from || '—')}</span>{' '}
+                    →{' '}
+                  </>
+                )}
                 <strong>{String(c.to || '—')}</strong>
               </dd>
             </div>
