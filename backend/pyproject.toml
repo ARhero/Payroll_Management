@@ -129,7 +129,7 @@ name = "Calculation engines are pure (no Django, no I/O libraries)"
 type = "forbidden"
 source_modules = [
     "apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine",
-    "apps.attendance.engine", "apps.leave.engine", "apps.compliance.engine", "apps.exit.engine",
+    "apps.attendance.engine", "apps.leave.engine", "apps.compliance.engine", "apps.exit.engine", "apps.performance.engine",
 ]
 forbidden_modules = ["django", "rest_framework", "celery", "redis", "psycopg", "storages", "weasyprint"]
 
@@ -138,7 +138,7 @@ name = "Engines only depend on other engines and core.money"
 type = "forbidden"
 source_modules = [
     "apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine",
-    "apps.attendance.engine", "apps.leave.engine", "apps.compliance.engine", "apps.exit.engine",
+    "apps.attendance.engine", "apps.leave.engine", "apps.compliance.engine", "apps.exit.engine", "apps.performance.engine",
 ]
 forbidden_modules = [
     "apps.core.models", "apps.org", "apps.employees",

@@ -1,5 +1,38 @@
 # Changelog
 
+## Phase 7 — Workplace: performance, training, travel, assets, helpdesk, policies (2026-11-30)
+
+### Added
+- **Assets**: register with categories, issue and return with condition and recovery, status changes, Excel export; assets held become exit clearance items and returning them clears the item with any recovery (D-045). Employees see their assets on Home.
+- **Policies**: versioned PDF policies, publish with notification, per-version acknowledgement with IP, acknowledgement report (D-046).
+- **Helpdesk**: tickets with categories and default assignees, priorities and SLA targets, public replies and internal notes, attachments, assignment, status changes, breach flags, satisfaction rating on close, reopen, and auto-close of resolved tickets by a scheduled task (D-047).
+- **Training**: programmes (sign-up or nomination), sessions with capacity, manager/HR nominations, attendance, feedback (D-048).
+- **Travel & expenses**: trip requests with manager approval, advances recorded by finance, expense lines with bills and soft per-day limits, claim approval by manager and finance, and settlement through payroll as a reimbursement or a recovery (D-049).
+- **Performance**: appraisal cycles, weighted goals, self, manager and reviewer reviews, a pure engine for scoring, normalisation to a target distribution and increments, calibration, salary revision proposals, and applying revisions with increment letters (D-050).
+- **Celebrations**: birthdays (no year shown, opt-out) and work anniversaries on Home (D-051).
+- **Screens**: Workplace menu (Appraisal cycles and cycle detail, Training, Travel, Helpdesk queue and ticket, Assets, Policies); ESS pages Performance (mine/team), appraisal detail by role, My training, My travel, Helpdesk, Policies; Home cards for celebrations and assets.
+- `seed_demo`: 40 laptops issued and spare monitors, four policies about 60% acknowledged, six helpdesk tickets in mixed states, three training sessions (one past with attendance), three trips (pending; approved with advance; claim waiting for finance), and an appraisal cycle in review (30 with approved goals, 12 self-reviewed).
+
+### Changed
+- Roles: employees can view their assets and sign up for training; managers nominate their team for training and see team appraisals; finance views and approves travel.
+- Import-linter purity contracts now also cover the performance engine.
+- `CardHeader` takes an optional description.
+
+### Tests
+- Backend: performance engine (weights, weighted score, rating bounds, largest-remainder targets, normalisation ties, increments, ₹100 rounding), and integration tests for assets and exit clearance, policy versions and acknowledgement, helpdesk SLA/notes/CSAT/auto-close, training capacity and attendance, travel claim net payout and recovery through payroll, appraisal to salary revision, normalisation, celebrations privacy, permissions and tenant isolation.
+- Frontend: 38 tests (new: SLA badges, goal weightage validation, My training).
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+Sign in as the **HR Manager**: Workplace → Appraisal cycles → open the cycle, check the distribution and increment matrix, move it to Calibration, Normalise, then Closed and Apply revisions. Helpdesk → reply to a ticket, add an internal note, resolve it. Assets → issue a monitor. Policies → publish a new version. Sign in as the **Employee**: Performance (self review), Helpdesk (raise a ticket, rate a resolved one), Policies (acknowledge), My training (sign up), My travel (request a trip). Sign in as the **Reporting Manager** for team appraisals and Approvals (trip requests and claims), and as **Finance** for Travel → record an advance and Approvals → approve the waiting claim; it is paid in the next payroll run.
+
+### Not yet
+- Business-hours SLAs and pausing the clock while waiting on the employee.
+- Mandatory-training compliance and other cross-module reports (Phase 8).
+
 ## Phase 6 — Lifecycle: recruitment, onboarding, transfers, exits, letters (2026-11-30)
 
 ### Added

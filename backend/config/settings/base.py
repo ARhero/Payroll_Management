@@ -204,6 +204,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.leave.tasks.run_due_accruals",
         "schedule": 6 * 60 * 60,  # acts only on the 1st of a month; idempotent
     },
+    "helpdesk-auto-close": {
+        "task": "apps.helpdesk.tasks.auto_close_resolved",
+        "schedule": 6 * 60 * 60,  # closes resolved tickets past the company's auto-close days
+    },
 }
 
 CACHES = {

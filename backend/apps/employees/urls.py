@@ -22,5 +22,6 @@ router.register("me/profile-changes", api.MyProfileChangeViewSet, basename="my-p
 urlpatterns = [
     path("org-chart/", api.OrgChartView.as_view(), name="org-chart"),
     path("me/profile/", api.MyProfileView.as_view(), name="my-profile"),
+    path("celebrations/", api.CelebrationsView.as_view(), name="celebrations"),
     *router.urls,
 ]

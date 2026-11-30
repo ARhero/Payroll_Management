@@ -42,6 +42,22 @@ TEMPLATES: dict[str, Template] = {
         "Resignation: {employee}",
         "{employee} submitted a resignation with last working day {last_day}.",
     ),
+    "policy.published": Template(
+        "Policy to read: {title}",
+        "Version {version} of {title} is published. Please read and acknowledge it.",
+        False,
+    ),
+    "ticket.assigned": Template(
+        "Ticket {number}: {subject}", "A helpdesk ticket is assigned to you."
+    ),
+    "ticket.reply": Template("Reply on {number}", "There is a new reply on {number}: {subject}."),
+    "ticket.resolved": Template(
+        "Resolved: {number}",
+        "{subject} is resolved. Close it with a rating, or reply to reopen it.",
+    ),
+    "training.nominated": Template(
+        "Training: {program}", "You are nominated for {program} on {when}."
+    ),
     "import.finished": Template(
         "Import finished: {kind}",
         "{success} rows imported, {errors} rows with errors.",

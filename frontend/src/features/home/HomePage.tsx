@@ -7,6 +7,7 @@ import { Card, PageHeader } from '@/components/ui';
 import { api, type Paginated } from '@/lib/api';
 import type { ApprovalRequest, EmployeeListItem } from '@/lib/types';
 
+import { CelebrationsCard, MyAssetsCard } from '../engagement/AssetsPolicies';
 import { MyOnboardingCard } from '../lifecycle/LifecyclePages';
 
 function Tile({
@@ -84,9 +85,10 @@ export function HomePage() {
         )}
         {can('org_chart.view') && <Tile to="/org-chart" icon={Network} label="Org chart" />}
       </div>
-      <p className="mt-8 text-sm text-slate-500">
-        Attendance, leave, payslips and tax declarations arrive in the next releases.
-      </p>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <CelebrationsCard />
+        {me?.employee && <MyAssetsCard />}
+      </div>
     </>
   );
 }

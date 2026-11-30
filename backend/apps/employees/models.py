@@ -65,6 +65,9 @@ class Employee(CompanyScopedModel):
     date_of_confirmation = models.DateField(null=True, blank=True)
     date_of_leaving = models.DateField(null=True, blank=True)
     notice_period_days = models.PositiveSmallIntegerField(default=30)
+    show_birthday = models.BooleanField(
+        default=True, help_text="Show the birthday (day and month only) to colleagues"
+    )
     status = models.CharField(
         max_length=20, choices=EmployeeStatus.choices, default=EmployeeStatus.ACTIVE
     )

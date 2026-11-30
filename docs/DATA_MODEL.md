@@ -1127,6 +1127,8 @@ Details for these modules (columns, states) are added to this document at the st
 
 **As built (Phase 6):** letters (`LetterTemplate` versioned by type + name, `GeneratedLetter` with rendered context and a link to the document vault); recruitment (`JobOpening`, `Candidate`, `Application` with stage, `Interview` with interviewers, `Feedback`, `Offer` with response token and converted `employee`); onboarding (`OnboardingTemplate`/`TemplateTask`, `OnboardingTask` with owner and due date); `employees.TransferRequest`; exit (`ExitSettings`, `ExitRequest`, `Clearance`, `Settlement` + `SettlementLine`). The F&F settlement does not create a payroll run: the last salary comes from the regular run (D-044).
 
+**As built (Phase 7):** assets (`AssetCategory`, `Asset` with status, `AssetAssignment` with condition out/in and recovery; one open assignment per asset); policies (`Policy`, `PolicyVersion` with PDF, `Acknowledgement` per version and employee); helpdesk (`HelpdeskSettings` with SLA hours and auto-close days, `Category` with default assignee, `Ticket` with stored response/resolution due times and CSAT, `Comment` with internal flag); training (`Program`, `Session` with capacity, `Enrollment` with attendance and feedback); travel (`TravelSettings` limits by grade, `TravelRequest` with advance, `Expense` linked to the payroll `ReimbursementClaim` or recovery `PayrollAdjustment` it produced, `ExpenseLine` with bill); performance (`Cycle` with distribution and increment matrix, `Appraisal` with stage, scores, final and normalised rating and the revised `EmployeeSalary`, `Goal` with weightage and scores); `Employee.show_birthday`. See D-045 to D-051.
+
 ---
 
 ## 9. Key constraints and indexes

@@ -495,3 +495,41 @@ def _apply_transfer(tr: TransferRequest, req: ApprovalRequest) -> None:
 def _reject_transfer(tr: TransferRequest, req: ApprovalRequest) -> None:
     tr.status = TransferRequest.Status.REJECTED
     tr.save(update_fields=["status", "updated_at"])
+
+
+# ---------------------------------------------------------------------------- celebrations
+def _next_occurrence(month: int, day: int, today: dt.date) -> dt.date:
+    for year in (today.year, today.year + 1):
+        try:
+            d = dt.date(year, month, day)
+        except ValueError:  # 29 February in a non-leap year: celebrate on 28 February
+            d = dt.date(year, 2, 28)
+        if d >= today:
+            return d
+    return dt.date(today.year + 1, month, min(day, 28))
+
+
+def celebrations(company: Company, today: dt.date, days: int) -> dict[str, list[dict[str, Any]]]:
+    end = today + dt.timedelta(days=days)
+    birthdays, anniversaries = [], []
+    for e in Employee.objects.filter(
+        company=company, status__in=("active", "probation", "notice")
+    ).select_related("designation", "department"):
+        person = {
+            "public_id": str(e.public_id),
+            "name": e.full_name,
+            "designation": e.designation.name,
+            "department": e.department.name,
+        }
+        if e.date_of_birth and e.show_birthday:
+            when = _next_occurrence(e.date_of_birth.month, e.date_of_birth.day, today)
+            if when <= end:
+                birthdays.append({**person, "date": when.isoformat()})
+        when = _next_occurrence(e.date_of_joining.month, e.date_of_joining.day, today)
+        years = when.year - e.date_of_joining.year
+        if years >= 1 and when <= end:
+            anniversaries.append({**person, "date": when.isoformat(), "years": years})
+    return {
+        "birthdays": sorted(birthdays, key=lambda x: x["date"]),
+        "anniversaries": sorted(anniversaries, key=lambda x: x["date"]),
+    }

@@ -43,6 +43,29 @@ import { SetupPage } from '@/features/payroll/SetupPage';
 import { MyTaxPage } from '@/features/tax/MyTaxPage';
 import { TaxAdminPage } from '@/features/tax/TaxAdminPage';
 import { TimeSettingsPage } from '@/features/time/TimeSettingsPage';
+import {
+  AssetsPage,
+  MyPoliciesPage,
+  PoliciesAdminPage,
+} from '@/features/engagement/AssetsPolicies';
+import {
+  HelpdeskQueuePage,
+  MyTicketPage,
+  MyTicketsPage,
+  TicketPage,
+} from '@/features/engagement/Helpdesk';
+import {
+  MyTrainingPage,
+  MyTravelPage,
+  TrainingAdminPage,
+  TravelAdminPage,
+} from '@/features/engagement/TrainingTravel';
+import {
+  AppraisalPage,
+  CyclePage,
+  CyclesPage,
+  MyAppraisalsPage,
+} from '@/features/performance/PerformancePages';
 import { ApiError } from '@/lib/api';
 
 import { AuthProvider, useAuth } from './auth';
@@ -249,6 +272,77 @@ export function AppRoutes() {
           element={
             <RequirePermission code="leave.edit" scope="company">
               <LeaveSettingsPage />
+            </RequirePermission>
+          }
+        />
+        <Route path="me/policies" element={<MyPoliciesPage />} />
+        <Route path="me/helpdesk" element={<MyTicketsPage />} />
+        <Route path="me/helpdesk/:id" element={<MyTicketPage />} />
+        <Route path="me/training" element={<MyTrainingPage />} />
+        <Route path="me/travel" element={<MyTravelPage />} />
+        <Route path="me/performance" element={<MyAppraisalsPage />} />
+        <Route path="performance/appraisals/:id" element={<AppraisalPage />} />
+        <Route
+          path="performance/cycles"
+          element={
+            <RequirePermission code="performance.view" scope="company">
+              <CyclesPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="performance/cycles/:id"
+          element={
+            <RequirePermission code="performance.view" scope="company">
+              <CyclePage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="assets"
+          element={
+            <RequirePermission code="asset.view" scope="company">
+              <AssetsPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="admin/policies"
+          element={
+            <RequirePermission code="policy.edit" scope="company">
+              <PoliciesAdminPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="helpdesk"
+          element={
+            <RequirePermission code="helpdesk.view" scope="company">
+              <HelpdeskQueuePage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="helpdesk/:id"
+          element={
+            <RequirePermission code="helpdesk.view" scope="company">
+              <TicketPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="training"
+          element={
+            <RequirePermission code="training.view" scope="team">
+              <TrainingAdminPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="travel"
+          element={
+            <RequirePermission code="travel.view" scope="team">
+              <TravelAdminPage />
             </RequirePermission>
           }
         />

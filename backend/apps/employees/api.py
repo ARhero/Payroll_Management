@@ -1037,3 +1037,18 @@ class TransferViewSet(CompanyContextMixin, mixins.ListModelMixin, viewsets.Gener
             request.user,
         )
         return Response(transfer_json(tr), status=status.HTTP_201_CREATED)
+
+
+# ============================================================================ celebrations
+class CelebrationsView(CompanyContextMixin, APIView):
+    """Upcoming birthdays (day and month only, for people who share them) and work anniversaries
+    in the active company. Any member of the company can see it."""
+
+    @extend_schema(parameters=[OpenApiParameter("days", int)], responses={200: dict})
+    def get(self, request: Request) -> Response:
+        company = self.require_company(request)
+        try:
+            days = max(1, min(60, int(request.query_params.get("days") or 14)))
+        except ValueError:
+            days = 14
+        return Response(services.celebrations(company, timezone.localdate(), days))

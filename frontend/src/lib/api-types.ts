@@ -84,6 +84,128 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["assets_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["assets_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["assets_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["assets_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/assets/{public_id}/issue/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["assets_issue_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{public_id}/return/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["assets_return_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{public_id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["assets_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["asset_categories_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["assets_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["assets_register_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/attendance/days/": {
         parameters: {
             query?: never;
@@ -726,6 +848,26 @@ export interface paths {
         head?: never;
         /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
         patch: operations["branches_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/celebrations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Upcoming birthdays (day and month only, for people who share them) and work anniversaries
+         *     in the active company. Any member of the company can see it.
+         */
+        get: operations["celebrations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/companies/": {
@@ -1731,6 +1873,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/helpdesk/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["helpdesk_categories_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["helpdesk_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/categories/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["helpdesk_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/helpdesk/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["helpdesk_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["helpdesk_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR queue. */
+        get: operations["helpdesk_tickets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR queue. */
+        get: operations["helpdesk_tickets_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/{public_id}/assign/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description HR queue. */
+        post: operations["helpdesk_tickets_assign_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/{public_id}/attachment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR queue. */
+        get: operations["helpdesk_tickets_attachment_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/{public_id}/comment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description HR queue. */
+        post: operations["helpdesk_tickets_comment_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/{public_id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description HR queue. */
+        post: operations["helpdesk_tickets_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/helpdesk/tickets/agents/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Users who can be assigned tickets (hold helpdesk.edit in this company). */
+        get: operations["helpdesk_tickets_agents_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/": {
         parameters: {
             query?: never;
@@ -2116,6 +2430,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/assets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_assets_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/attendance/": {
         parameters: {
             query?: never;
@@ -2391,6 +2722,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/policies/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_policies_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/policies/{version_id}/acknowledge/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_policies_acknowledge_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/policies/{version_id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_policies_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/profile/": {
         parameters: {
             query?: never;
@@ -2629,6 +3011,263 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_tax_proofs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["my_tickets_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_tickets_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_tickets_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/{public_id}/attachment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_tickets_attachment_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/{public_id}/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_tickets_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/{public_id}/comment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_tickets_comment_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/{public_id}/reopen/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_tickets_reopen_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/tickets/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_tickets_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/training/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_training_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/training/{session_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_training_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["my_trips_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_trips_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_trips_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_trips_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/{public_id}/expense/lines/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_trips_expense_lines_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/{public_id}/expense/remove/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_trips_expense_remove_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/trips/{public_id}/expense/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_trips_expense_submit_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3470,6 +4109,263 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/performance/appraisals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        get: operations["performance_appraisals_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        get: operations["performance_appraisals_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/adjust/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_adjust_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/goals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_goals_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/goals-review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_goals_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/manager-review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_manager_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/reviewer-review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_reviewer_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/appraisals/{public_id}/self-review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Appraisals visible to the caller: own, as manager or reviewer, or all (HR, company scope). */
+        post: operations["performance_appraisals_self_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["performance_cycles_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["performance_cycles_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["performance_cycles_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["performance_cycles_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/advance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["performance_cycles_advance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/apply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["performance_cycles_apply_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/calibrate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["performance_cycles_calibrate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/launch/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["performance_cycles_launch_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/performance/cycles/{public_id}/proposals/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["performance_cycles_proposals_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/platform/tenants/": {
         parameters: {
             query?: never;
@@ -3504,6 +4400,92 @@ export interface paths {
         head?: never;
         /** @description Platform Super Admin: create organisations with their first company and admin. */
         patch: operations["platform_tenants_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/policies/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["policies_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["policies_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/policies/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["policies_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/policies/{public_id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["policies_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/policies/{public_id}/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["policies_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/policies/{public_id}/report/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["policies_report_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/public/careers/{company_id}/": {
@@ -4159,6 +5141,145 @@ export interface paths {
         patch: operations["tax_settings_partial_update"];
         trace?: never;
     };
+    "/api/v1/training/programs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["training_programs_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["training_programs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/training/programs/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["training_programs_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/training/sessions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        get: operations["training_sessions_list"];
+        put?: never;
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        post: operations["training_sessions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/training/sessions/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        get: operations["training_sessions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/training/sessions/{public_id}/attendance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        post: operations["training_sessions_attendance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/training/sessions/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        post: operations["training_sessions_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/training/sessions/{public_id}/nominate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Everyone with training.view can see sessions; creating needs company scope (HR);
+         *     nominating works for people in your scope (managers: their team).
+         */
+        post: operations["training_sessions_nominate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/transfers/": {
         parameters: {
             query?: never;
@@ -4171,6 +5292,74 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["transfers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/travel/trips/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Trips of people in the caller's travel.view scope; finance records advances. */
+        get: operations["travel_trips_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/travel/trips/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Trips of people in the caller's travel.view scope; finance records advances. */
+        get: operations["travel_trips_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/travel/trips/{public_id}/advance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Trips of people in the caller's travel.view scope; finance records advances. */
+        post: operations["travel_trips_advance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/travel/trips/{public_id}/bill/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Trips of people in the caller's travel.view scope; finance records advances. */
+        get: operations["travel_trips_bill_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4302,6 +5491,9 @@ export interface components {
             state: string;
             pincode: string;
         };
+        AdjustInRequest: {
+            rating: number;
+        };
         AdjustRequest: {
             /** Format: uuid */
             employee: string;
@@ -4339,6 +5531,13 @@ export interface components {
             /** Format: decimal */
             amount: string;
             remarks: string;
+        };
+        AdvanceRequest: {
+            /** Format: decimal */
+            amount: string;
+            /** Format: date */
+            paid_on: string;
+            reference: string;
         };
         ApplicationInRequest: {
             /** Format: uuid */
@@ -4445,6 +5644,54 @@ export interface components {
          * @enum {string}
          */
         ApproverTypeEnum: "reporting_manager" | "skip_level_manager" | "role" | "user";
+        AssetCategoryInRequest: {
+            code: string;
+            name: string;
+        };
+        AssetInRequest: {
+            /** Format: uuid */
+            category: string;
+            asset_tag: string;
+            name: string;
+            /** @default  */
+            make: string;
+            /** @default  */
+            model: string;
+            /** @default  */
+            serial_no: string;
+            /** Format: date */
+            purchase_date?: string | null;
+            /** Format: decimal */
+            cost?: string | null;
+            /** Format: uuid */
+            branch?: string | null;
+            /** @default  */
+            notes: string;
+        };
+        AssetIssueRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: date */
+            issued_on: string;
+            condition?: string;
+            /** Format: date */
+            expected_return?: string;
+        };
+        AssetReturnRequest: {
+            /** Format: date */
+            returned_on: string;
+            condition: string;
+            /** Format: decimal */
+            recovery_amount?: string;
+            remarks?: string;
+            lost?: boolean;
+        };
+        AssetStatusRequest: {
+            status: string;
+        };
+        AssignRequest: {
+            assignee: number | null;
+        };
         AssignSalaryRequest: {
             /** Format: uuid */
             employee: string;
@@ -4506,6 +5753,9 @@ export interface components {
          * @enum {string}
          */
         AttendanceDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "L" | "LOP" | "NA";
+        AttendanceRequest: {
+            attended: string[];
+        };
         AuditLog: {
             readonly id: number;
             /** Format: date-time */
@@ -4805,6 +6055,21 @@ export interface components {
         };
         CreateRunRequest: {
             month: string;
+        };
+        CsatRequest: {
+            csat: number;
+            comment?: string;
+        };
+        CycleInRequest: {
+            name: string;
+            /** Format: date */
+            period_start: string;
+            /** Format: date */
+            period_end: string;
+            normalize?: boolean;
+        };
+        CycleStatusRequest: {
+            status: string;
         };
         /**
          * @description * `approve` - approve
@@ -5154,6 +6419,16 @@ export interface components {
             include_bonus_in_fnf?: boolean;
             clearance_items?: unknown;
         };
+        ExpenseLineInRequest: {
+            kind: string;
+            /** Format: date */
+            spent_on: string;
+            /** Format: decimal */
+            amount: string;
+            description?: string;
+            /** Format: binary */
+            bill?: string;
+        };
         Experience: {
             /** Format: uuid */
             readonly public_id: string;
@@ -5268,6 +6543,16 @@ export interface components {
             /** Format: decimal */
             percent?: string;
         };
+        GoalReviewRequest: {
+            approve: boolean;
+            comment?: string;
+        };
+        GoalsInRequest: {
+            goals: {
+                [key: string]: unknown;
+            }[];
+            submit?: boolean;
+        };
         Grade: {
             /** Format: uuid */
             readonly public_id: string;
@@ -5281,6 +6566,10 @@ export interface components {
             name?: string;
             level?: number;
             is_active?: boolean;
+        };
+        HdCategoryInRequest: {
+            name: string;
+            default_assignee?: number;
         };
         Health: {
             status: string;
@@ -5723,6 +7012,12 @@ export interface components {
             password: string;
             otp?: string;
         };
+        ManagerReviewInRequest: {
+            goals: {
+                [key: string]: unknown;
+            }[];
+            summary?: string;
+        };
         ManualDayRequest: {
             /** Format: uuid */
             employee: string;
@@ -5746,15 +7041,31 @@ export interface components {
             stage: string;
             reason?: string;
         };
+        MyCommentRequest: {
+            body: string;
+            /** Format: binary */
+            attachment?: string;
+        };
         MyF16Url: {
             url: string;
         };
         MyPayslipUrl: {
             url: string;
         };
+        MyPolicyUrl: {
+            url: string;
+        };
         MyTaskUpdateRequest: {
             status: string;
             notes?: string;
+        };
+        MyTicketFile: {
+            url: string;
+        };
+        MyTrainingActionRequest: {
+            action: string;
+            rating?: number;
+            feedback?: string;
         };
         /**
          * @description * `nearest_rupee` - nearest_rupee
@@ -5764,6 +7075,9 @@ export interface components {
          * @enum {string}
          */
         NetPayRoundingEnum: "nearest_rupee" | "up_rupee" | "down_rupee" | "paise";
+        NominateRequest: {
+            employees: string[];
+        };
         /**
          * @description * `gross` - Monthly gross
          *     * `basic` - Basic (+DA)
@@ -6418,6 +7732,26 @@ export interface components {
             is_active?: boolean;
             steps?: components["schemas"]["ApprovalStepRequest"][];
         };
+        PatchedAssetInRequest: {
+            /** Format: uuid */
+            category?: string;
+            asset_tag?: string;
+            name?: string;
+            /** @default  */
+            make: string;
+            /** @default  */
+            model: string;
+            /** @default  */
+            serial_no: string;
+            /** Format: date */
+            purchase_date?: string | null;
+            /** Format: decimal */
+            cost?: string | null;
+            /** Format: uuid */
+            branch?: string | null;
+            /** @default  */
+            notes: string;
+        };
         PatchedBankAccountRequest: {
             account_number?: string;
             ifsc?: string;
@@ -6500,6 +7834,17 @@ export interface components {
             code?: string;
             name?: string;
             is_active?: boolean;
+        };
+        PatchedCyclePatchRequest: {
+            distribution?: {
+                [key: string]: unknown;
+            };
+            increment_matrix?: {
+                [key: string]: unknown;
+            };
+            /** Format: date */
+            revision_effective_from?: string;
+            normalize?: boolean;
         };
         PatchedDeclarationInRequest: {
             fy?: number;
@@ -6626,6 +7971,15 @@ export interface components {
             level?: number;
             is_active?: boolean;
         };
+        PatchedHdCategoryPatchRequest: {
+            name?: string;
+        };
+        PatchedHdSettingsRequest: {
+            sla_hours?: {
+                [key: string]: unknown;
+            };
+            auto_close_days?: number;
+        };
         PatchedHolidayCalendarRequest: {
             name?: string;
             year?: number;
@@ -6751,6 +8105,35 @@ export interface components {
             payslip_note?: string;
             email_payslips?: boolean;
         };
+        PatchedPolicyInRequest: {
+            title?: string;
+            /** @default  */
+            category: string;
+            /** @default true */
+            requires_acknowledgement: boolean;
+            /** @default true */
+            is_active: boolean;
+        };
+        PatchedProgramInRequest: {
+            title?: string;
+            /** @default  */
+            description: string;
+            /** @default  */
+            category: string;
+            /** @default classroom */
+            mode: components["schemas"]["ProgramInModeEnum"];
+            /**
+             * Format: decimal
+             * @default 1.0
+             */
+            duration_hours: string;
+            /** @default false */
+            is_mandatory: boolean;
+            /** @default true */
+            self_enrol: boolean;
+            /** @default true */
+            is_active: boolean;
+        };
         PatchedShiftRequest: {
             code?: string;
             name?: string;
@@ -6851,6 +8234,25 @@ export interface components {
             locked_by?: string;
             consumed_by_payroll?: boolean;
         };
+        PolicyFileUrl: {
+            url: string;
+        };
+        PolicyInRequest: {
+            title: string;
+            /** @default  */
+            category: string;
+            /** @default true */
+            requires_acknowledgement: boolean;
+            /** @default true */
+            is_active: boolean;
+        };
+        PolicyPublishRequest: {
+            summary?: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: binary */
+            file?: string;
+        };
         PostBonusRequest: {
             month: string;
         };
@@ -6905,6 +8307,33 @@ export interface components {
         ProfileChangeRequest: {
             changes: unknown;
             reason?: string;
+        };
+        /**
+         * @description * `classroom` - Classroom
+         *     * `online` - Online
+         *     * `blended` - Blended
+         * @enum {string}
+         */
+        ProgramInModeEnum: "classroom" | "online" | "blended";
+        ProgramInRequest: {
+            title: string;
+            /** @default  */
+            description: string;
+            /** @default  */
+            category: string;
+            /** @default classroom */
+            mode: components["schemas"]["ProgramInModeEnum"];
+            /**
+             * Format: decimal
+             * @default 1.0
+             */
+            duration_hours: string;
+            /** @default false */
+            is_mandatory: boolean;
+            /** @default true */
+            self_enrol: boolean;
+            /** @default true */
+            is_active: boolean;
         };
         ProofInRequest: {
             fy?: number;
@@ -6997,6 +8426,10 @@ export interface components {
             /** Format: uuid */
             employee: string;
         };
+        RemoveLineRequest: {
+            /** Format: uuid */
+            line: string;
+        };
         ResignRequest: {
             /** Format: date */
             requested_last_day?: string;
@@ -7020,6 +8453,16 @@ export interface components {
         ReturnTypeEnum: "PF_ECR" | "ESI" | "PT" | "LWF" | "TDS_PAYMENT" | "TDS_24Q" | "FORM16" | "BONUS" | "GRATUITY";
         ReverseRunRequest: {
             reason: string;
+        };
+        ReviewInRequest: {
+            goals: {
+                [key: string]: unknown;
+            }[];
+            summary?: string;
+        };
+        ReviewerInRequest: {
+            rating: number;
+            comments?: string;
         };
         Role: {
             code: string;
@@ -7201,6 +8644,17 @@ export interface components {
             last_seen_at?: string;
             readonly current: boolean;
         };
+        SessionInRequest: {
+            /** Format: uuid */
+            program: string;
+            /** Format: date-time */
+            starts_at: string;
+            /** Format: date-time */
+            ends_at: string;
+            location?: string;
+            trainer?: string;
+            capacity?: number;
+        };
         Shift: {
             /** Format: uuid */
             readonly public_id: string;
@@ -7272,6 +8726,12 @@ export interface components {
          * @enum {string}
          */
         SourceEnum: "computed" | "manual" | "import" | "regularized";
+        StaffCommentRequest: {
+            body: string;
+            is_internal?: boolean;
+            /** Format: binary */
+            attachment?: string;
+        };
         State: {
             code: string;
             name: string;
@@ -7418,6 +8878,21 @@ export interface components {
          * @enum {string}
          */
         TenantStatusEnum: "active" | "suspended";
+        TicketFile: {
+            url: string;
+        };
+        TicketInRequest: {
+            /** Format: uuid */
+            category: string;
+            subject: string;
+            description: string;
+            priority?: string;
+            /** Format: binary */
+            attachment?: string;
+        };
+        TicketStatusRequest: {
+            status: string;
+        };
         /**
          * @description * `full` - Full
          *     * `first_half` - First Half
@@ -7449,6 +8924,36 @@ export interface components {
             /** Format: date */
             effective_from: string;
             reason: string;
+        };
+        /**
+         * @description * `air` - Air
+         *     * `train` - Train
+         *     * `bus` - Bus
+         *     * `car` - Car
+         *     * `other` - Other
+         * @enum {string}
+         */
+        TripInModeEnum: "air" | "train" | "bus" | "car" | "other";
+        TripInRequest: {
+            purpose: string;
+            from_city: string;
+            to_city: string;
+            /** Format: date */
+            depart_on: string;
+            /** Format: date */
+            return_on: string;
+            /** @default train */
+            mode: components["schemas"]["TripInModeEnum"];
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            estimated_cost: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            advance_requested: string;
         };
         UnlockMonthRequest: {
             reason: string;
@@ -7604,6 +9109,263 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    assets_list: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssetInRequest"];
+                "multipart/form-data": components["schemas"]["AssetInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAssetInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAssetInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedAssetInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_issue_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetIssueRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssetIssueRequest"];
+                "multipart/form-data": components["schemas"]["AssetIssueRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_return_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetReturnRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssetReturnRequest"];
+                "multipart/form-data": components["schemas"]["AssetReturnRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetStatusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssetStatusRequest"];
+                "multipart/form-data": components["schemas"]["AssetStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    asset_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetCategoryInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssetCategoryInRequest"];
+                "multipart/form-data": components["schemas"]["AssetCategoryInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assets_register_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
                 };
             };
         };
@@ -8945,6 +10707,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Branch"];
+                };
+            };
+        };
+    };
+    celebrations_retrieve: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -11582,6 +13367,306 @@ export interface operations {
             };
         };
     };
+    helpdesk_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HdCategoryInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HdCategoryInRequest"];
+                "multipart/form-data": components["schemas"]["HdCategoryInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHdCategoryPatchRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHdCategoryPatchRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHdCategoryPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHdSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHdSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHdSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_list: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_assign_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignRequest"];
+                "multipart/form-data": components["schemas"]["AssignRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssignRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_attachment_retrieve: {
+        parameters: {
+            query?: {
+                comment?: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketFile"];
+                };
+            };
+        };
+    };
+    helpdesk_tickets_comment_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StaffCommentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketStatusRequest"];
+                "multipart/form-data": components["schemas"]["TicketStatusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TicketStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    helpdesk_tickets_agents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     imports_list: {
         parameters: {
             query?: {
@@ -12354,6 +14439,27 @@ export interface operations {
             };
         };
     };
+    me_assets_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     me_attendance_retrieve: {
         parameters: {
             query?: {
@@ -12792,6 +14898,71 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyPayslipUrl"];
+                };
+            };
+        };
+    };
+    me_policies_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_policies_acknowledge_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_policies_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPolicyUrl"];
                 };
             };
         };
@@ -13259,6 +15430,421 @@ export interface operations {
         };
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    my_tickets_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["TicketInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_attachment_retrieve: {
+        parameters: {
+            query?: {
+                comment?: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyTicketFile"];
+                };
+            };
+        };
+    };
+    me_tickets_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CsatRequest"];
+                "multipart/form-data": components["schemas"]["CsatRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CsatRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_comment_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["MyCommentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_reopen_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_tickets_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_training_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_training_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MyTrainingActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MyTrainingActionRequest"];
+                "multipart/form-data": components["schemas"]["MyTrainingActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    my_trips_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TripInRequest"];
+                "multipart/form-data": components["schemas"]["TripInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TripInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_expense_lines_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ExpenseLineInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_expense_remove_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveLineRequest"];
+                "multipart/form-data": components["schemas"]["RemoveLineRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RemoveLineRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_trips_expense_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14848,6 +17434,448 @@ export interface operations {
             };
         };
     };
+    performance_appraisals_list: {
+        parameters: {
+            query?: {
+                cycle?: string;
+                view?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_adjust_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AdjustInRequest"];
+                "multipart/form-data": components["schemas"]["AdjustInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_goals_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoalsInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoalsInRequest"];
+                "multipart/form-data": components["schemas"]["GoalsInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_goals_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoalReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoalReviewRequest"];
+                "multipart/form-data": components["schemas"]["GoalReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_manager_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManagerReviewInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManagerReviewInRequest"];
+                "multipart/form-data": components["schemas"]["ManagerReviewInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_reviewer_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewerInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReviewerInRequest"];
+                "multipart/form-data": components["schemas"]["ReviewerInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_appraisals_self_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReviewInRequest"];
+                "multipart/form-data": components["schemas"]["ReviewInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CycleInRequest"];
+                "multipart/form-data": components["schemas"]["CycleInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCyclePatchRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCyclePatchRequest"];
+                "multipart/form-data": components["schemas"]["PatchedCyclePatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_advance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleStatusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CycleStatusRequest"];
+                "multipart/form-data": components["schemas"]["CycleStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_apply_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_calibrate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_launch_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    performance_cycles_proposals_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     platform_tenants_list: {
         parameters: {
             query?: {
@@ -14941,6 +17969,154 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Tenant"];
+                };
+            };
+        };
+    };
+    policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    policies_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyInRequest"];
+                "multipart/form-data": components["schemas"]["PolicyInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PolicyInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    policies_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPolicyInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPolicyInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPolicyInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    policies_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyFileUrl"];
+                };
+            };
+        };
+    };
+    policies_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["PolicyPublishRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    policies_report_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -16146,6 +19322,235 @@ export interface operations {
             };
         };
     };
+    training_programs_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_programs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProgramInRequest"];
+                "multipart/form-data": components["schemas"]["ProgramInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_programs_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProgramInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedProgramInRequest"];
+                "multipart/form-data": components["schemas"]["PatchedProgramInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SessionInRequest"];
+                "multipart/form-data": components["schemas"]["SessionInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_attendance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttendanceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AttendanceRequest"];
+                "multipart/form-data": components["schemas"]["AttendanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    training_sessions_nominate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NominateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["NominateRequest"];
+                "multipart/form-data": components["schemas"]["NominateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     transfers_retrieve: {
         parameters: {
             query?: {
@@ -16186,6 +19591,102 @@ export interface operations {
         };
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    travel_trips_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    travel_trips_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    travel_trips_advance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdvanceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AdvanceRequest"];
+                "multipart/form-data": components["schemas"]["AdvanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    travel_trips_bill_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

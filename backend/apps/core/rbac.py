@@ -99,6 +99,8 @@ ESS_SELF = [
     *_pick("onboarding", "view", "edit"),
     *_pick("travel", "view", "create"),
     *_pick("helpdesk", "view", "create"),
+    *_pick("training", "view", "create"),
+    "asset.view",
     "policy.view",
     "payroll.view",
     "performance.view",
@@ -159,6 +161,7 @@ SYSTEM_ROLES: list[SystemRole] = [
         + _pick("loan", "view", "approve", "export")
         + _pick("compliance", "view", "export")
         + _pick("exit", "view", "approve")
+        + _pick("travel", "view", "edit", "approve")
         + _pick("approval", "view", "approve")
         + _pick("report", "view", "export")
         + ["employee.view", "org.view"],
@@ -180,6 +183,8 @@ SYSTEM_ROLES: list[SystemRole] = [
             *_pick("approval", "view", "approve"),
             "exit.view",
             *_pick("onboarding", "view", "edit"),
+            *_pick("training", "view", "create"),
+            "asset.view",
         ],
         "Team attendance and leave, approvals and appraisals for reports.",
     ),

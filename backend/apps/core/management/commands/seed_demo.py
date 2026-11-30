@@ -228,6 +228,20 @@ class Command(BaseCommand):
                 stats = demo.seed_company(company, self.rng)
                 stats.update(demo.seed_lifecycle(company, self.rng))
             self.stdout.write(f"  {company}: lifecycle {stats}")
+        self._seed_phase7()
+
+    def _seed_phase7(self) -> None:
+        """Assets, policies, helpdesk, training, travel and an appraisal cycle (Phase 7)."""
+        from apps.org.models import Company
+        from apps.policies import demo
+        from apps.policies.models import Policy
+
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                if Policy.objects.filter(company=company).exists():
+                    continue
+                stats = demo.seed_company(company, self.rng)
+            self.stdout.write(f"  {company}: engagement {stats}")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

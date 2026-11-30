@@ -115,6 +115,278 @@ paths:
               schema:
                 $ref: '#/components/schemas/ApprovalRequest'
           description: ''
+  /api/v1/assets/:
+    get:
+      operationId: assets_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - assets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: assets_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/{public_id}/:
+    get:
+      operationId: assets_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: assets_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/{public_id}/issue/:
+    post:
+      operationId: assets_issue_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetIssueRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetIssueRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetIssueRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/{public_id}/return/:
+    post:
+      operationId: assets_return_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetReturnRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetReturnRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetReturnRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/{public_id}/status/:
+    post:
+      operationId: assets_status_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/categories/:
+    get:
+      operationId: asset_categories_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - assets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: assets_categories_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - assets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetCategoryInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetCategoryInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetCategoryInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/assets/register/:
+    get:
+      operationId: assets_register_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - assets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/attendance/days/:
     get:
       operationId: attendance_days_list
@@ -1560,6 +1832,29 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/celebrations/:
+    get:
+      operationId: celebrations_retrieve
+      description: |-
+        Upcoming birthdays (day and month only, for people who share them) and work anniversaries
+        in the active company. Any member of the company can see it.
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+      tags:
+      - celebrations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/companies/:
     get:
       operationId: companies_list
@@ -4618,6 +4913,309 @@ paths:
               schema:
                 $ref: '#/components/schemas/Health'
           description: ''
+  /api/v1/helpdesk/categories/:
+    get:
+      operationId: helpdesk_categories_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: helpdesk_categories_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HdCategoryInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HdCategoryInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HdCategoryInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/categories/{public_id}/:
+    patch:
+      operationId: helpdesk_categories_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHdCategoryPatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHdCategoryPatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHdCategoryPatchRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/settings/:
+    get:
+      operationId: helpdesk_settings_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: helpdesk_settings_partial_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHdSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHdSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHdSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/:
+    get:
+      operationId: helpdesk_tickets_list
+      description: HR queue.
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/{public_id}/:
+    get:
+      operationId: helpdesk_tickets_retrieve
+      description: HR queue.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/{public_id}/assign/:
+    post:
+      operationId: helpdesk_tickets_assign_create
+      description: HR queue.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/{public_id}/attachment/:
+    get:
+      operationId: helpdesk_tickets_attachment_retrieve
+      description: HR queue.
+      parameters:
+      - in: query
+        name: comment
+        schema:
+          type: string
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketFile'
+          description: ''
+  /api/v1/helpdesk/tickets/{public_id}/comment/:
+    post:
+      operationId: helpdesk_tickets_comment_create
+      description: HR queue.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffCommentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/{public_id}/status/:
+    post:
+      operationId: helpdesk_tickets_status_create
+      description: HR queue.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - helpdesk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TicketStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/helpdesk/tickets/agents/:
+    get:
+      operationId: helpdesk_tickets_agents_retrieve
+      description: Users who can be assigned tickets (hold helpdesk.edit in this company).
+      tags:
+      - helpdesk
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/imports/:
     get:
       operationId: imports_list
@@ -5433,6 +6031,22 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/me/assets/:
+    get:
+      operationId: me_assets_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/me/attendance/:
     get:
       operationId: me_attendance_retrieve
@@ -5859,6 +6473,67 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MyPayslipUrl'
+          description: ''
+  /api/v1/me/policies/:
+    get:
+      operationId: me_policies_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/policies/{version_id}/acknowledge/:
+    post:
+      operationId: me_policies_acknowledge_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/policies/{version_id}/file/:
+    get:
+      operationId: me_policies_file_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyPolicyUrl'
           description: ''
   /api/v1/me/profile/:
     get:
@@ -6324,6 +6999,412 @@ paths:
       - jwtAuth: []
       responses:
         '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/:
+    get:
+      operationId: my_tickets_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: me_tickets_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/{public_id}/:
+    get:
+      operationId: me_tickets_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/{public_id}/attachment/:
+    get:
+      operationId: me_tickets_attachment_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: comment
+        schema:
+          type: string
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyTicketFile'
+          description: ''
+  /api/v1/me/tickets/{public_id}/close/:
+    post:
+      operationId: me_tickets_close_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CsatRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CsatRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CsatRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/{public_id}/comment/:
+    post:
+      operationId: me_tickets_comment_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MyCommentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/{public_id}/reopen/:
+    post:
+      operationId: me_tickets_reopen_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/tickets/categories/:
+    get:
+      operationId: me_tickets_categories_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/training/:
+    get:
+      operationId: me_training_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/training/{session_id}/:
+    post:
+      operationId: me_training_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyTrainingActionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MyTrainingActionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MyTrainingActionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/:
+    get:
+      operationId: my_trips_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: me_trips_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TripInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TripInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/{public_id}/:
+    get:
+      operationId: me_trips_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/{public_id}/cancel/:
+    post:
+      operationId: me_trips_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/{public_id}/expense/lines/:
+    post:
+      operationId: me_trips_expense_lines_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExpenseLineInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/{public_id}/expense/remove/:
+    post:
+      operationId: me_trips_expense_remove_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RemoveLineRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RemoveLineRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RemoveLineRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/trips/{public_id}/expense/submit/:
+    post:
+      operationId: me_trips_expense_submit_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
           content:
             application/json:
               schema:
@@ -8050,6 +9131,498 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/performance/appraisals/:
+    get:
+      operationId: performance_appraisals_list
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: query
+        name: cycle
+        schema:
+          type: string
+      - in: query
+        name: view
+        schema:
+          type: string
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/:
+    get:
+      operationId: performance_appraisals_retrieve
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/adjust/:
+    post:
+      operationId: performance_appraisals_adjust_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdjustInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdjustInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdjustInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/goals/:
+    post:
+      operationId: performance_appraisals_goals_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoalsInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GoalsInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GoalsInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/goals-review/:
+    post:
+      operationId: performance_appraisals_goals_review_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoalReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GoalReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GoalReviewRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/manager-review/:
+    post:
+      operationId: performance_appraisals_manager_review_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManagerReviewInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManagerReviewInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManagerReviewInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/reviewer-review/:
+    post:
+      operationId: performance_appraisals_reviewer_review_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewerInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewerInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewerInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/appraisals/{public_id}/self-review/:
+    post:
+      operationId: performance_appraisals_self_review_create
+      description: 'Appraisals visible to the caller: own, as manager or reviewer,
+        or all (HR, company scope).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/:
+    get:
+      operationId: performance_cycles_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: performance_cycles_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CycleInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CycleInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CycleInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/:
+    get:
+      operationId: performance_cycles_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: performance_cycles_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCyclePatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCyclePatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCyclePatchRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/advance/:
+    post:
+      operationId: performance_cycles_advance_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CycleStatusRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CycleStatusRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CycleStatusRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/apply/:
+    post:
+      operationId: performance_cycles_apply_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/calibrate/:
+    post:
+      operationId: performance_cycles_calibrate_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/launch/:
+    post:
+      operationId: performance_cycles_launch_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/performance/cycles/{public_id}/proposals/:
+    get:
+      operationId: performance_cycles_proposals_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - performance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/platform/tenants/:
     get:
       operationId: platform_tenants_list
@@ -8161,6 +9734,157 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Tenant'
+          description: ''
+  /api/v1/policies/:
+    get:
+      operationId: policies_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: policies_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - policies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PolicyInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PolicyInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/policies/{public_id}/:
+    patch:
+      operationId: policies_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - policies
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPolicyInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPolicyInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPolicyInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/policies/{public_id}/file/:
+    get:
+      operationId: policies_file_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyFileUrl'
+          description: ''
+  /api/v1/policies/{public_id}/publish/:
+    post:
+      operationId: policies_publish_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - policies
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PolicyPublishRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/policies/{public_id}/report/:
+    get:
+      operationId: policies_report_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - policies
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
           description: ''
   /api/v1/public/careers/{company_id}/:
     get:
@@ -9438,6 +11162,254 @@ paths:
               schema:
                 $ref: '#/components/schemas/TaxSettings'
           description: ''
+  /api/v1/training/programs/:
+    get:
+      operationId: training_programs_list
+      description: Resolve the active company before permission checks run.
+      tags:
+      - training
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: training_programs_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - training
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgramInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProgramInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProgramInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/programs/{public_id}/:
+    patch:
+      operationId: training_programs_partial_update
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - training
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProgramInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProgramInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProgramInRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/sessions/:
+    get:
+      operationId: training_sessions_list
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      tags:
+      - training
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: training_sessions_create
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      tags:
+      - training
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SessionInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SessionInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/sessions/{public_id}/:
+    get:
+      operationId: training_sessions_retrieve
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - training
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/sessions/{public_id}/attendance/:
+    post:
+      operationId: training_sessions_attendance_create
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - training
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AttendanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AttendanceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/sessions/{public_id}/cancel/:
+    post:
+      operationId: training_sessions_cancel_create
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - training
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/training/sessions/{public_id}/nominate/:
+    post:
+      operationId: training_sessions_nominate_create
+      description: |-
+        Everyone with training.view can see sessions; creating needs company scope (HR);
+        nominating works for people in your scope (managers: their team).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - training
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NominateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NominateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NominateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/transfers/:
     get:
       operationId: transfers_retrieve
@@ -9484,6 +11456,107 @@ paths:
       - jwtAuth: []
       responses:
         '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/travel/trips/:
+    get:
+      operationId: travel_trips_list
+      description: Trips of people in the caller's travel.view scope; finance records
+        advances.
+      tags:
+      - travel
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/travel/trips/{public_id}/:
+    get:
+      operationId: travel_trips_retrieve
+      description: Trips of people in the caller's travel.view scope; finance records
+        advances.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - travel
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/travel/trips/{public_id}/advance/:
+    post:
+      operationId: travel_trips_advance_create
+      description: Trips of people in the caller's travel.view scope; finance records
+        advances.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - travel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdvanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdvanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdvanceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/travel/trips/{public_id}/bill/:
+    get:
+      operationId: travel_trips_bill_retrieve
+      description: Trips of people in the caller's travel.view scope; finance records
+        advances.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - travel
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
           content:
             application/json:
               schema:
@@ -9797,6 +11870,13 @@ components:
       - line1
       - pincode
       - state
+    AdjustInRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+      required:
+      - rating
     AdjustRequest:
       type: object
       properties:
@@ -9891,6 +11971,23 @@ components:
       - employee
       - month
       - remarks
+    AdvanceRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        paid_on:
+          type: string
+          format: date
+        reference:
+          type: string
+          minLength: 1
+      required:
+      - amount
+      - paid_on
+      - reference
     ApplicationInRequest:
       type: object
       properties:
@@ -10158,6 +12255,116 @@ components:
         * `skip_level_manager` - Skip Level Manager
         * `role` - Role
         * `user` - User
+    AssetCategoryInRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+      required:
+      - code
+      - name
+    AssetInRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+        asset_tag:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        make:
+          type: string
+          default: ''
+        model:
+          type: string
+          default: ''
+        serial_no:
+          type: string
+          default: ''
+        purchase_date:
+          type: string
+          format: date
+          nullable: true
+        cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        notes:
+          type: string
+          default: ''
+      required:
+      - asset_tag
+      - category
+      - name
+    AssetIssueRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        issued_on:
+          type: string
+          format: date
+        condition:
+          type: string
+          minLength: 1
+        expected_return:
+          type: string
+          format: date
+      required:
+      - employee
+      - issued_on
+    AssetReturnRequest:
+      type: object
+      properties:
+        returned_on:
+          type: string
+          format: date
+        condition:
+          type: string
+          minLength: 1
+        recovery_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          minLength: 1
+        lost:
+          type: boolean
+      required:
+      - condition
+      - returned_on
+    AssetStatusRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+      required:
+      - status
+    AssignRequest:
+      type: object
+      properties:
+        assignee:
+          type: integer
+          nullable: true
+      required:
+      - assignee
     AssignSalaryRequest:
       type: object
       properties:
@@ -10293,6 +12500,16 @@ components:
         * `L` - Leave
         * `LOP` - Leave without pay
         * `NA` - Not employed
+    AttendanceRequest:
+      type: object
+      properties:
+        attended:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - attended
     AuditLog:
       type: object
       properties:
@@ -11018,6 +13235,42 @@ components:
           minLength: 1
       required:
       - month
+    CsatRequest:
+      type: object
+      properties:
+        csat:
+          type: integer
+        comment:
+          type: string
+          minLength: 1
+      required:
+      - csat
+    CycleInRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        normalize:
+          type: boolean
+      required:
+      - name
+      - period_end
+      - period_start
+    CycleStatusRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+      required:
+      - status
     DecisionEnum:
       enum:
       - approve
@@ -11888,6 +14141,29 @@ components:
         include_bonus_in_fnf:
           type: boolean
         clearance_items: {}
+    ExpenseLineInRequest:
+      type: object
+      properties:
+        kind:
+          type: string
+          minLength: 1
+        spent_on:
+          type: string
+          format: date
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        description:
+          type: string
+          minLength: 1
+        bill:
+          type: string
+          format: binary
+      required:
+      - amount
+      - kind
+      - spent_on
     Experience:
       type: object
       properties:
@@ -12154,6 +14430,28 @@ components:
           pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
       required:
       - return_type
+    GoalReviewRequest:
+      type: object
+      properties:
+        approve:
+          type: boolean
+        comment:
+          type: string
+          minLength: 1
+      required:
+      - approve
+    GoalsInRequest:
+      type: object
+      properties:
+        goals:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        submit:
+          type: boolean
+      required:
+      - goals
     Grade:
       type: object
       properties:
@@ -12194,6 +14492,16 @@ components:
           type: boolean
       required:
       - code
+    HdCategoryInRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        default_assignee:
+          type: integer
+      required:
+      - name
     Health:
       type: object
       properties:
@@ -13105,6 +15413,19 @@ components:
       required:
       - email
       - password
+    ManagerReviewInRequest:
+      type: object
+      properties:
+        goals:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        summary:
+          type: string
+          minLength: 1
+      required:
+      - goals
     ManualDayRequest:
       type: object
       properties:
@@ -13150,6 +15471,17 @@ components:
           minLength: 1
       required:
       - stage
+    MyCommentRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+        attachment:
+          type: string
+          format: binary
+      required:
+      - body
     MyF16Url:
       type: object
       properties:
@@ -13158,6 +15490,13 @@ components:
       required:
       - url
     MyPayslipUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    MyPolicyUrl:
       type: object
       properties:
         url:
@@ -13175,6 +15514,26 @@ components:
           minLength: 1
       required:
       - status
+    MyTicketFile:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    MyTrainingActionRequest:
+      type: object
+      properties:
+        action:
+          type: string
+          minLength: 1
+        rating:
+          type: integer
+        feedback:
+          type: string
+          minLength: 1
+      required:
+      - action
     NetPayRoundingEnum:
       enum:
       - nearest_rupee
@@ -13187,6 +15546,16 @@ components:
         * `up_rupee` - up_rupee
         * `down_rupee` - down_rupee
         * `paise` - paise
+    NominateRequest:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - employees
     NoticePayBasisEnum:
       enum:
       - gross
@@ -14331,6 +16700,45 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ApprovalStepRequest'
+    PatchedAssetInRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+        asset_tag:
+          type: string
+          minLength: 1
+          maxLength: 40
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        make:
+          type: string
+          default: ''
+        model:
+          type: string
+          default: ''
+        serial_no:
+          type: string
+          default: ''
+        purchase_date:
+          type: string
+          format: date
+          nullable: true
+        cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        branch:
+          type: string
+          format: uuid
+          nullable: true
+        notes:
+          type: string
+          default: ''
     PatchedBankAccountRequest:
       type: object
       properties:
@@ -14541,6 +16949,20 @@ components:
           minLength: 1
           maxLength: 120
         is_active:
+          type: boolean
+    PatchedCyclePatchRequest:
+      type: object
+      properties:
+        distribution:
+          type: object
+          additionalProperties: {}
+        increment_matrix:
+          type: object
+          additionalProperties: {}
+        revision_effective_from:
+          type: string
+          format: date
+        normalize:
           type: boolean
     PatchedDeclarationInRequest:
       type: object
@@ -14849,6 +17271,20 @@ components:
           minimum: 0
         is_active:
           type: boolean
+    PatchedHdCategoryPatchRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+    PatchedHdSettingsRequest:
+      type: object
+      properties:
+        sla_hours:
+          type: object
+          additionalProperties: {}
+        auto_close_days:
+          type: integer
     PatchedHolidayCalendarRequest:
       type: object
       properties:
@@ -15101,6 +17537,53 @@ components:
           maxLength: 300
         email_payslips:
           type: boolean
+    PatchedPolicyInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        category:
+          type: string
+          default: ''
+        requires_acknowledgement:
+          type: boolean
+          default: true
+        is_active:
+          type: boolean
+          default: true
+    PatchedProgramInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+          default: ''
+        category:
+          type: string
+          default: ''
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/ProgramInModeEnum'
+          default: classroom
+        duration_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,1})?$
+          default: '1.0'
+        is_mandatory:
+          type: boolean
+          default: false
+        self_enrol:
+          type: boolean
+          default: true
+        is_active:
+          type: boolean
+          default: true
     PatchedShiftRequest:
       type: object
       properties:
@@ -15339,6 +17822,45 @@ components:
       - period_end
       - period_start
       - public_id
+    PolicyFileUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    PolicyInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        category:
+          type: string
+          default: ''
+        requires_acknowledgement:
+          type: boolean
+          default: true
+        is_active:
+          type: boolean
+          default: true
+      required:
+      - title
+    PolicyPublishRequest:
+      type: object
+      properties:
+        summary:
+          type: string
+          minLength: 1
+        effective_from:
+          type: string
+          format: date
+        file:
+          type: string
+          format: binary
+      required:
+      - effective_from
     PostBonusRequest:
       type: object
       properties:
@@ -15450,6 +17972,49 @@ components:
           maxLength: 300
       required:
       - changes
+    ProgramInModeEnum:
+      enum:
+      - classroom
+      - online
+      - blended
+      type: string
+      description: |-
+        * `classroom` - Classroom
+        * `online` - Online
+        * `blended` - Blended
+    ProgramInRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+          default: ''
+        category:
+          type: string
+          default: ''
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/ProgramInModeEnum'
+          default: classroom
+        duration_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,1})?$
+          default: '1.0'
+        is_mandatory:
+          type: boolean
+          default: false
+        self_enrol:
+          type: boolean
+          default: true
+        is_active:
+          type: boolean
+          default: true
+      required:
+      - title
     ProofInRequest:
       type: object
       properties:
@@ -15637,6 +18202,14 @@ components:
           format: uuid
       required:
       - employee
+    RemoveLineRequest:
+      type: object
+      properties:
+        line:
+          type: string
+          format: uuid
+      required:
+      - line
     ResignRequest:
       type: object
       properties:
@@ -15685,6 +18258,29 @@ components:
           minLength: 1
       required:
       - reason
+    ReviewInRequest:
+      type: object
+      properties:
+        goals:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        summary:
+          type: string
+          minLength: 1
+      required:
+      - goals
+    ReviewerInRequest:
+      type: object
+      properties:
+        rating:
+          type: integer
+        comments:
+          type: string
+          minLength: 1
+      required:
+      - rating
     Role:
       type: object
       properties:
@@ -16066,6 +18662,30 @@ components:
       - created_at
       - current
       - public_id
+    SessionInRequest:
+      type: object
+      properties:
+        program:
+          type: string
+          format: uuid
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        location:
+          type: string
+          minLength: 1
+        trainer:
+          type: string
+          minLength: 1
+        capacity:
+          type: integer
+      required:
+      - ends_at
+      - program
+      - starts_at
     Shift:
       type: object
       properties:
@@ -16241,6 +18861,19 @@ components:
         * `manual` - Manual
         * `import` - Import
         * `regularized` - Regularized
+    StaffCommentRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+        is_internal:
+          type: boolean
+        attachment:
+          type: string
+          format: binary
+      required:
+      - body
     State:
       type: object
       properties:
@@ -16583,6 +19216,43 @@ components:
       description: |-
         * `active` - Active
         * `suspended` - Suspended
+    TicketFile:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    TicketInRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+        subject:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        priority:
+          type: string
+          minLength: 1
+        attachment:
+          type: string
+          format: binary
+      required:
+      - category
+      - description
+      - subject
+    TicketStatusRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          minLength: 1
+      required:
+      - status
     ToSessionEnum:
       enum:
       - full
@@ -16649,6 +19319,61 @@ components:
       - employee
       - reason
       - to_branch
+    TripInModeEnum:
+      enum:
+      - air
+      - train
+      - bus
+      - car
+      - other
+      type: string
+      description: |-
+        * `air` - Air
+        * `train` - Train
+        * `bus` - Bus
+        * `car` - Car
+        * `other` - Other
+    TripInRequest:
+      type: object
+      properties:
+        purpose:
+          type: string
+          minLength: 1
+          maxLength: 300
+        from_city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        to_city:
+          type: string
+          minLength: 1
+          maxLength: 80
+        depart_on:
+          type: string
+          format: date
+        return_on:
+          type: string
+          format: date
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/TripInModeEnum'
+          default: train
+        estimated_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          default: '0.00'
+        advance_requested:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          default: '0.00'
+      required:
+      - depart_on
+      - from_city
+      - purpose
+      - return_on
+      - to_city
     UnlockMonthRequest:
       type: object
       properties:

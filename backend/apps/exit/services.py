@@ -111,7 +111,10 @@ def _approve(req: ExitRequest, last_day: dt.date) -> None:
     employee.date_of_leaving = req.approved_last_day
     employee.status = EmployeeStatus.NOTICE
     employee.save(update_fields=["date_of_leaving", "status", "updated_at"])
-    items = settings_for(req.employee.company).clearance_items or DEFAULT_CLEARANCE
+    from apps.assets.services import clearance_items as asset_items
+
+    items = list(settings_for(req.employee.company).clearance_items or DEFAULT_CLEARANCE)
+    items += asset_items(employee)  # one row per asset still with the employee
     Clearance.objects.bulk_create(
         Clearance(exit_request=req, title=i["title"], owner=i.get("owner", "hr"), order=n)
         for n, i in enumerate(items)

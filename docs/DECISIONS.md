@@ -244,3 +244,43 @@ A transfer is proposed by HR/admin (`job_history.create`) and approved by the em
 - Settlement (pure engine `apps/exit/engine`): notice shortfall recovery (resignations only, unless waived; monthly gross or basic ÷ a company divisor, 0 = calendar days), leave encashment of encashable balances (basic or gross ÷ divisor), gratuity via the compliance engine when eligible, optional year-to-date statutory bonus, approved but unpaid claims, loan outstanding, clearance recoveries, manual items, and final TDS: tax for the year on everything paid plus taxable settlement items, with gratuity and leave encashment exemptions (new system-only tax heads, unverified caps), less TDS already deducted. Notice recovery reduces net pay but not taxable salary.
 - The last month's salary is paid by the regular payroll run (pro-rated to the leaving date); a settlement can only be approved once that month is locked and clearance is complete, and approval recomputes against final data. Marking paid closes loans, marks claims paid, posts leave encashment to the ledger, closes job history, marks the employee separated, deactivates the login and issues the F&F statement, experience and (for resignations) relieving letters.
 - Not yet: asset recovery from the asset register (Phase 7 — use clearance recoveries for now); post-exit access to payslips/Form 16 for separated employees.
+
+## D-045 Assets and exit clearance — Accepted
+
+- Assets belong to a company, with a tag unique per company, a category (laptop, phone, ID card, monitor, other by default) and a status (in stock, assigned, in repair, lost, retired). An asset has at most one open assignment (database constraint).
+- Returning an asset records its condition; "damaged" moves it to in repair, "lost" marks it lost, and either can carry a recovery amount.
+- Exit link: when an exit is approved, every asset the employee holds becomes a clearance item ("Return <tag> (<name>)"). Returning the asset clears that item and copies the recovery into the clearance, so the F&F settlement picks it up through the existing clearance recoveries (D-044). An asset issued during the notice period is added to the open clearance too.
+- Employees see their own assets on Home; the asset register exports to Excel.
+
+## D-046 Policies and acknowledgement — Accepted
+
+Policies are versioned: publishing uploads a new PDF version (content-sniffed) and notifies employees. Acknowledgement is per version, records the time and IP, and is only possible on the newest version, so a new version needs a fresh acknowledgement. HR sees who has and has not acknowledged the current version.
+
+## D-047 Helpdesk SLA — Accepted
+
+- Tickets are numbered per company (HD-00001). Each category may have a default assignee; otherwise the ticket waits in the unassigned queue.
+- SLA targets (first response and resolution, by priority) default to low 48/120 h, medium 24/72 h, high 8/24 h and urgent 2/8 h, and are editable per company. They are **calendar hours**, and the clock does **not** pause while waiting on the employee. Business-hours SLAs and pausing are deferred; the due times are stored on the ticket, so changing settings does not move existing tickets.
+- The first public staff reply sets the first-response time and moves the ticket to in progress; an employee reply on a waiting or resolved ticket reopens it. Internal notes are never shown to the employee.
+- The employee closes a resolved ticket with a 1–5 satisfaction rating, or reopens it. Resolved tickets close automatically after the company's auto-close days (default 5) through a scheduled Celery task.
+
+## D-048 Training — Accepted
+
+Programmes are either open for sign-up or by nomination only. Sessions have a capacity that applies to sign-ups and nominations alike. Managers nominate within their team scope and HR nominates anyone. After the session starts, HR marks attendance (everyone not ticked becomes absent), and attendees can give a 1–5 rating with feedback. Mandatory programmes are flagged; compliance tracking for them is deferred to reports (Phase 8).
+
+## D-049 Travel and expense settlement — Accepted
+
+- A trip request goes to the reporting manager. Finance records the advance (amount, date, reference) once the trip is approved.
+- After the trip, the employee adds expense lines with bills (PDF or image, content-sniffed; dates must fall within the trip) and submits the claim, which the manager and then finance approve.
+- Per-day limits by grade ("*" for everyone else) are **soft**: going over a limit, or a missing bill (local conveyance excepted), shows a warning to the approvers but does not block the claim.
+- Settlement goes through payroll and moves no money directly. Net = approved total − advance. A positive net becomes an approved reimbursement claim (category "TRIP", created on demand) that the next payroll run pays. A negative net becomes a RECOVERY deduction in the next open payroll month. The trip is then marked settled.
+
+## D-050 Performance appraisal — Accepted
+
+- Cycle: draft → goal setting → review → calibration → closed. HR moves it one step at a time, and launching creates an appraisal for every active employee with their current manager (and that manager's manager as reviewer).
+- Appraisal stages: goals → goals submitted (manager approves or sends back) → self review → manager review → reviewer → completed. Goal weightages must add up to 100. The score is the weighted average of goal scores; the rating is the score rounded half-up and kept within the scale (default 1–5). The reviewer may change the manager's rating only with a comment. The employee does not see manager scores or comments until the appraisal is completed.
+- Calibration: with "normalise" on, completed appraisals are ranked by score and given ratings to match the target distribution, with counts split by largest remainder; ties keep their order. HR can then adjust any final rating.
+- Increments: the cycle's increment matrix maps rating → %. The new CTC is rounded to the nearest ₹100, which is a company convention, not a statute, so it is not a rule-table value. Applying revisions is only possible once the cycle is closed. It assigns the new salary from the revision date and issues an increment letter. It is idempotent: already-revised appraisals are skipped.
+
+## D-051 Birthdays and work anniversaries — Accepted
+
+The celebrations card shows birthdays and work anniversaries in the next N days (default 14) for active employees in the company. Birthdays show the day and month only, never the year or age. Employees can opt out with "show birthday" on their profile (default on). Anniversaries count completed years from the joining date.
