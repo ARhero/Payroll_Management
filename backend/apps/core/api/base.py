@@ -14,7 +14,12 @@ from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_exception_handler
 
 from apps.core import audit, context
-from apps.core.rbac import EffectivePermissions, active_assignments, effective_permissions
+from apps.core.rbac import (
+    SCOPE_RANK,
+    EffectivePermissions,
+    active_assignments,
+    effective_permissions,
+)
 
 COMPANY_HEADER = "X-Company-Id"
 
@@ -82,6 +87,12 @@ class ModulePermission(permissions.BasePermission):
         code = view.get_permission_code(request)
         if code is None:
             return True
+        min_scope = getattr(view, "min_scope", None)
+        if min_scope:
+            # Company-level data (payroll runs, settings, ...): holding the permission for
+            # one's own record is not enough (D-033).
+            best = request.perms.best_scope(code)
+            return best is not None and SCOPE_RANK[best] >= SCOPE_RANK[min_scope]
         return request.perms.has(code)
 
 
@@ -89,6 +100,7 @@ class CompanyContextMixin:
     """Resolve the active company before permission checks run."""
 
     permission_module: str | None = None
+    min_scope: str | None = None
     action_permissions: dict[str, str] = {}
     permission_classes = [permissions.IsAuthenticated, ModulePermission]
 

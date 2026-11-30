@@ -1688,6 +1688,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/loans/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_loans_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_loans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/payslips/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_payslips_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/payslips/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_payslips_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/profile/": {
         parameters: {
             query?: never;
@@ -1769,6 +1821,75 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_regularizations_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/reimbursements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_reimbursements_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_reimbursements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/reimbursements/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_reimbursements_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/reimbursements/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_reimbursements_categories_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/salary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_salary_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1871,6 +1992,653 @@ export interface paths {
         get: operations["org_chart_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/adjustments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_adjustments_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_adjustments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/adjustments/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Resolve the active company before permission checks run. */
+        delete: operations["payroll_adjustments_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/components/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_components_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["payroll_components_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/components/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_components_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["payroll_components_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["payroll_components_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["payroll_components_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_loans_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_loans_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/{public_id}/disburse/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_loans_disburse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/{public_id}/foreclose/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_loans_foreclose_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/{public_id}/prepay/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_loans_prepay_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/loans/{public_id}/skip/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_loans_skip_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/overtime/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_overtime_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_overtime_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/overtime/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_overtime_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/reimbursement-categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_reimbursement_categories_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["payroll_reimbursement_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/reimbursement-categories/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_reimbursement_categories_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["payroll_reimbursement_categories_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["payroll_reimbursement_categories_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["payroll_reimbursement_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payroll/reimbursements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR / finance list of claims in scope (decisions happen in Approvals). */
+        get: operations["payroll_reimbursements_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/reimbursements/{public_id}/bill/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR / finance list of claims in scope (decisions happen in Approvals). */
+        get: operations["payroll_reimbursements_bill_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/bank-files/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_bank_files_retrieve"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_bank_files_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/employee/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_employee_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/employees/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_employees_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/hold/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_hold_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/lock/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_lock_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/pay/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_pay_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/payslip/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_payslip_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/process/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_process_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_register_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/release/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_release_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/reverse/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_reverse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/{public_id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_runs_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/runs/formats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_runs_formats_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/salaries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_salaries_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["payroll_salaries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["payroll_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Resolve the active company before permission checks run. */
+        patch: operations["payroll_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payroll/statutory-rules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Read-only view of the rules in force (edited by the platform admin). */
+        get: operations["payroll_statutory_rules_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/structures/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_structures_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["payroll_structures_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payroll/structures/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["payroll_structures_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["payroll_structures_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["payroll_structures_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["payroll_structures_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payroll/structures/{public_id}/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["payroll_structures_preview_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2120,15 +2888,21 @@ export interface components {
         Address: {
             /** Format: uuid */
             readonly public_id: string;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["AddressKindEnum"];
             line1: string;
             line2?: string;
             city: string;
             state: string;
             pincode: string;
         };
+        /**
+         * @description * `current` - Current
+         *     * `permanent` - Permanent
+         * @enum {string}
+         */
+        AddressKindEnum: "current" | "permanent";
         AddressRequest: {
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["AddressKindEnum"];
             line1: string;
             line2?: string;
             city: string;
@@ -2143,6 +2917,34 @@ export interface components {
             leave_year: number;
             /** Format: decimal */
             days: string;
+            remarks: string;
+        };
+        Adjustment: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: date
+             * @description First day of the payroll month
+             */
+            period_start: string;
+            component: string;
+            readonly component_name: string;
+            readonly kind: string;
+            /** Format: decimal */
+            amount: string;
+            remarks?: string;
+            readonly consumed: boolean;
+        };
+        AdjustmentInRequest: {
+            /** Format: uuid */
+            employee: string;
+            month: string;
+            component: string;
+            /** Format: decimal */
+            amount: string;
             remarks: string;
         };
         ApplyRequest: {
@@ -2238,6 +3040,20 @@ export interface components {
          * @enum {string}
          */
         ApproverTypeEnum: "reporting_manager" | "skip_level_manager" | "role" | "user";
+        AssignSalaryRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: uuid */
+            structure: string;
+            /** Format: decimal */
+            annual_ctc: string;
+            /** Format: date */
+            effective_from: string;
+            /** @default revision */
+            reason: components["schemas"]["ReasonEnum"];
+            /** @default  */
+            remarks: string;
+        };
         AssignShiftRequest: {
             employees: string[];
             /** Format: uuid */
@@ -2321,6 +3137,16 @@ export interface components {
             account_holder_name?: string;
             is_primary?: boolean;
         };
+        BankFileInRequest: {
+            format: string;
+            /** Format: date */
+            payment_date: string;
+            /** @default false */
+            released_holds: boolean;
+        };
+        BillUrl: {
+            url: string;
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         Branch: {
@@ -2348,6 +3174,75 @@ export interface components {
             is_esi_covered?: boolean;
             is_active?: boolean;
         };
+        /**
+         * @description * `fixed` - Fixed monthly amount
+         *     * `percent_of_ctc` - % of monthly CTC
+         *     * `percent_of_component` - % of another component
+         *     * `formula` - Formula
+         *     * `balancing` - Balancing (rest of CTC)
+         * @enum {string}
+         */
+        CalcTypeEnum: "fixed" | "percent_of_ctc" | "percent_of_component" | "formula" | "balancing";
+        Category: {
+            /** Format: uuid */
+            readonly public_id: string;
+            code: string;
+            name: string;
+            /** Format: decimal */
+            monthly_limit?: string | null;
+            is_taxable?: boolean;
+            requires_bill?: boolean;
+            is_active?: boolean;
+        };
+        CategoryRequest: {
+            code: string;
+            name: string;
+            /** Format: decimal */
+            monthly_limit?: string | null;
+            is_taxable?: boolean;
+            requires_bill?: boolean;
+            is_active?: boolean;
+        };
+        Claim: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            category: string;
+            /** Format: date */
+            bill_date: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            approved_amount?: string | null;
+            description?: string;
+            status?: components["schemas"]["ClaimStatusEnum"];
+            readonly has_bill: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+        };
+        ClaimInRequest: {
+            category: string;
+            /** Format: date */
+            bill_date: string;
+            /** Format: decimal */
+            amount: string;
+            description: string;
+            /** Format: binary */
+            bill?: string;
+        };
+        /**
+         * @description * `pending` - Pending
+         *     * `approved` - Approved
+         *     * `rejected` - Rejected
+         *     * `cancelled` - Cancelled
+         *     * `paid` - Paid
+         * @enum {string}
+         */
+        ClaimStatusEnum: "pending" | "approved" | "rejected" | "cancelled" | "paid";
         Company: {
             /** Format: uuid */
             readonly public_id: string;
@@ -2378,6 +3273,60 @@ export interface components {
             employee_code_prefix?: string;
             is_active?: boolean;
         };
+        Component: {
+            /** Format: uuid */
+            readonly public_id: string;
+            code: string;
+            name: string;
+            kind: components["schemas"]["ComponentKindEnum"];
+            /** @description Statutory/system head; cannot be edited */
+            readonly is_system: boolean;
+            is_taxable?: boolean;
+            /** @description Label used by the tax engine */
+            tax_head?: string;
+            in_pf_wage?: boolean;
+            in_esi_wage?: boolean;
+            in_pt_wage?: boolean;
+            in_lwf_wage?: boolean;
+            in_gratuity_wage?: boolean;
+            in_bonus_wage?: boolean;
+            in_labour_code_wage?: boolean;
+            in_overtime_wage?: boolean;
+            is_prorated?: boolean;
+            rounding?: components["schemas"]["RoundingEnum"];
+            show_on_payslip?: boolean;
+            payslip_order?: number;
+            is_active?: boolean;
+        };
+        /**
+         * @description * `earning` - Earning
+         *     * `deduction` - Deduction
+         *     * `employer_contribution` - Employer
+         *     * `reimbursement` - Reimbursement
+         * @enum {string}
+         */
+        ComponentKindEnum: "earning" | "deduction" | "employer_contribution" | "reimbursement";
+        ComponentRequest: {
+            code: string;
+            name: string;
+            kind: components["schemas"]["ComponentKindEnum"];
+            is_taxable?: boolean;
+            /** @description Label used by the tax engine */
+            tax_head?: string;
+            in_pf_wage?: boolean;
+            in_esi_wage?: boolean;
+            in_pt_wage?: boolean;
+            in_lwf_wage?: boolean;
+            in_gratuity_wage?: boolean;
+            in_bonus_wage?: boolean;
+            in_labour_code_wage?: boolean;
+            in_overtime_wage?: boolean;
+            is_prorated?: boolean;
+            rounding?: components["schemas"]["RoundingEnum"];
+            show_on_payslip?: boolean;
+            payslip_order?: number;
+            is_active?: boolean;
+        };
         CostCentre: {
             /** Format: uuid */
             readonly public_id: string;
@@ -2395,6 +3344,9 @@ export interface components {
             email: string;
             /** @default true */
             send_invite: boolean;
+        };
+        CreateRunRequest: {
+            month: string;
         };
         /**
          * @description * `approve` - approve
@@ -2472,6 +3424,13 @@ export interface components {
          * @enum {string}
          */
         DirectionEnum: "in" | "out" | "unknown";
+        DisburseRequest: {
+            /** Format: date */
+            disbursed_on: string;
+            first_emi_month: string;
+            /** Format: decimal */
+            interest_rate: string;
+        };
         /**
          * @description * `pan` - Pan
          *     * `aadhaar` - Aadhaar
@@ -2762,6 +3721,11 @@ export interface components {
             status: string;
             database: string;
         };
+        HoldRequest: {
+            /** Format: uuid */
+            employee: string;
+            reason: string;
+        };
         Holiday: {
             /** Format: date */
             date: string;
@@ -2902,12 +3866,6 @@ export interface components {
          * @enum {string}
          */
         JobHistoryEventEnum: "join" | "transfer" | "promotion" | "redesignation" | "manager_change" | "confirmation" | "revision" | "correction";
-        /**
-         * @description * `current` - Current
-         *     * `permanent` - Permanent
-         * @enum {string}
-         */
-        KindEnum: "current" | "permanent";
         LeaveJobRequest: {
             job: components["schemas"]["JobEnum"];
             month?: string;
@@ -3067,6 +4025,62 @@ export interface components {
             color?: string;
             is_active?: boolean;
         };
+        Loan: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            loan_type?: components["schemas"]["LoanTypeEnum"];
+            /** Format: decimal */
+            principal: string;
+            /**
+             * Format: decimal
+             * @description Annual %, reducing balance
+             */
+            interest_rate?: string;
+            tenure_months: number;
+            /** Format: decimal */
+            emi_amount?: string;
+            /** Format: date */
+            first_emi_month?: string | null;
+            purpose?: string;
+            status?: components["schemas"]["LoanStatusEnum"];
+            /** Format: date */
+            disbursed_on?: string | null;
+            /** Format: decimal */
+            outstanding_principal?: string;
+            /** Format: date */
+            closed_on?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly schedule: {
+                [key: string]: unknown;
+            }[];
+        };
+        LoanInRequest: {
+            loan_type: components["schemas"]["LoanTypeEnum"];
+            /** Format: decimal */
+            principal: string;
+            tenure_months: number;
+            purpose: string;
+        };
+        /**
+         * @description * `pending` - Pending
+         *     * `approved` - Approved
+         *     * `rejected` - Rejected
+         *     * `cancelled` - Cancelled
+         *     * `disbursed` - Disbursed
+         *     * `closed` - Closed
+         * @enum {string}
+         */
+        LoanStatusEnum: "pending" | "approved" | "rejected" | "cancelled" | "disbursed" | "closed";
+        /**
+         * @description * `loan` - Loan
+         *     * `salary_advance` - Salary advance
+         * @enum {string}
+         */
+        LoanTypeEnum: "loan" | "salary_advance";
         LockMonthRequest: {
             month: string;
             /** @default false */
@@ -3097,6 +4111,17 @@ export interface components {
          * @enum {string}
          */
         ManualDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "auto";
+        MyPayslipUrl: {
+            url: string;
+        };
+        /**
+         * @description * `nearest_rupee` - nearest_rupee
+         *     * `up_rupee` - up_rupee
+         *     * `down_rupee` - down_rupee
+         *     * `paise` - paise
+         * @enum {string}
+         */
+        NetPayRoundingEnum: "nearest_rupee" | "up_rupee" | "down_rupee" | "paise";
         Notification: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3120,6 +4145,49 @@ export interface components {
             department: string;
             branch: string;
             direct_reports: number;
+        };
+        Overtime: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            /** Format: date */
+            period_start: string;
+            /** Format: decimal */
+            hours: string;
+            remarks?: string;
+            status?: components["schemas"]["OvertimeStatusEnum"];
+            readonly paid: boolean;
+        };
+        OvertimeInRequest: {
+            /** Format: uuid */
+            employee: string;
+            month: string;
+            /** Format: decimal */
+            hours: string;
+            remarks: string;
+        };
+        /**
+         * @description * `approved` - Approved
+         *     * `cancelled` - Cancelled
+         * @enum {string}
+         */
+        OvertimeStatusEnum: "approved" | "cancelled";
+        PaginatedAdjustmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Adjustment"][];
         };
         PaginatedApprovalRequestList: {
             /** @example 123 */
@@ -3180,6 +4248,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Branch"][];
+        };
+        PaginatedCategoryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Category"][];
+        };
+        PaginatedClaimList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Claim"][];
         };
         PaginatedCompanyList: {
             /** @example 123 */
@@ -3331,6 +4429,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["LeaveRequest"][];
         };
+        PaginatedLoanList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Loan"][];
+        };
         PaginatedNotificationList: {
             /** @example 123 */
             count: number;
@@ -3345,6 +4458,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Notification"][];
+        };
+        PaginatedOvertimeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Overtime"][];
         };
         PaginatedPeriodList: {
             /** @example 123 */
@@ -3421,6 +4549,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Role"][];
         };
+        PaginatedRunEmployeeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["RunEmployee"][];
+        };
+        PaginatedRunList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Run"][];
+        };
         PaginatedShiftAssignmentList: {
             /** @example 123 */
             count: number;
@@ -3495,7 +4653,7 @@ export interface components {
             email: string;
         };
         PatchedAddressRequest: {
-            kind?: components["schemas"]["KindEnum"];
+            kind?: components["schemas"]["AddressKindEnum"];
             line1?: string;
             line2?: string;
             city?: string;
@@ -3528,6 +4686,15 @@ export interface components {
             is_esi_covered?: boolean;
             is_active?: boolean;
         };
+        PatchedCategoryRequest: {
+            code?: string;
+            name?: string;
+            /** Format: decimal */
+            monthly_limit?: string | null;
+            is_taxable?: boolean;
+            requires_bill?: boolean;
+            is_active?: boolean;
+        };
         PatchedCompanyRequest: {
             legal_name?: string;
             short_name?: string;
@@ -3540,6 +4707,27 @@ export interface components {
             registered_address?: unknown;
             state?: string | null;
             employee_code_prefix?: string;
+            is_active?: boolean;
+        };
+        PatchedComponentRequest: {
+            code?: string;
+            name?: string;
+            kind?: components["schemas"]["ComponentKindEnum"];
+            is_taxable?: boolean;
+            /** @description Label used by the tax engine */
+            tax_head?: string;
+            in_pf_wage?: boolean;
+            in_esi_wage?: boolean;
+            in_pt_wage?: boolean;
+            in_lwf_wage?: boolean;
+            in_gratuity_wage?: boolean;
+            in_bonus_wage?: boolean;
+            in_labour_code_wage?: boolean;
+            in_overtime_wage?: boolean;
+            is_prorated?: boolean;
+            rounding?: components["schemas"]["RoundingEnum"];
+            show_on_payslip?: boolean;
+            payslip_order?: number;
             is_active?: boolean;
         };
         PatchedCostCentreRequest: {
@@ -3707,6 +4895,31 @@ export interface components {
             color?: string;
             is_active?: boolean;
         };
+        PatchedSettingsRequest: {
+            debit_account_number?: string;
+            bank_file_format?: string | null;
+            pf_enabled?: boolean;
+            pf_employee_on_actual?: boolean;
+            pf_employer_on_actual?: boolean;
+            pf_include_admin_charges?: boolean;
+            /** @description PF wages follow the Labour Codes' 50% wage test. */
+            apply_labour_code_wage?: boolean;
+            esi_enabled?: boolean;
+            pt_enabled?: boolean;
+            lwf_enabled?: boolean;
+            proration?: components["schemas"]["ProrationEnum"];
+            fixed_divisor_days?: number;
+            net_pay_rounding?: components["schemas"]["NetPayRoundingEnum"];
+            overtime_from_attendance?: boolean;
+            /** Format: decimal */
+            overtime_multiplier?: string;
+            overtime_divisor_days?: number;
+            /** Format: decimal */
+            overtime_hours_per_day?: string;
+            debit_ifsc?: string;
+            payslip_note?: string;
+            email_payslips?: boolean;
+        };
         PatchedShiftRequest: {
             code?: string;
             name?: string;
@@ -3729,6 +4942,12 @@ export interface components {
             is_default?: boolean;
             is_active?: boolean;
         };
+        PatchedStructureRequest: {
+            name?: string;
+            description?: string;
+            is_active?: boolean;
+            components?: components["schemas"]["StructureLineRequest"][];
+        };
         PatchedTenantRequest: {
             name?: string;
             status?: components["schemas"]["TenantStatusEnum"];
@@ -3741,6 +4960,14 @@ export interface components {
             name?: string;
             rules?: unknown;
             is_default?: boolean;
+        };
+        PayRunRequest: {
+            /** Format: date */
+            paid_on: string;
+            reference: string;
+        };
+        PayslipUrl: {
+            url: string;
         };
         Period: {
             /** Format: uuid */
@@ -3755,6 +4982,20 @@ export interface components {
             locked_at?: string | null;
             locked_by?: string;
             consumed_by_payroll?: boolean;
+        };
+        PrepayRequest: {
+            /** Format: decimal */
+            amount: string;
+            /** Format: date */
+            paid_on: string;
+        };
+        PreviewRequest: {
+            /** Format: decimal */
+            annual_ctc: string;
+            /** Format: uuid */
+            employee?: string;
+            /** Format: date */
+            effective_from?: string;
         };
         ProcessMonthRequest: {
             month: string;
@@ -3773,6 +5014,20 @@ export interface components {
             changes: unknown;
             reason?: string;
         };
+        /**
+         * @description * `calendar` - Calendar days of the month
+         *     * `fixed` - Fixed divisor (e.g. 30)
+         * @enum {string}
+         */
+        ProrationEnum: "calendar" | "fixed";
+        /**
+         * @description * `join` - join
+         *     * `revision` - revision
+         *     * `promotion` - promotion
+         *     * `correction` - correction
+         * @enum {string}
+         */
+        ReasonEnum: "join" | "revision" | "promotion" | "correction";
         Regularization: {
             /** Format: uuid */
             readonly public_id: string;
@@ -3797,6 +5052,13 @@ export interface components {
             in_time: string;
             /** Format: time */
             out_time: string;
+            reason: string;
+        };
+        ReleaseRequest: {
+            /** Format: uuid */
+            employee: string;
+        };
+        ReverseRunRequest: {
             reason: string;
         };
         Role: {
@@ -3839,6 +5101,127 @@ export interface components {
             valid_to?: string | null;
         };
         /**
+         * @description * `nearest_rupee` - nearest_rupee
+         *     * `up_rupee` - up_rupee
+         *     * `down_rupee` - down_rupee
+         *     * `paise` - paise
+         * @enum {string}
+         */
+        RoundingEnum: "nearest_rupee" | "up_rupee" | "down_rupee" | "paise";
+        Run: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly month: string;
+            /** Format: date */
+            period_start: string;
+            /** Format: date */
+            period_end: string;
+            run_type?: components["schemas"]["RunTypeEnum"];
+            status?: components["schemas"]["RunStatusEnum"];
+            /** Format: uuid */
+            reverses?: string;
+            total_employees?: number;
+            processed_employees?: number;
+            /** Format: decimal */
+            total_gross?: string;
+            /** Format: decimal */
+            total_deductions?: string;
+            /** Format: decimal */
+            total_employer?: string;
+            /** Format: decimal */
+            total_net?: string;
+            error?: string;
+            /** @description Employees left out, with reasons */
+            skipped?: unknown;
+            /** Format: date-time */
+            processed_at?: string | null;
+            /** Format: date-time */
+            reviewed_at?: string | null;
+            reviewed_by?: string;
+            /** Format: date-time */
+            locked_at?: string | null;
+            locked_by?: string;
+            /** Format: date */
+            paid_on?: string | null;
+            payment_reference?: string;
+            notes?: string;
+        };
+        RunEmployee: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            days_in_period: number;
+            /** Format: decimal */
+            paid_days: string;
+            /** Format: decimal */
+            lop_days: string;
+            /** Format: decimal */
+            gross_earnings?: string;
+            /** Format: decimal */
+            total_deductions?: string;
+            /** Format: decimal */
+            employer_contributions?: string;
+            /** Format: decimal */
+            net_pay?: string;
+            is_on_hold?: boolean;
+            hold_released?: boolean;
+            status?: components["schemas"]["RunEmployeeStatusEnum"];
+            messages?: unknown;
+            readonly previous_net: string | null;
+            readonly has_payslip: boolean;
+        };
+        /**
+         * @description * `ok` - Ok
+         *     * `warning` - Warning
+         *     * `error` - Error
+         * @enum {string}
+         */
+        RunEmployeeStatusEnum: "ok" | "warning" | "error";
+        /**
+         * @description * `draft` - Draft
+         *     * `processing` - Processing
+         *     * `processed` - Processed
+         *     * `reviewed` - Reviewed
+         *     * `locked` - Locked
+         *     * `paid` - Paid
+         *     * `reversed` - Reversed
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        RunStatusEnum: "draft" | "processing" | "processed" | "reviewed" | "locked" | "paid" | "reversed" | "failed";
+        /**
+         * @description * `regular` - Regular
+         *     * `reversal` - Reversal
+         * @enum {string}
+         */
+        RunTypeEnum: "regular" | "reversal";
+        Salary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            structure: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            /** Format: decimal */
+            annual_ctc: string;
+            /** Format: decimal */
+            monthly_gross?: string;
+            reason?: string;
+            remarks?: string;
+            warnings?: unknown;
+            readonly lines: {
+                [key: string]: unknown;
+            }[];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
          * @description * `company` - Company
          *     * `branch` - Branch
          *     * `department` - Department
@@ -3857,6 +5240,31 @@ export interface components {
             /** Format: date-time */
             last_seen_at?: string;
             readonly current: boolean;
+        };
+        Settings: {
+            readonly debit_account_masked: string | null;
+            bank_file_format?: string | null;
+            pf_enabled?: boolean;
+            pf_employee_on_actual?: boolean;
+            pf_employer_on_actual?: boolean;
+            pf_include_admin_charges?: boolean;
+            /** @description PF wages follow the Labour Codes' 50% wage test. */
+            apply_labour_code_wage?: boolean;
+            esi_enabled?: boolean;
+            pt_enabled?: boolean;
+            lwf_enabled?: boolean;
+            proration?: components["schemas"]["ProrationEnum"];
+            fixed_divisor_days?: number;
+            net_pay_rounding?: components["schemas"]["NetPayRoundingEnum"];
+            overtime_from_attendance?: boolean;
+            /** Format: decimal */
+            overtime_multiplier?: string;
+            overtime_divisor_days?: number;
+            /** Format: decimal */
+            overtime_hours_per_day?: string;
+            debit_ifsc?: string;
+            payslip_note?: string;
+            email_payslips?: boolean;
         };
         Shift: {
             /** Format: uuid */
@@ -3918,6 +5326,9 @@ export interface components {
             is_default?: boolean;
             is_active?: boolean;
         };
+        SkipEmiRequest: {
+            emi: number;
+        };
         /**
          * @description * `computed` - Computed
          *     * `manual` - Manual
@@ -3948,6 +5359,48 @@ export interface components {
          * @enum {string}
          */
         StatusB39Enum: "pending" | "approved" | "rejected" | "cancelled";
+        Structure: {
+            /** Format: uuid */
+            readonly public_id: string;
+            name: string;
+            description?: string;
+            is_active?: boolean;
+            readonly lines: {
+                [key: string]: unknown;
+            }[];
+        };
+        StructureLine: {
+            /** @description Component code */
+            component: string;
+            calc_type: components["schemas"]["CalcTypeEnum"];
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            value: string;
+            base_component?: string | null;
+            /** @default  */
+            formula: string;
+        };
+        StructureLineRequest: {
+            /** @description Component code */
+            component: string;
+            calc_type: components["schemas"]["CalcTypeEnum"];
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            value: string;
+            base_component?: string | null;
+            /** @default  */
+            formula: string;
+        };
+        StructureRequest: {
+            name: string;
+            description?: string;
+            is_active?: boolean;
+            components: components["schemas"]["StructureLineRequest"][];
+        };
         Summary: {
             readonly employee: {
                 [key: string]: unknown;
@@ -8211,6 +9664,97 @@ export interface operations {
             };
         };
     };
+    me_loans_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLoanList"];
+                };
+            };
+        };
+    };
+    me_loans_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoanInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LoanInRequest"];
+                "multipart/form-data": components["schemas"]["LoanInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    me_payslips_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_payslips_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyPayslipUrl"];
+                };
+            };
+        };
+    };
     me_profile_retrieve: {
         parameters: {
             query?: never;
@@ -8372,6 +9916,121 @@ export interface operations {
             };
         };
     };
+    me_reimbursements_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedClaimList"];
+                };
+            };
+        };
+    };
+    me_reimbursements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ClaimInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClaimInRequest"];
+                "application/json": components["schemas"]["ClaimInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Claim"];
+                };
+            };
+        };
+    };
+    me_reimbursements_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Claim"];
+                };
+            };
+        };
+    };
+    me_reimbursements_categories_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCategoryList"];
+                };
+            };
+        };
+    };
+    me_salary_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     notifications_list: {
         parameters: {
             query?: {
@@ -8489,6 +10148,1305 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OrgChartNode"][];
+                };
+            };
+        };
+    };
+    payroll_adjustments_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAdjustmentList"];
+                };
+            };
+        };
+    };
+    payroll_adjustments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AdjustmentInRequest"];
+                "multipart/form-data": components["schemas"]["AdjustmentInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Adjustment"];
+                };
+            };
+        };
+    };
+    payroll_adjustments_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    payroll_components_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Component"][];
+                };
+            };
+        };
+    };
+    payroll_components_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComponentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ComponentRequest"];
+                "multipart/form-data": components["schemas"]["ComponentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Component"];
+                };
+            };
+        };
+    };
+    payroll_components_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Component"];
+                };
+            };
+        };
+    };
+    payroll_components_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComponentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ComponentRequest"];
+                "multipart/form-data": components["schemas"]["ComponentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Component"];
+                };
+            };
+        };
+    };
+    payroll_components_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    payroll_components_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedComponentRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedComponentRequest"];
+                "multipart/form-data": components["schemas"]["PatchedComponentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Component"];
+                };
+            };
+        };
+    };
+    payroll_loans_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLoanList"];
+                };
+            };
+        };
+    };
+    payroll_loans_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    payroll_loans_disburse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisburseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DisburseRequest"];
+                "multipart/form-data": components["schemas"]["DisburseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    payroll_loans_foreclose_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    payroll_loans_prepay_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrepayRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PrepayRequest"];
+                "multipart/form-data": components["schemas"]["PrepayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    payroll_loans_skip_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SkipEmiRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SkipEmiRequest"];
+                "multipart/form-data": components["schemas"]["SkipEmiRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Loan"];
+                };
+            };
+        };
+    };
+    payroll_overtime_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedOvertimeList"];
+                };
+            };
+        };
+    };
+    payroll_overtime_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OvertimeInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OvertimeInRequest"];
+                "multipart/form-data": components["schemas"]["OvertimeInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overtime"];
+                };
+            };
+        };
+    };
+    payroll_overtime_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overtime"];
+                };
+            };
+        };
+    };
+    payroll_reimbursement_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"][];
+                };
+            };
+        };
+    };
+    payroll_reimbursement_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CategoryRequest"];
+                "multipart/form-data": components["schemas"]["CategoryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    payroll_reimbursement_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    payroll_reimbursement_categories_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CategoryRequest"];
+                "multipart/form-data": components["schemas"]["CategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    payroll_reimbursement_categories_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    payroll_reimbursement_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCategoryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCategoryRequest"];
+                "multipart/form-data": components["schemas"]["PatchedCategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    payroll_reimbursements_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedClaimList"];
+                };
+            };
+        };
+    };
+    payroll_reimbursements_bill_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillUrl"];
+                };
+            };
+        };
+    };
+    payroll_runs_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRunList"];
+                };
+            };
+        };
+    };
+    payroll_runs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRunRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CreateRunRequest"];
+                "multipart/form-data": components["schemas"]["CreateRunRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_bank_files_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    payroll_runs_bank_files_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankFileInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BankFileInRequest"];
+                "multipart/form-data": components["schemas"]["BankFileInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    payroll_runs_employee_retrieve: {
+        parameters: {
+            query: {
+                employee: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    payroll_runs_employees_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                q?: string;
+                status?: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRunEmployeeList"];
+                };
+            };
+        };
+    };
+    payroll_runs_hold_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HoldRequest"];
+                "multipart/form-data": components["schemas"]["HoldRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEmployee"];
+                };
+            };
+        };
+    };
+    payroll_runs_lock_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_pay_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayRunRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PayRunRequest"];
+                "multipart/form-data": components["schemas"]["PayRunRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_payslip_retrieve: {
+        parameters: {
+            query: {
+                employee: string;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayslipUrl"];
+                };
+            };
+        };
+    };
+    payroll_runs_process_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_register_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+        };
+    };
+    payroll_runs_release_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReleaseRequest"];
+                "multipart/form-data": components["schemas"]["ReleaseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEmployee"];
+                };
+            };
+        };
+    };
+    payroll_runs_reverse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseRunRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReverseRunRequest"];
+                "multipart/form-data": components["schemas"]["ReverseRunRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+        };
+    };
+    payroll_runs_formats_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    payroll_salaries_list: {
+        parameters: {
+            query: {
+                employee: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Salary"][];
+                };
+            };
+        };
+    };
+    payroll_salaries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignSalaryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssignSalaryRequest"];
+                "multipart/form-data": components["schemas"]["AssignSalaryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Salary"];
+                };
+            };
+        };
+    };
+    payroll_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settings"];
+                };
+            };
+        };
+    };
+    payroll_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSettingsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSettingsRequest"];
+                "multipart/form-data": components["schemas"]["PatchedSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Settings"];
+                };
+            };
+        };
+    };
+    payroll_statutory_rules_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    payroll_structures_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Structure"][];
+                };
+            };
+        };
+    };
+    payroll_structures_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StructureRequest"];
+                "multipart/form-data": components["schemas"]["StructureRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Structure"];
+                };
+            };
+        };
+    };
+    payroll_structures_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Structure"];
+                };
+            };
+        };
+    };
+    payroll_structures_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StructureRequest"];
+                "multipart/form-data": components["schemas"]["StructureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Structure"];
+                };
+            };
+        };
+    };
+    payroll_structures_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    payroll_structures_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStructureRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedStructureRequest"];
+                "multipart/form-data": components["schemas"]["PatchedStructureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Structure"];
+                };
+            };
+        };
+    };
+    payroll_structures_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PreviewRequest"];
+                "multipart/form-data": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };

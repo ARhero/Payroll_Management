@@ -1,0 +1,79 @@
+{% load humanize %}<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Payslip {{ period|date:"F Y" }} – {{ employee.name }}</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; color: #0f172a; }
+  h1 { font-size: 16px; margin: 0; }
+  .muted { color: #475569; }
+  .head { display: flex; justify-content: space-between; border-bottom: 2px solid #4f46e5; padding-bottom: 8px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  .info td { padding: 2px 4px; }
+  .info td.k { color: #475569; width: 18%; }
+  .grid { display: flex; gap: 12px; margin-top: 12px; }
+  .grid > div { flex: 1; }
+  .lines th, .lines td { border-bottom: 1px solid #e2e8f0; padding: 4px; text-align: left; }
+  .lines th { background: #f1f5f9; font-size: 10px; }
+  .lines td.n, .lines th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .total td { font-weight: bold; border-top: 1px solid #94a3b8; }
+  .net { margin-top: 14px; padding: 10px; background: #eef2ff; border-radius: 4px; }
+  .net strong { font-size: 15px; }
+  .foot { margin-top: 18px; font-size: 9px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="head">
+  <div>
+    <h1>{{ company.legal_name }}</h1>
+    <div class="muted">Payslip for {{ period|date:"F Y" }}</div>
+  </div>
+  <div class="muted" style="text-align:right">
+    {% if company.pf_establishment_code %}PF code: {{ company.pf_establishment_code }}<br>{% endif %}
+    {% if company.esi_employer_code %}ESI code: {{ company.esi_employer_code }}{% endif %}
+  </div>
+</div>
+<table class="info">
+  <tr><td class="k">Employee</td><td>{{ employee.name }} ({{ employee.code }})</td>
+      <td class="k">Designation</td><td>{{ employee.designation }}</td></tr>
+  <tr><td class="k">Department</td><td>{{ employee.department }}</td>
+      <td class="k">Location</td><td>{{ employee.branch }}</td></tr>
+  <tr><td class="k">Paid days</td><td>{{ pe.paid_days|floatformat:"-2" }} of {{ pe.days_in_period }}</td>
+      <td class="k">LOP days</td><td>{{ pe.lop_days|floatformat:"-2" }}</td></tr>
+  <tr><td class="k">Bank</td><td>{% if bank %}{{ bank.masked }} · {{ bank.ifsc }}{% else %}—{% endif %}</td>
+      <td class="k">Joined</td><td>{{ employee.date_of_joining }}</td></tr>
+</table>
+<div class="grid">
+  <div>
+    <table class="lines">
+      <tr><th>Earnings</th><th class="n">Amount (₹)</th><th class="n">YTD (₹)</th></tr>
+      {% for r in earnings %}<tr><td>{{ r.name }}</td><td class="n">{{ r.amount|floatformat:2|intcomma }}</td><td class="n">{% if not r.arrear %}{{ r.ytd|floatformat:2|intcomma }}{% endif %}</td></tr>{% endfor %}
+      <tr class="total"><td>Gross earnings</td><td class="n">{{ pe.gross_earnings|floatformat:2|intcomma }}</td><td></td></tr>
+    </table>
+  </div>
+  <div>
+    <table class="lines">
+      <tr><th>Deductions</th><th class="n">Amount (₹)</th><th class="n">YTD (₹)</th></tr>
+      {% for r in deductions %}<tr><td>{{ r.name }}</td><td class="n">{{ r.amount|floatformat:2|intcomma }}</td><td class="n">{% if not r.arrear %}{{ r.ytd|floatformat:2|intcomma }}{% endif %}</td></tr>{% endfor %}
+      <tr class="total"><td>Total deductions</td><td class="n">{{ pe.total_deductions|floatformat:2|intcomma }}</td><td></td></tr>
+    </table>
+  </div>
+</div>
+<div class="net">
+  Net pay: <strong>₹{{ pe.net_pay|floatformat:2|intcomma }}</strong>{% if rounding %} <span class="muted">(includes rounding of ₹{{ rounding|floatformat:2 }})</span>{% endif %}<br>
+  <span class="muted">{{ net_words }}</span>
+</div>
+{% if employer %}
+<table class="lines" style="margin-top:12px">
+  <tr><th>Employer contributions (not part of take-home)</th><th class="n">Amount (₹)</th></tr>
+  {% for r in employer %}<tr><td>{{ r.name }}</td><td class="n">{{ r.amount|floatformat:2|intcomma }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if messages %}<p class="muted">{% for m in messages %}{{ m }}<br>{% endfor %}</p>{% endif %}
+<div class="foot">
+  {% if note %}{{ note }}<br>{% endif %}
+  Computer-generated payslip; no signature required. Generated {{ generated|date:"d-m-Y H:i" }}.
+</div>
+</body>
+</html>

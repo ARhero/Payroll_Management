@@ -683,6 +683,7 @@ class SummarySerializer(serializers.ModelSerializer):
 class PeriodViewSet(CompanyContextMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
     serializer_class = PeriodSerializer
     permission_module = "attendance"
+    min_scope = "company"
     lookup_field = "public_id"
     action_permissions = {"lock": "lock", "unlock": "lock", "summaries": "view", "status": "view"}
 

@@ -152,7 +152,7 @@ SYSTEM_ROLES: list[SystemRole] = [
         "finance",
         "Finance / Accounts",
         "company",
-        _pick("payroll", "view", "export")
+        _pick("payroll", "view", "export", "approve")
         + _pick("reimbursement", "view", "approve", "export")
         + _pick("loan", "view", "approve", "export")
         + _pick("compliance", "view", "export")

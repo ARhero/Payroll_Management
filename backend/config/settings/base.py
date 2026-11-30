@@ -23,6 +23,7 @@ DJANGO_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.postgres",
+    "django.contrib.humanize",
 ]
 THIRD_PARTY_APPS = [
     "rest_framework",
@@ -232,6 +233,8 @@ FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
 TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
 OTP_TOTP_ISSUER = "Payrolls"
 ATTENDANCE_REGULARIZATION_DAYS = env.int("ATTENDANCE_REGULARIZATION_DAYS", default=30)
+# "weasyprint" (Docker/production) or "html" where Pango/GTK is missing (D-032)
+PDF_BACKEND = env("PDF_BACKEND", default="weasyprint")
 
 # --------------------------------------------------------------------------- PII encryption
 # Comma-separated Fernet keys; the first encrypts, all decrypt (rotation). See DECISIONS D-005.

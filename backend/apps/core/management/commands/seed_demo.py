@@ -187,6 +187,18 @@ class Command(BaseCommand):
                 stats = demo.seed_company(company, self.rng, start)
             if stats:
                 self.stdout.write(f"  {company}: attendance from {start:%d-%m-%Y}, {stats}")
+        self._seed_phase3()
+
+    def _seed_phase3(self) -> None:
+        """Salaries, loans, claims and payroll runs for the locked months (Phase 3)."""
+        from apps.org.models import Company
+        from apps.payroll import demo
+
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                stats = demo.seed_company(company, self.rng)
+            if stats:
+                self.stdout.write(f"  {company}: payroll {stats}")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

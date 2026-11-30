@@ -4698,6 +4698,98 @@ paths:
               schema:
                 $ref: '#/components/schemas/LeaveRequest'
           description: ''
+  /api/v1/me/loans/:
+    get:
+      operationId: me_loans_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLoanList'
+          description: ''
+    post:
+      operationId: me_loans_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoanInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoanInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/me/payslips/:
+    get:
+      operationId: me_payslips_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/payslips/{public_id}/:
+    get:
+      operationId: me_payslips_retrieve_2
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyPayslipUrl'
+          description: ''
   /api/v1/me/profile/:
     get:
       operationId: me_profile_retrieve
@@ -4864,6 +4956,125 @@ paths:
               schema:
                 $ref: '#/components/schemas/Regularization'
           description: ''
+  /api/v1/me/reimbursements/:
+    get:
+      operationId: me_reimbursements_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClaimList'
+          description: ''
+    post:
+      operationId: me_reimbursements_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ClaimInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ClaimInRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Claim'
+          description: ''
+  /api/v1/me/reimbursements/{public_id}/cancel/:
+    post:
+      operationId: me_reimbursements_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Claim'
+          description: ''
+  /api/v1/me/reimbursements/categories/:
+    get:
+      operationId: me_reimbursements_categories_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+  /api/v1/me/salary/:
+    get:
+      operationId: me_salary_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/notifications/:
     get:
       operationId: notifications_list
@@ -4973,6 +5184,1445 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/OrgChartNode'
+          description: ''
+  /api/v1/payroll/adjustments/:
+    get:
+      operationId: payroll_adjustments_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdjustmentList'
+          description: ''
+    post:
+      operationId: payroll_adjustments_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdjustmentInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdjustmentInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdjustmentInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adjustment'
+          description: ''
+  /api/v1/payroll/adjustments/{public_id}/:
+    delete:
+      operationId: payroll_adjustments_destroy
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payroll/components/:
+    get:
+      operationId: payroll_components_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Component'
+          description: ''
+    post:
+      operationId: payroll_components_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Component'
+          description: ''
+  /api/v1/payroll/components/{public_id}/:
+    get:
+      operationId: payroll_components_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Component'
+          description: ''
+    put:
+      operationId: payroll_components_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComponentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Component'
+          description: ''
+    patch:
+      operationId: payroll_components_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedComponentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedComponentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedComponentRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Component'
+          description: ''
+    delete:
+      operationId: payroll_components_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payroll/loans/:
+    get:
+      operationId: payroll_loans_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLoanList'
+          description: ''
+  /api/v1/payroll/loans/{public_id}/:
+    get:
+      operationId: payroll_loans_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/payroll/loans/{public_id}/disburse/:
+    post:
+      operationId: payroll_loans_disburse_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisburseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DisburseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DisburseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/payroll/loans/{public_id}/foreclose/:
+    post:
+      operationId: payroll_loans_foreclose_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/payroll/loans/{public_id}/prepay/:
+    post:
+      operationId: payroll_loans_prepay_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepayRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PrepayRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PrepayRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/payroll/loans/{public_id}/skip/:
+    post:
+      operationId: payroll_loans_skip_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkipEmiRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SkipEmiRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SkipEmiRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Loan'
+          description: ''
+  /api/v1/payroll/overtime/:
+    get:
+      operationId: payroll_overtime_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOvertimeList'
+          description: ''
+    post:
+      operationId: payroll_overtime_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OvertimeInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OvertimeInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OvertimeInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overtime'
+          description: ''
+  /api/v1/payroll/overtime/{public_id}/cancel/:
+    post:
+      operationId: payroll_overtime_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overtime'
+          description: ''
+  /api/v1/payroll/reimbursement-categories/:
+    get:
+      operationId: payroll_reimbursement_categories_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+    post:
+      operationId: payroll_reimbursement_categories_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/payroll/reimbursement-categories/{public_id}/:
+    get:
+      operationId: payroll_reimbursement_categories_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    put:
+      operationId: payroll_reimbursement_categories_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    patch:
+      operationId: payroll_reimbursement_categories_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    delete:
+      operationId: payroll_reimbursement_categories_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payroll/reimbursements/:
+    get:
+      operationId: payroll_reimbursements_list
+      description: HR / finance list of claims in scope (decisions happen in Approvals).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedClaimList'
+          description: ''
+  /api/v1/payroll/reimbursements/{public_id}/bill/:
+    get:
+      operationId: payroll_reimbursements_bill_retrieve
+      description: HR / finance list of claims in scope (decisions happen in Approvals).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillUrl'
+          description: ''
+  /api/v1/payroll/runs/:
+    get:
+      operationId: payroll_runs_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRunList'
+          description: ''
+    post:
+      operationId: payroll_runs_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRunRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateRunRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateRunRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/:
+    get:
+      operationId: payroll_runs_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/bank-files/:
+    get:
+      operationId: payroll_runs_bank_files_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: payroll_runs_bank_files_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BankFileInRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BankFileInRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BankFileInRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/payroll/runs/{public_id}/employee/:
+    get:
+      operationId: payroll_runs_employee_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/payroll/runs/{public_id}/employees/:
+    get:
+      operationId: payroll_runs_employees_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRunEmployeeList'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/hold/:
+    post:
+      operationId: payroll_runs_hold_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HoldRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HoldRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HoldRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunEmployee'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/lock/:
+    post:
+      operationId: payroll_runs_lock_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/pay/:
+    post:
+      operationId: payroll_runs_pay_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayRunRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PayRunRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PayRunRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/payslip/:
+    get:
+      operationId: payroll_runs_payslip_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayslipUrl'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/process/:
+    post:
+      operationId: payroll_runs_process_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/register/:
+    get:
+      operationId: payroll_runs_register_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/payroll/runs/{public_id}/release/:
+    post:
+      operationId: payroll_runs_release_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReleaseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReleaseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunEmployee'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/reverse/:
+    post:
+      operationId: payroll_runs_reverse_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReverseRunRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReverseRunRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReverseRunRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/review/:
+    post:
+      operationId: payroll_runs_review_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/formats/:
+    get:
+      operationId: payroll_runs_formats_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/payroll/salaries/:
+    get:
+      operationId: payroll_salaries_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Salary'
+          description: ''
+    post:
+      operationId: payroll_salaries_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignSalaryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignSalaryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignSalaryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Salary'
+          description: ''
+  /api/v1/payroll/settings/:
+    get:
+      operationId: payroll_settings_retrieve
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+          description: ''
+    patch:
+      operationId: payroll_settings_partial_update
+      description: Resolve the active company before permission checks run.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSettingsRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+          description: ''
+  /api/v1/payroll/statutory-rules/:
+    get:
+      operationId: payroll_statutory_rules_retrieve
+      description: Read-only view of the rules in force (edited by the platform admin).
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/payroll/structures/:
+    get:
+      operationId: payroll_structures_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Structure'
+          description: ''
+    post:
+      operationId: payroll_structures_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Structure'
+          description: ''
+  /api/v1/payroll/structures/{public_id}/:
+    get:
+      operationId: payroll_structures_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Structure'
+          description: ''
+    put:
+      operationId: payroll_structures_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StructureRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Structure'
+          description: ''
+    patch:
+      operationId: payroll_structures_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStructureRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStructureRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStructureRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Structure'
+          description: ''
+    delete:
+      operationId: payroll_structures_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/payroll/structures/{public_id}/preview/:
+    post:
+      operationId: payroll_structures_preview_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PreviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PreviewRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
           description: ''
   /api/v1/platform/tenants/:
     get:
@@ -5494,7 +7144,7 @@ components:
           format: uuid
           readOnly: true
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/AddressKindEnum'
         line1:
           type: string
           maxLength: 200
@@ -5516,11 +7166,19 @@ components:
       - pincode
       - public_id
       - state
+    AddressKindEnum:
+      enum:
+      - current
+      - permanent
+      type: string
+      description: |-
+        * `current` - Current
+        * `permanent` - Permanent
     AddressRequest:
       type: object
       properties:
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/AddressKindEnum'
         line1:
           type: string
           minLength: 1
@@ -5571,6 +7229,73 @@ components:
       - employee
       - leave_type
       - leave_year
+      - remarks
+    Adjustment:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        period_start:
+          type: string
+          format: date
+          description: First day of the payroll month
+        component:
+          type: string
+        component_name:
+          type: string
+          readOnly: true
+        kind:
+          type: string
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          maxLength: 300
+        consumed:
+          type: boolean
+          readOnly: true
+      required:
+      - amount
+      - component
+      - component_name
+      - consumed
+      - employee
+      - kind
+      - period_start
+      - public_id
+    AdjustmentInRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        month:
+          type: string
+          minLength: 1
+        component:
+          type: string
+          minLength: 1
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          minLength: 1
+      required:
+      - amount
+      - component
+      - employee
+      - month
       - remarks
     ApplyRequest:
       type: object
@@ -5810,6 +7535,34 @@ components:
         * `skip_level_manager` - Skip Level Manager
         * `role` - Role
         * `user` - User
+    AssignSalaryRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        structure:
+          type: string
+          format: uuid
+        annual_ctc:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        effective_from:
+          type: string
+          format: date
+        reason:
+          allOf:
+          - $ref: '#/components/schemas/ReasonEnum'
+          default: revision
+        remarks:
+          type: string
+          default: ''
+      required:
+      - annual_ctc
+      - effective_from
+      - employee
+      - structure
     AssignShiftRequest:
       type: object
       properties:
@@ -6013,6 +7766,28 @@ components:
       required:
       - account_number
       - ifsc
+    BankFileInRequest:
+      type: object
+      properties:
+        format:
+          type: string
+          minLength: 1
+        payment_date:
+          type: string
+          format: date
+        released_holds:
+          type: boolean
+          default: false
+      required:
+      - format
+      - payment_date
+    BillUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     BlankEnum:
       enum:
       - ''
@@ -6086,6 +7861,160 @@ components:
       - code
       - name
       - state
+    CalcTypeEnum:
+      enum:
+      - fixed
+      - percent_of_ctc
+      - percent_of_component
+      - formula
+      - balancing
+      type: string
+      description: |-
+        * `fixed` - Fixed monthly amount
+        * `percent_of_ctc` - % of monthly CTC
+        * `percent_of_component` - % of another component
+        * `formula` - Formula
+        * `balancing` - Balancing (rest of CTC)
+    Category:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        monthly_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_taxable:
+          type: boolean
+        requires_bill:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - public_id
+    CategoryRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        monthly_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_taxable:
+          type: boolean
+        requires_bill:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    Claim:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        category:
+          type: string
+        bill_date:
+          type: string
+          format: date
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        approved_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        description:
+          type: string
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/ClaimStatusEnum'
+        has_bill:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - amount
+      - bill_date
+      - category
+      - created_at
+      - employee
+      - has_bill
+      - public_id
+    ClaimInRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          minLength: 1
+        bill_date:
+          type: string
+          format: date
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        description:
+          type: string
+          minLength: 1
+        bill:
+          type: string
+          format: binary
+      required:
+      - amount
+      - bill_date
+      - category
+      - description
+    ClaimStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      - cancelled
+      - paid
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `cancelled` - Cancelled
+        * `paid` - Paid
     Company:
       type: object
       properties:
@@ -6173,6 +8102,128 @@ components:
           type: boolean
       required:
       - legal_name
+    Component:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/ComponentKindEnum'
+        is_system:
+          type: boolean
+          readOnly: true
+          description: Statutory/system head; cannot be edited
+        is_taxable:
+          type: boolean
+        tax_head:
+          type: string
+          description: Label used by the tax engine
+          maxLength: 40
+        in_pf_wage:
+          type: boolean
+        in_esi_wage:
+          type: boolean
+        in_pt_wage:
+          type: boolean
+        in_lwf_wage:
+          type: boolean
+        in_gratuity_wage:
+          type: boolean
+        in_bonus_wage:
+          type: boolean
+        in_labour_code_wage:
+          type: boolean
+        in_overtime_wage:
+          type: boolean
+        is_prorated:
+          type: boolean
+        rounding:
+          $ref: '#/components/schemas/RoundingEnum'
+        show_on_payslip:
+          type: boolean
+        payslip_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - code
+      - is_system
+      - kind
+      - name
+      - public_id
+    ComponentKindEnum:
+      enum:
+      - earning
+      - deduction
+      - employer_contribution
+      - reimbursement
+      type: string
+      description: |-
+        * `earning` - Earning
+        * `deduction` - Deduction
+        * `employer_contribution` - Employer
+        * `reimbursement` - Reimbursement
+    ComponentRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/ComponentKindEnum'
+        is_taxable:
+          type: boolean
+        tax_head:
+          type: string
+          description: Label used by the tax engine
+          maxLength: 40
+        in_pf_wage:
+          type: boolean
+        in_esi_wage:
+          type: boolean
+        in_pt_wage:
+          type: boolean
+        in_lwf_wage:
+          type: boolean
+        in_gratuity_wage:
+          type: boolean
+        in_bonus_wage:
+          type: boolean
+        in_labour_code_wage:
+          type: boolean
+        in_overtime_wage:
+          type: boolean
+        is_prorated:
+          type: boolean
+        rounding:
+          $ref: '#/components/schemas/RoundingEnum'
+        show_on_payslip:
+          type: boolean
+        payslip_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - code
+      - kind
+      - name
     CostCentre:
       type: object
       properties:
@@ -6220,6 +8271,14 @@ components:
           default: true
       required:
       - email
+    CreateRunRequest:
+      type: object
+      properties:
+        month:
+          type: string
+          minLength: 1
+      required:
+      - month
     DecisionEnum:
       enum:
       - approve
@@ -6396,6 +8455,23 @@ components:
         * `in` - in
         * `out` - out
         * `unknown` - unknown
+    DisburseRequest:
+      type: object
+      properties:
+        disbursed_on:
+          type: string
+          format: date
+        first_emi_month:
+          type: string
+          minLength: 1
+        interest_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+      required:
+      - disbursed_on
+      - first_emi_month
+      - interest_rate
     DocTypeEnum:
       enum:
       - pan
@@ -7149,6 +9225,18 @@ components:
       required:
       - database
       - status
+    HoldRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - employee
+      - reason
     Holiday:
       type: object
       properties:
@@ -7457,14 +9545,6 @@ components:
         * `confirmation` - Confirmation
         * `revision` - Revision
         * `correction` - Correction
-    KindEnum:
-      enum:
-      - current
-      - permanent
-      type: string
-      description: |-
-        * `current` - Current
-        * `permanent` - Permanent
     LeaveJobRequest:
       type: object
       properties:
@@ -7766,6 +9846,117 @@ components:
       required:
       - code
       - name
+    Loan:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        loan_type:
+          $ref: '#/components/schemas/LoanTypeEnum'
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        interest_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Annual %, reducing balance
+        tenure_months:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        emi_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        first_emi_month:
+          type: string
+          format: date
+          nullable: true
+        purpose:
+          type: string
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/LoanStatusEnum'
+        disbursed_on:
+          type: string
+          format: date
+          nullable: true
+        outstanding_principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        closed_on:
+          type: string
+          format: date
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        schedule:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - created_at
+      - employee
+      - principal
+      - public_id
+      - schedule
+      - tenure_months
+    LoanInRequest:
+      type: object
+      properties:
+        loan_type:
+          $ref: '#/components/schemas/LoanTypeEnum'
+        principal:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tenure_months:
+          type: integer
+        purpose:
+          type: string
+          minLength: 1
+      required:
+      - loan_type
+      - principal
+      - purpose
+      - tenure_months
+    LoanStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      - cancelled
+      - disbursed
+      - closed
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `cancelled` - Cancelled
+        * `disbursed` - Disbursed
+        * `closed` - Closed
+    LoanTypeEnum:
+      enum:
+      - loan
+      - salary_advance
+      type: string
+      description: |-
+        * `loan` - Loan
+        * `salary_advance` - Salary advance
     LockMonthRequest:
       type: object
       properties:
@@ -7827,6 +10018,25 @@ components:
         * `WO` - WO
         * `H` - H
         * `auto` - auto
+    MyPayslipUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    NetPayRoundingEnum:
+      enum:
+      - nearest_rupee
+      - up_rupee
+      - down_rupee
+      - paise
+      type: string
+      description: |-
+        * `nearest_rupee` - nearest_rupee
+        * `up_rupee` - up_rupee
+        * `down_rupee` - down_rupee
+        * `paise` - paise
     Notification:
       type: object
       properties:
@@ -7889,6 +10099,90 @@ components:
       - id
       - manager_id
       - name
+    Overtime:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        period_start:
+          type: string
+          format: date
+        hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/OvertimeStatusEnum'
+        paid:
+          type: boolean
+          readOnly: true
+      required:
+      - employee
+      - hours
+      - paid
+      - period_start
+      - public_id
+    OvertimeInRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        month:
+          type: string
+          minLength: 1
+        hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          minLength: 1
+      required:
+      - employee
+      - hours
+      - month
+      - remarks
+    OvertimeStatusEnum:
+      enum:
+      - approved
+      - cancelled
+      type: string
+      description: |-
+        * `approved` - Approved
+        * `cancelled` - Cancelled
+    PaginatedAdjustmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Adjustment'
     PaginatedApprovalRequestList:
       type: object
       required:
@@ -7981,6 +10275,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Branch'
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedClaimList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Claim'
     PaginatedCompanyList:
       type: object
       required:
@@ -8211,6 +10551,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/LeaveRequest'
+    PaginatedLoanList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Loan'
     PaginatedNotificationList:
       type: object
       required:
@@ -8234,6 +10597,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Notification'
+    PaginatedOvertimeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Overtime'
     PaginatedPeriodList:
       type: object
       required:
@@ -8349,6 +10735,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Role'
+    PaginatedRunEmployeeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RunEmployee'
+    PaginatedRunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Run'
     PaginatedShiftAssignmentList:
       type: object
       required:
@@ -8482,7 +10914,7 @@ components:
       type: object
       properties:
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/AddressKindEnum'
         line1:
           type: string
           minLength: 1
@@ -8571,6 +11003,28 @@ components:
           type: boolean
         is_active:
           type: boolean
+    PatchedCategoryRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        monthly_limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+        is_taxable:
+          type: boolean
+        requires_bill:
+          type: boolean
+        is_active:
+          type: boolean
     PatchedCompanyRequest:
       type: object
       properties:
@@ -8609,6 +11063,53 @@ components:
           type: string
           minLength: 1
           maxLength: 10
+        is_active:
+          type: boolean
+    PatchedComponentRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/ComponentKindEnum'
+        is_taxable:
+          type: boolean
+        tax_head:
+          type: string
+          description: Label used by the tax engine
+          maxLength: 40
+        in_pf_wage:
+          type: boolean
+        in_esi_wage:
+          type: boolean
+        in_pt_wage:
+          type: boolean
+        in_lwf_wage:
+          type: boolean
+        in_gratuity_wage:
+          type: boolean
+        in_bonus_wage:
+          type: boolean
+        in_labour_code_wage:
+          type: boolean
+        in_overtime_wage:
+          type: boolean
+        is_prorated:
+          type: boolean
+        rounding:
+          $ref: '#/components/schemas/RoundingEnum'
+        show_on_payslip:
+          type: boolean
+        payslip_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
         is_active:
           type: boolean
     PatchedCostCentreRequest:
@@ -8990,6 +11491,63 @@ components:
           maxLength: 7
         is_active:
           type: boolean
+    PatchedSettingsRequest:
+      type: object
+      properties:
+        debit_account_number:
+          type: string
+          writeOnly: true
+        bank_file_format:
+          type: string
+          minLength: 1
+          nullable: true
+        pf_enabled:
+          type: boolean
+        pf_employee_on_actual:
+          type: boolean
+        pf_employer_on_actual:
+          type: boolean
+        pf_include_admin_charges:
+          type: boolean
+        apply_labour_code_wage:
+          type: boolean
+          description: PF wages follow the Labour Codes' 50% wage test.
+        esi_enabled:
+          type: boolean
+        pt_enabled:
+          type: boolean
+        lwf_enabled:
+          type: boolean
+        proration:
+          $ref: '#/components/schemas/ProrationEnum'
+        fixed_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        net_pay_rounding:
+          $ref: '#/components/schemas/NetPayRoundingEnum'
+        overtime_from_attendance:
+          type: boolean
+        overtime_multiplier:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        overtime_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        overtime_hours_per_day:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        debit_ifsc:
+          type: string
+          maxLength: 11
+        payslip_note:
+          type: string
+          maxLength: 300
+        email_payslips:
+          type: boolean
     PatchedShiftRequest:
       type: object
       properties:
@@ -9045,6 +11603,23 @@ components:
           type: boolean
         is_active:
           type: boolean
+    PatchedStructureRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        is_active:
+          type: boolean
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureLineRequest'
+          writeOnly: true
     PatchedTenantRequest:
       type: object
       properties:
@@ -9077,6 +11652,25 @@ components:
         rules: {}
         is_default:
           type: boolean
+    PayRunRequest:
+      type: object
+      properties:
+        paid_on:
+          type: string
+          format: date
+        reference:
+          type: string
+          minLength: 1
+      required:
+      - paid_on
+      - reference
+    PayslipUrl:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
     Period:
       type: object
       properties:
@@ -9108,6 +11702,34 @@ components:
       - period_end
       - period_start
       - public_id
+    PrepayRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        paid_on:
+          type: string
+          format: date
+      required:
+      - amount
+      - paid_on
+    PreviewRequest:
+      type: object
+      properties:
+        annual_ctc:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        employee:
+          type: string
+          format: uuid
+        effective_from:
+          type: string
+          format: date
+      required:
+      - annual_ctc
     ProcessMonthRequest:
       type: object
       properties:
@@ -9152,6 +11774,26 @@ components:
           maxLength: 300
       required:
       - changes
+    ProrationEnum:
+      enum:
+      - calendar
+      - fixed
+      type: string
+      description: |-
+        * `calendar` - Calendar days of the month
+        * `fixed` - Fixed divisor (e.g. 30)
+    ReasonEnum:
+      enum:
+      - join
+      - revision
+      - promotion
+      - correction
+      type: string
+      description: |-
+        * `join` - join
+        * `revision` - revision
+        * `promotion` - promotion
+        * `correction` - correction
     Regularization:
       type: object
       properties:
@@ -9211,6 +11853,22 @@ components:
       - out_time
       - reason
       - work_date
+    ReleaseRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+      required:
+      - employee
+    ReverseRunRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - reason
     Role:
       type: object
       properties:
@@ -9305,6 +11963,252 @@ components:
       required:
       - role
       - user
+    RoundingEnum:
+      enum:
+      - nearest_rupee
+      - up_rupee
+      - down_rupee
+      - paise
+      type: string
+      description: |-
+        * `nearest_rupee` - nearest_rupee
+        * `up_rupee` - up_rupee
+        * `down_rupee` - down_rupee
+        * `paise` - paise
+    Run:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        month:
+          type: string
+          readOnly: true
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        run_type:
+          $ref: '#/components/schemas/RunTypeEnum'
+        status:
+          $ref: '#/components/schemas/RunStatusEnum'
+        reverses:
+          type: string
+          format: uuid
+        total_employees:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        processed_employees:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        total_gross:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_deductions:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_employer:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_net:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        error:
+          type: string
+        skipped:
+          description: Employees left out, with reasons
+        processed_at:
+          type: string
+          format: date-time
+          nullable: true
+        reviewed_at:
+          type: string
+          format: date-time
+          nullable: true
+        reviewed_by:
+          type: string
+        locked_at:
+          type: string
+          format: date-time
+          nullable: true
+        locked_by:
+          type: string
+        paid_on:
+          type: string
+          format: date
+          nullable: true
+        payment_reference:
+          type: string
+          maxLength: 100
+        notes:
+          type: string
+          maxLength: 300
+      required:
+      - month
+      - period_end
+      - period_start
+      - public_id
+    RunEmployee:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        days_in_period:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        paid_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        lop_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        gross_earnings:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_deductions:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        employer_contributions:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        net_pay:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        is_on_hold:
+          type: boolean
+        hold_released:
+          type: boolean
+        status:
+          $ref: '#/components/schemas/RunEmployeeStatusEnum'
+        messages: {}
+        previous_net:
+          type: string
+          nullable: true
+          readOnly: true
+        has_payslip:
+          type: boolean
+          readOnly: true
+      required:
+      - days_in_period
+      - employee
+      - has_payslip
+      - lop_days
+      - paid_days
+      - previous_net
+      - public_id
+    RunEmployeeStatusEnum:
+      enum:
+      - ok
+      - warning
+      - error
+      type: string
+      description: |-
+        * `ok` - Ok
+        * `warning` - Warning
+        * `error` - Error
+    RunStatusEnum:
+      enum:
+      - draft
+      - processing
+      - processed
+      - reviewed
+      - locked
+      - paid
+      - reversed
+      - failed
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `processing` - Processing
+        * `processed` - Processed
+        * `reviewed` - Reviewed
+        * `locked` - Locked
+        * `paid` - Paid
+        * `reversed` - Reversed
+        * `failed` - Failed
+    RunTypeEnum:
+      enum:
+      - regular
+      - reversal
+      type: string
+      description: |-
+        * `regular` - Regular
+        * `reversal` - Reversal
+    Salary:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        structure:
+          type: string
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        annual_ctc:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        monthly_gross:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        reason:
+          type: string
+          maxLength: 20
+        remarks:
+          type: string
+          maxLength: 300
+        warnings: {}
+        lines:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - annual_ctc
+      - created_at
+      - effective_from
+      - employee
+      - lines
+      - public_id
+      - structure
     ScopeEnum:
       enum:
       - company
@@ -9346,6 +12250,65 @@ components:
       - created_at
       - current
       - public_id
+    Settings:
+      type: object
+      properties:
+        debit_account_masked:
+          type: string
+          nullable: true
+          readOnly: true
+        bank_file_format:
+          type: string
+          nullable: true
+        pf_enabled:
+          type: boolean
+        pf_employee_on_actual:
+          type: boolean
+        pf_employer_on_actual:
+          type: boolean
+        pf_include_admin_charges:
+          type: boolean
+        apply_labour_code_wage:
+          type: boolean
+          description: PF wages follow the Labour Codes' 50% wage test.
+        esi_enabled:
+          type: boolean
+        pt_enabled:
+          type: boolean
+        lwf_enabled:
+          type: boolean
+        proration:
+          $ref: '#/components/schemas/ProrationEnum'
+        fixed_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        net_pay_rounding:
+          $ref: '#/components/schemas/NetPayRoundingEnum'
+        overtime_from_attendance:
+          type: boolean
+        overtime_multiplier:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        overtime_divisor_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        overtime_hours_per_day:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,2})?$
+        debit_ifsc:
+          type: string
+          maxLength: 11
+        payslip_note:
+          type: string
+          maxLength: 300
+        email_payslips:
+          type: boolean
+      required:
+      - debit_account_masked
     Shift:
       type: object
       properties:
@@ -9502,6 +12465,13 @@ components:
       - end_time
       - name
       - start_time
+    SkipEmiRequest:
+      type: object
+      properties:
+        emi:
+          type: integer
+      required:
+      - emi
     SourceEnum:
       enum:
       - computed
@@ -9554,6 +12524,96 @@ components:
         * `approved` - Approved
         * `rejected` - Rejected
         * `cancelled` - Cancelled
+    Structure:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        is_active:
+          type: boolean
+        lines:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - lines
+      - name
+      - public_id
+    StructureLine:
+      type: object
+      properties:
+        component:
+          type: string
+          description: Component code
+        calc_type:
+          $ref: '#/components/schemas/CalcTypeEnum'
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          default: '0.0000'
+        base_component:
+          type: string
+          nullable: true
+        formula:
+          type: string
+          default: ''
+      required:
+      - calc_type
+      - component
+    StructureLineRequest:
+      type: object
+      properties:
+        component:
+          type: string
+          minLength: 1
+          description: Component code
+        calc_type:
+          $ref: '#/components/schemas/CalcTypeEnum'
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          default: '0.0000'
+        base_component:
+          type: string
+          nullable: true
+        formula:
+          type: string
+          default: ''
+      required:
+      - calc_type
+      - component
+    StructureRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        is_active:
+          type: boolean
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructureLineRequest'
+          writeOnly: true
+      required:
+      - components
+      - name
     Summary:
       type: object
       properties:
