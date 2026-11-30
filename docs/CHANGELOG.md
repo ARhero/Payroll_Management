@@ -1,5 +1,39 @@
 # Changelog
 
+## Phase 4 — Income tax, declarations, TDS, FBP (2026-11-30)
+
+### Added
+- **Tax rules per financial year** (`apps/tax`): regimes with slabs by age band, rebate and surcharge with marginal relief, cess, standard deduction; deduction groups and heads (HRA, LTA, 80C family with PF, 80CCD(1B), 80D self/parents with senior limits, 80E, 80G, 80TTA, home-loan interest, professional tax). FY 2025-26 and FY 2026-27 seeded, all unverified (D-035).
+- **Pure tax engine** (`apps/tax/engine`): projection, exemptions, deductions with limits and group caps, rebate/surcharge relief, cess, ₹10 rounding, monthly TDS spread, old vs new comparison.
+- **TDS in payroll runs**: every run computes monthly TDS from year-to-date pay, opening balances, the current month and the projection, and stores a tax computation with rule versions (D-036). Runs warn when earlier months of the FY are missing.
+- **Declarations and proofs**: regime choice, investments, rent with metro flag and landlord details, previous-employer income and TDS; declaration and proof windows; proof upload, partial acceptance or rejection with a reason, verification.
+- **ESS**: My tax (declaration, proofs, old vs new regime calculator with what-if amounts, flexible benefits). The run breakdown shows each employee's annual tax, TDS so far and this month's TDS.
+- **Flexible benefits**: FBP heads on claim categories, employee allocation during a window (from next month, out of the balancing allowance), claim cap, year-end settlement of unclaimed amounts as taxable pay.
+- **Admin**: Income tax page (declarations with a pending-proof filter and review, windows, FBP heads and settlement, rules with the verification banner); Django admin for tax rules.
+- `seed_demo`: opening balances for April–July, 60 declarations in Kalinga Tech and 40 in Utkal Precision (about a third old regime with 80C/80D/HRA/home loan), proofs accepted or pending, verified declarations, FBP heads and allocations, TDS in the August–October runs.
+
+### Changed
+- New payroll system heads `FBP` and `FBP_TAXABLE`; Basic and HRA carry tax heads for the HRA exemption.
+- Reimbursement claims on an FBP category are capped by the employee's allocation.
+
+### Tests
+- Backend: 334 tests; tax engine coverage 97% (table-driven: rebate edge and marginal relief, old-regime rebate edge, age bands, 80C group with PF, senior 80D, surcharge relief, HRA cases including part year, monthly spread with a previous employer, overpaid TDS).
+- Integration: TDS with rule versions, regime change, year-to-date and opening balance, reversal netting, declaration → proofs → review → verify, windows, projection and what-if, FBP split, claim cap and settlement, permissions and cross-tenant isolation.
+- Frontend: 30 tests.
+- Clicked through in the browser: employee declaration and regime calculator with what-if; payroll admin reviews proofs (partial acceptance) and sees TDS in the run breakdown.
+
+### How to try it
+```
+docker compose up --build
+docker compose exec api uv run python manage.py seed_demo
+```
+Sign in as the **Employee**: My tax → Declaration, then "Old vs new regime" and type amounts on the right. Sign in as the **Payroll Admin**: Income tax → tick "Proofs waiting for review", open a declaration, accept or reject proofs and mark it verified; Payroll runs → October → click an employee to see the tax summary.
+
+### Not yet
+- Verify FY 2026-27 slabs and the Income-tax Act, 2025 section labels before production (D-035).
+- Bulk import of opening tax balances; employer NPS, perquisites and other income heads.
+- 24Q and Form 16 come in Phase 5.
+
 ## Phase 3 — Payroll core (2026-11-30)
 
 ### Added
