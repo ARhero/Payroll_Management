@@ -115,6 +115,990 @@ paths:
               schema:
                 $ref: '#/components/schemas/ApprovalRequest'
           description: ''
+  /api/v1/attendance/days/:
+    get:
+      operationId: attendance_days_list
+      description: 'GET: days for one employee and date range. POST: HR sets a day
+        manually.'
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: from
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: to
+        schema:
+          type: string
+          format: date
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AttendanceDay'
+          description: ''
+    post:
+      operationId: attendance_days_create
+      description: 'GET: days for one employee and date range. POST: HR sets a day
+        manually.'
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManualDayRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManualDayRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManualDayRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceDay'
+          description: ''
+  /api/v1/attendance/device/punches/:
+    post:
+      operationId: attendance_device_punches_create
+      description: Biometric devices post punches here with header `X-Device-Key`.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DevicePunchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DevicePunchRequest'
+          multipart/form-data:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DevicePunchRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DevicePunchResult'
+          description: ''
+  /api/v1/attendance/devices/:
+    get:
+      operationId: attendance_devices_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+          description: ''
+    post:
+      operationId: attendance_devices_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeviceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeviceRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/devices/{public_id}/:
+    get:
+      operationId: attendance_devices_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    patch:
+      operationId: attendance_devices_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    delete:
+      operationId: attendance_devices_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/attendance/devices/{public_id}/rotate-key/:
+    post:
+      operationId: attendance_devices_rotate_key_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/holiday-calendars/:
+    get:
+      operationId: attendance_holiday_calendars_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HolidayCalendar'
+          description: ''
+    post:
+      operationId: attendance_holiday_calendars_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayCalendar'
+          description: ''
+  /api/v1/attendance/holiday-calendars/{public_id}/:
+    get:
+      operationId: attendance_holiday_calendars_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayCalendar'
+          description: ''
+    put:
+      operationId: attendance_holiday_calendars_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HolidayCalendarRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayCalendar'
+          description: ''
+    patch:
+      operationId: attendance_holiday_calendars_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHolidayCalendarRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHolidayCalendarRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHolidayCalendarRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayCalendar'
+          description: ''
+    delete:
+      operationId: attendance_holiday_calendars_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/attendance/periods/:
+    get:
+      operationId: attendance_periods_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPeriodList'
+          description: ''
+  /api/v1/attendance/periods/{public_id}/summaries/:
+    get:
+      operationId: attendance_periods_summaries_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSummaryList'
+          description: ''
+  /api/v1/attendance/periods/{public_id}/unlock/:
+    post:
+      operationId: attendance_periods_unlock_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnlockMonthRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UnlockMonthRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UnlockMonthRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Period'
+          description: ''
+  /api/v1/attendance/periods/lock/:
+    post:
+      operationId: attendance_periods_lock_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LockMonthRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LockMonthRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LockMonthRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Period'
+          description: ''
+  /api/v1/attendance/periods/status/:
+    get:
+      operationId: attendance_periods_status_retrieve
+      description: Lock status and pending items for a month (for the lock screen).
+      parameters:
+      - in: query
+        name: month
+        schema:
+          type: string
+        description: 'YYYY-MM (default: current month)'
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/process/:
+    post:
+      operationId: attendance_process_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessMonthRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProcessMonthRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProcessMonthRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/register/:
+    get:
+      operationId: attendance_register_retrieve
+      description: 'Monthly muster: one row per employee, one status per day, with
+        totals.'
+      parameters:
+      - in: query
+        name: branch
+        schema:
+          type: string
+      - in: query
+        name: department
+        schema:
+          type: string
+      - in: query
+        name: month
+        schema:
+          type: string
+        description: 'YYYY-MM (default: current month)'
+      - in: query
+        name: page
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/regularizations/:
+    get:
+      operationId: attendance_regularizations_list
+      description: HR/manager list of regularisations in scope (decisions happen in
+        Approvals).
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegularizationList'
+          description: ''
+  /api/v1/attendance/shift-assignments/:
+    get:
+      operationId: attendance_shift_assignments_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedShiftAssignmentList'
+          description: ''
+  /api/v1/attendance/shift-assignments/assign/:
+    post:
+      operationId: attendance_shift_assignments_assign_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignShiftRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignShiftRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignShiftRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/attendance/shifts/:
+    get:
+      operationId: attendance_shifts_list
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Shift'
+          description: ''
+    post:
+      operationId: attendance_shifts_create
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shift'
+          description: ''
+  /api/v1/attendance/shifts/{public_id}/:
+    get:
+      operationId: attendance_shifts_retrieve
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shift'
+          description: ''
+    put:
+      operationId: attendance_shifts_update
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShiftRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shift'
+          description: ''
+    patch:
+      operationId: attendance_shifts_partial_update
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedShiftRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedShiftRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedShiftRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shift'
+          description: ''
+    delete:
+      operationId: attendance_shifts_destroy
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/attendance/weekly-off-policies/:
+    get:
+      operationId: attendance_weekly_off_policies_list
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WeeklyOffPolicy'
+          description: ''
+    post:
+      operationId: attendance_weekly_off_policies_create
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyOffPolicy'
+          description: ''
+  /api/v1/attendance/weekly-off-policies/{public_id}/:
+    get:
+      operationId: attendance_weekly_off_policies_retrieve
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyOffPolicy'
+          description: ''
+    put:
+      operationId: attendance_weekly_off_policies_update
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WeeklyOffPolicyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyOffPolicy'
+          description: ''
+    patch:
+      operationId: attendance_weekly_off_policies_partial_update
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWeeklyOffPolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWeeklyOffPolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWeeklyOffPolicyRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeeklyOffPolicy'
+          description: ''
+    delete:
+      operationId: attendance_weekly_off_policies_destroy
+      description: Setting is_default on one row clears it on the others (one default
+        per company).
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/audit-logs/:
     get:
       operationId: audit_logs_list
@@ -3068,6 +4052,652 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/leave/balances/:
+    get:
+      operationId: leave_balances_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: year
+        schema:
+          type: integer
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: leave_balances_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdjustRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdjustRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdjustRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/leave/calendar/:
+    get:
+      operationId: leave_calendar_list
+      description: Approved and pending leave of everyone in scope for a month (team
+        calendar).
+      parameters:
+      - in: query
+        name: month
+        schema:
+          type: string
+        description: 'YYYY-MM (default: current month)'
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeaveRequest'
+          description: ''
+  /api/v1/leave/jobs/:
+    post:
+      operationId: leave_jobs_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveJobRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeaveJobRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeaveJobRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/leave/policies/:
+    get:
+      operationId: leave_policies_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeavePolicy'
+          description: ''
+    post:
+      operationId: leave_policies_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeavePolicy'
+          description: ''
+  /api/v1/leave/policies/{public_id}/:
+    get:
+      operationId: leave_policies_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeavePolicy'
+          description: ''
+    put:
+      operationId: leave_policies_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeavePolicyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeavePolicy'
+          description: ''
+    patch:
+      operationId: leave_policies_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLeavePolicyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLeavePolicyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLeavePolicyRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeavePolicy'
+          description: ''
+    delete:
+      operationId: leave_policies_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/leave/requests/:
+    get:
+      operationId: leave_requests_list
+      description: 'Requests of employees in scope (managers: their team). Decisions
+        happen in Approvals.'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLeaveRequestList'
+          description: ''
+  /api/v1/leave/requests/{public_id}/cancel/:
+    post:
+      operationId: leave_requests_cancel_create
+      description: 'Requests of employees in scope (managers: their team). Decisions
+        happen in Approvals.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+          description: ''
+  /api/v1/leave/types/:
+    get:
+      operationId: leave_types_list
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeaveType'
+          description: ''
+    post:
+      operationId: leave_types_create
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+  /api/v1/leave/types/{public_id}/:
+    get:
+      operationId: leave_types_retrieve
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+    put:
+      operationId: leave_types_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+    patch:
+      operationId: leave_types_partial_update
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+    delete:
+      operationId: leave_types_destroy
+      description: CRUD on company-owned master data, filtered to the active company,
+        with audit.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/me/attendance/:
+    get:
+      operationId: me_attendance_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: month
+        schema:
+          type: string
+        description: 'YYYY-MM (default: current month)'
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/attendance/punch/:
+    post:
+      operationId: me_attendance_punch_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/holidays/:
+    get:
+      operationId: me_holidays_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: year
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/leave/balances/:
+    get:
+      operationId: me_leave_balances_retrieve
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: query
+        name: year
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/leave/preview/:
+    post:
+      operationId: me_leave_preview_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/me/leave/requests/:
+    get:
+      operationId: me_leave_requests_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLeaveRequestList'
+          description: ''
+    post:
+      operationId: me_leave_requests_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+          description: ''
+  /api/v1/me/leave/requests/{public_id}/cancel/:
+    post:
+      operationId: me_leave_requests_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+          description: ''
   /api/v1/me/profile/:
     get:
       operationId: me_profile_retrieve
@@ -3158,6 +4788,81 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProfileChange'
+          description: ''
+  /api/v1/me/regularizations/:
+    get:
+      operationId: me_regularizations_list
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegularizationList'
+          description: ''
+    post:
+      operationId: me_regularizations_create
+      description: Resolve the active company before permission checks run.
+      tags:
+      - me
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Regularization'
+          description: ''
+  /api/v1/me/regularizations/{public_id}/cancel/:
+    post:
+      operationId: me_regularizations_cancel_create
+      description: Resolve the active company before permission checks run.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - me
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Regularization'
           description: ''
   /api/v1/notifications/:
     get:
@@ -3769,6 +5474,18 @@ paths:
           description: No response body
 components:
   schemas:
+    AccrualFrequencyEnum:
+      enum:
+      - monthly
+      - quarterly
+      - yearly
+      - none
+      type: string
+      description: |-
+        * `monthly` - Monthly
+        * `quarterly` - Quarterly
+        * `yearly` - Yearly
+        * `none` - None
     Address:
       type: object
       properties:
@@ -3828,6 +5545,61 @@ components:
       - line1
       - pincode
       - state
+    AdjustRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        leave_type:
+          type: string
+          format: uuid
+        leave_year:
+          type: integer
+          maximum: 2100
+          minimum: 2000
+        days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        remarks:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - days
+      - employee
+      - leave_type
+      - leave_year
+      - remarks
+    ApplyRequest:
+      type: object
+      properties:
+        leave_type:
+          type: string
+          format: uuid
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+        from_session:
+          allOf:
+          - $ref: '#/components/schemas/FromSessionEnum'
+          default: full
+        to_session:
+          allOf:
+          - $ref: '#/components/schemas/ToSessionEnum'
+          default: full
+        reason:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - from_date
+      - leave_type
+      - to_date
     ApprovalAction:
       type: object
       properties:
@@ -4038,6 +5810,113 @@ components:
         * `skip_level_manager` - Skip Level Manager
         * `role` - Role
         * `user` - User
+    AssignShiftRequest:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 2000
+          minItems: 1
+        shift:
+          type: string
+          format: uuid
+        weekly_off_policy:
+          type: string
+          format: uuid
+        effective_from:
+          type: string
+          format: date
+      required:
+      - effective_from
+      - employees
+      - shift
+      - weekly_off_policy
+    AttendanceDay:
+      type: object
+      properties:
+        work_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/AttendanceDayStatusEnum'
+        shift:
+          type: string
+        first_in:
+          type: string
+          format: date-time
+          nullable: true
+        last_out:
+          type: string
+          format: date-time
+          nullable: true
+        worked_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        late_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        early_out_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_late:
+          type: boolean
+        ot_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        paid_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        lop_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        leave_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        leave_type:
+          type: string
+        holiday_name:
+          type: string
+          maxLength: 100
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        remarks:
+          type: string
+          maxLength: 300
+        is_locked:
+          type: boolean
+      required:
+      - status
+      - work_date
+    AttendanceDayStatusEnum:
+      enum:
+      - P
+      - A
+      - HD
+      - WO
+      - H
+      - L
+      - LOP
+      - NA
+      type: string
+      description: |-
+        * `P` - Present
+        * `A` - Absent
+        * `HD` - Half day
+        * `WO` - Weekly off
+        * `H` - Holiday
+        * `L` - Leave
+        * `LOP` - Leave without pay
+        * `NA` - Not employed
     AuditLog:
       type: object
       properties:
@@ -4077,6 +5956,14 @@ components:
       - at
       - id
       - object_type
+    BalanceModeEnum:
+      enum:
+      - accrual
+      - unlimited
+      type: string
+      description: |-
+        * `accrual` - Accrual
+        * `unlimited` - Unlimited
     BankAccount:
       type: object
       properties:
@@ -4412,6 +6299,103 @@ components:
           type: boolean
       required:
       - name
+    Device:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        serial_number:
+          type: string
+          maxLength: 60
+        branch:
+          type: string
+          format: uuid
+        branch_name:
+          type: string
+          readOnly: true
+        key_prefix:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        last_seen_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - branch
+      - branch_name
+      - key_prefix
+      - last_seen_at
+      - name
+      - public_id
+    DevicePunchRequest:
+      type: object
+      properties:
+        employee_code:
+          type: string
+          minLength: 1
+          maxLength: 30
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO 8601 with offset, e.g. 2026-11-03T09:28:00+05:30
+        direction:
+          allOf:
+          - $ref: '#/components/schemas/DirectionEnum'
+          default: unknown
+      required:
+      - employee_code
+      - timestamp
+    DevicePunchResult:
+      type: object
+      properties:
+        received:
+          type: integer
+        stored:
+          type: integer
+        unknown_employee_codes:
+          type: array
+          items:
+            type: string
+      required:
+      - received
+      - stored
+      - unknown_employee_codes
+    DeviceRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        serial_number:
+          type: string
+          maxLength: 60
+        branch:
+          type: string
+          format: uuid
+        is_active:
+          type: boolean
+      required:
+      - branch
+      - name
+    DirectionEnum:
+      enum:
+      - in
+      - out
+      - unknown
+      type: string
+      description: |-
+        * `in` - in
+        * `out` - out
+        * `unknown` - unknown
     DocTypeEnum:
       enum:
       - pan
@@ -4666,7 +6650,7 @@ components:
           format: date
           nullable: true
         gender:
-          $ref: '#/components/schemas/GenderEnum'
+          $ref: '#/components/schemas/Gender0acEnum'
         marital_status:
           type: string
           maxLength: 20
@@ -4864,7 +6848,7 @@ components:
           format: date
           nullable: true
         gender:
-          $ref: '#/components/schemas/GenderEnum'
+          $ref: '#/components/schemas/Gender0acEnum'
         marital_status:
           type: string
           maxLength: 20
@@ -5056,7 +7040,7 @@ components:
           nullable: true
         gender:
           oneOf:
-          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/Gender0acEnum'
           - $ref: '#/components/schemas/BlankEnum'
         is_dependent:
           type: boolean
@@ -5081,7 +7065,7 @@ components:
           nullable: true
         gender:
           oneOf:
-          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/Gender0acEnum'
           - $ref: '#/components/schemas/BlankEnum'
         is_dependent:
           type: boolean
@@ -5095,7 +7079,17 @@ components:
           type: string
       required:
       - url
-    GenderEnum:
+    FromSessionEnum:
+      enum:
+      - full
+      - first_half
+      - second_half
+      type: string
+      description: |-
+        * `full` - Full
+        * `first_half` - First Half
+        * `second_half` - Second Half
+    Gender0acEnum:
       enum:
       - male
       - female
@@ -5155,6 +7149,87 @@ components:
       required:
       - database
       - status
+    Holiday:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        name:
+          type: string
+          maxLength: 100
+        is_optional:
+          type: boolean
+      required:
+      - date
+      - name
+    HolidayCalendar:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        branches:
+          type: array
+          items:
+            type: string
+            format: uuid
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/Holiday'
+      required:
+      - holidays
+      - name
+      - public_id
+      - year
+    HolidayCalendarRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        branches:
+          type: array
+          items:
+            type: string
+            format: uuid
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayRequest'
+      required:
+      - holidays
+      - name
+      - year
+    HolidayRequest:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        is_optional:
+          type: boolean
+      required:
+      - date
+      - name
     ImportJob:
       type: object
       properties:
@@ -5291,6 +7366,14 @@ components:
       required:
       - effective_from
       - event
+    JobEnum:
+      enum:
+      - accrual
+      - year_end
+      type: string
+      description: |-
+        * `accrual` - accrual
+        * `year_end` - year_end
     JobHistory:
       type: object
       properties:
@@ -5382,6 +7465,318 @@ components:
       description: |-
         * `current` - Current
         * `permanent` - Permanent
+    LeaveJobRequest:
+      type: object
+      properties:
+        job:
+          $ref: '#/components/schemas/JobEnum'
+        month:
+          type: string
+          minLength: 1
+        leave_year:
+          type: integer
+      required:
+      - job
+    LeavePolicy:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        leave_type:
+          type: string
+          format: uuid
+        leave_type_code:
+          type: string
+          readOnly: true
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        balance_mode:
+          $ref: '#/components/schemas/BalanceModeEnum'
+        accrual_frequency:
+          $ref: '#/components/schemas/AccrualFrequencyEnum'
+        accrual_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Days credited per period.
+        prorate_first_period:
+          type: boolean
+          description: Joiners get a share of the period they join in.
+        max_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        carry_forward_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: NULL = carry all.
+        encash_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          description: Days above the carry-forward cap that are encashed at year
+            end; rest lapse.
+        sandwich_rule:
+          type: boolean
+          description: Holidays/weekly offs between leave days count as leave.
+        allowed_in_probation:
+          type: boolean
+        gender:
+          $ref: '#/components/schemas/LeavePolicyGenderEnum'
+        employment_types:
+          description: Empty = all employment types.
+        min_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        max_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        max_days_per_year:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        notice_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        allow_negative_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: How far the balance may go below zero.
+        allow_backdated_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: How many days in the past a request may start.
+      required:
+      - effective_from
+      - leave_type
+      - leave_type_code
+      - public_id
+    LeavePolicyGenderEnum:
+      enum:
+      - any
+      - female
+      - male
+      type: string
+      description: |-
+        * `any` - Any
+        * `female` - Female
+        * `male` - Male
+    LeavePolicyRequest:
+      type: object
+      properties:
+        leave_type:
+          type: string
+          format: uuid
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        balance_mode:
+          $ref: '#/components/schemas/BalanceModeEnum'
+        accrual_frequency:
+          $ref: '#/components/schemas/AccrualFrequencyEnum'
+        accrual_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Days credited per period.
+        prorate_first_period:
+          type: boolean
+          description: Joiners get a share of the period they join in.
+        max_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        carry_forward_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: NULL = carry all.
+        encash_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          description: Days above the carry-forward cap that are encashed at year
+            end; rest lapse.
+        sandwich_rule:
+          type: boolean
+          description: Holidays/weekly offs between leave days count as leave.
+        allowed_in_probation:
+          type: boolean
+        gender:
+          $ref: '#/components/schemas/LeavePolicyGenderEnum'
+        employment_types:
+          description: Empty = all employment types.
+        min_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        max_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        max_days_per_year:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        notice_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        allow_negative_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: How far the balance may go below zero.
+        allow_backdated_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: How many days in the past a request may start.
+      required:
+      - effective_from
+      - leave_type
+    LeaveRequest:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        leave_type:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+        from_session:
+          $ref: '#/components/schemas/FromSessionEnum'
+        to_session:
+          $ref: '#/components/schemas/ToSessionEnum'
+        days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        day_breakdown:
+          description: '[{"date": "...", "days": 0.5}]'
+        reason:
+          type: string
+          maxLength: 500
+        status:
+          $ref: '#/components/schemas/StatusB39Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - days
+      - employee
+      - from_date
+      - leave_type
+      - public_id
+      - to_date
+    LeaveType:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 10
+        name:
+          type: string
+          maxLength: 60
+        is_paid:
+          type: boolean
+        is_encashable:
+          type: boolean
+        allow_half_day:
+          type: boolean
+        color:
+          type: string
+          maxLength: 7
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+      - public_id
+    LeaveTypeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_paid:
+          type: boolean
+        is_encashable:
+          type: boolean
+        allow_half_day:
+          type: boolean
+        color:
+          type: string
+          minLength: 1
+          maxLength: 7
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    LockMonthRequest:
+      type: object
+      properties:
+        month:
+          type: string
+          minLength: 1
+        force:
+          type: boolean
+          default: false
+      required:
+      - month
     LoginRequest:
       type: object
       properties:
@@ -5398,6 +7793,40 @@ components:
       required:
       - email
       - password
+    ManualDayRequest:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        work_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/ManualDayStatusEnum'
+        remarks:
+          type: string
+          default: ''
+      required:
+      - employee
+      - status
+      - work_date
+    ManualDayStatusEnum:
+      enum:
+      - P
+      - A
+      - HD
+      - WO
+      - H
+      - auto
+      type: string
+      description: |-
+        * `P` - P
+        * `A` - A
+        * `HD` - HD
+        * `WO` - WO
+        * `H` - H
+        * `auto` - auto
     Notification:
       type: object
       properties:
@@ -5759,6 +8188,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/JobHistory'
+    PaginatedLeaveRequestList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeaveRequest'
     PaginatedNotificationList:
       type: object
       required:
@@ -5782,6 +8234,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Notification'
+    PaginatedPeriodList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Period'
     PaginatedProfileChangeList:
       type: object
       required:
@@ -5805,6 +8280,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProfileChange'
+    PaginatedRegularizationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Regularization'
     PaginatedRoleAssignmentList:
       type: object
       required:
@@ -5851,6 +8349,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Role'
+    PaginatedShiftAssignmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShiftAssignment'
+    PaginatedSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Summary'
     PaginatedTenantList:
       type: object
       required:
@@ -6107,6 +8651,21 @@ components:
           maxLength: 120
         is_active:
           type: boolean
+    PatchedDeviceRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        serial_number:
+          type: string
+          maxLength: 60
+        branch:
+          type: string
+          format: uuid
+        is_active:
+          type: boolean
     PatchedDocumentRequest:
       type: object
       properties:
@@ -6179,7 +8738,7 @@ components:
           format: date
           nullable: true
         gender:
-          $ref: '#/components/schemas/GenderEnum'
+          $ref: '#/components/schemas/Gender0acEnum'
         marital_status:
           type: string
           maxLength: 20
@@ -6289,7 +8848,7 @@ components:
           nullable: true
         gender:
           oneOf:
-          - $ref: '#/components/schemas/GenderEnum'
+          - $ref: '#/components/schemas/Gender0acEnum'
           - $ref: '#/components/schemas/BlankEnum'
         is_dependent:
           type: boolean
@@ -6307,6 +8866,183 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
+        is_active:
+          type: boolean
+    PatchedHolidayCalendarRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        branches:
+          type: array
+          items:
+            type: string
+            format: uuid
+        holidays:
+          type: array
+          items:
+            $ref: '#/components/schemas/HolidayRequest'
+    PatchedLeavePolicyRequest:
+      type: object
+      properties:
+        leave_type:
+          type: string
+          format: uuid
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+        balance_mode:
+          $ref: '#/components/schemas/BalanceModeEnum'
+        accrual_frequency:
+          $ref: '#/components/schemas/AccrualFrequencyEnum'
+        accrual_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Days credited per period.
+        prorate_first_period:
+          type: boolean
+          description: Joiners get a share of the period they join in.
+        max_balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        carry_forward_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: NULL = carry all.
+        encash_cap:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          description: Days above the carry-forward cap that are encashed at year
+            end; rest lapse.
+        sandwich_rule:
+          type: boolean
+          description: Holidays/weekly offs between leave days count as leave.
+        allowed_in_probation:
+          type: boolean
+        gender:
+          $ref: '#/components/schemas/LeavePolicyGenderEnum'
+        employment_types:
+          description: Empty = all employment types.
+        min_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        max_days_per_request:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        max_days_per_year:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        notice_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        allow_negative_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: How far the balance may go below zero.
+        allow_backdated_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: How many days in the past a request may start.
+    PatchedLeaveTypeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 10
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_paid:
+          type: boolean
+        is_encashable:
+          type: boolean
+        allow_half_day:
+          type: boolean
+        color:
+          type: string
+          minLength: 1
+          maxLength: 7
+        is_active:
+          type: boolean
+    PatchedShiftRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        break_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_in_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_out_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        half_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a half day; less is absent.
+        full_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a full day; less is a half day.
+        late_marks_per_half_day:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Every N late marks in a month deduct half a day. 0 = no deduction.
+        ot_eligible:
+          type: boolean
+        ot_after_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Extra minutes beyond the shift needed before OT counts.
+        is_default:
+          type: boolean
         is_active:
           type: boolean
     PatchedTenantRequest:
@@ -6331,6 +9067,55 @@ components:
           type: string
           writeOnly: true
           minLength: 1
+    PatchedWeeklyOffPolicyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        rules: {}
+        is_default:
+          type: boolean
+    Period:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        month:
+          type: string
+          readOnly: true
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        is_locked:
+          type: boolean
+        locked_at:
+          type: string
+          format: date-time
+          nullable: true
+        locked_by:
+          type: string
+        consumed_by_payroll:
+          type: boolean
+      required:
+      - month
+      - period_end
+      - period_start
+      - public_id
+    ProcessMonthRequest:
+      type: object
+      properties:
+        month:
+          type: string
+          minLength: 1
+      required:
+      - month
     ProfileChange:
       type: object
       properties:
@@ -6367,6 +9152,65 @@ components:
           maxLength: 300
       required:
       - changes
+    Regularization:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        work_date:
+          type: string
+          format: date
+        requested_in:
+          type: string
+          format: date-time
+        requested_out:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/StatusB39Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - employee
+      - public_id
+      - reason
+      - requested_in
+      - requested_out
+      - work_date
+    RegularizationCreateRequest:
+      type: object
+      properties:
+        work_date:
+          type: string
+          format: date
+        in_time:
+          type: string
+          format: time
+        out_time:
+          type: string
+          format: time
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - in_time
+      - out_time
+      - reason
+      - work_date
     Role:
       type: object
       properties:
@@ -6502,6 +9346,174 @@ components:
       - created_at
       - current
       - public_id
+    Shift:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 80
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        crosses_midnight:
+          type: boolean
+          readOnly: true
+        break_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_in_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_out_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        half_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a half day; less is absent.
+        full_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a full day; less is a half day.
+        late_marks_per_half_day:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Every N late marks in a month deduct half a day. 0 = no deduction.
+        ot_eligible:
+          type: boolean
+        ot_after_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Extra minutes beyond the shift needed before OT counts.
+        is_default:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - crosses_midnight
+      - end_time
+      - name
+      - public_id
+      - start_time
+    ShiftAssignment:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          nullable: true
+          readOnly: true
+        shift:
+          type: string
+        weekly_off_policy:
+          type: string
+        effective_from:
+          type: string
+          format: date
+        effective_to:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - effective_from
+      - employee
+      - public_id
+      - shift
+      - weekly_off_policy
+    ShiftRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+        break_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_in_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        grace_out_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        half_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a half day; less is absent.
+        full_day_min_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Worked minutes for a full day; less is a half day.
+        late_marks_per_half_day:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Every N late marks in a month deduct half a day. 0 = no deduction.
+        ot_eligible:
+          type: boolean
+        ot_after_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Extra minutes beyond the shift needed before OT counts.
+        is_default:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - end_time
+      - name
+      - start_time
+    SourceEnum:
+      enum:
+      - computed
+      - manual
+      - import
+      - regularized
+      type: string
+      description: |-
+        * `computed` - Computed
+        * `manual` - Manual
+        * `import` - Import
+        * `regularized` - Regularized
     State:
       type: object
       properties:
@@ -6542,6 +9554,85 @@ components:
         * `approved` - Approved
         * `rejected` - Rejected
         * `cancelled` - Cancelled
+    Summary:
+      type: object
+      properties:
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        days_in_period:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        employed_days:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        present_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        weekly_offs:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        holidays:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        paid_leave_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        unpaid_leave_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        absent_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        late_marks:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        late_deduction_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        lop_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        paid_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        ot_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - absent_days
+      - days_in_period
+      - employed_days
+      - employee
+      - holidays
+      - late_deduction_days
+      - late_marks
+      - lop_days
+      - ot_minutes
+      - paid_days
+      - paid_leave_days
+      - present_days
+      - public_id
+      - unpaid_leave_days
+      - weekly_offs
     TaxRegimeEnum:
       enum:
       - old
@@ -6614,6 +9705,16 @@ components:
       description: |-
         * `active` - Active
         * `suspended` - Suspended
+    ToSessionEnum:
+      enum:
+      - full
+      - first_half
+      - second_half
+      type: string
+      description: |-
+        * `full` - Full
+        * `first_half` - First Half
+        * `second_half` - Second Half
     TokenResponse:
       type: object
       properties:
@@ -6641,6 +9742,14 @@ components:
       required:
       - code
       - password
+    UnlockMonthRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+      required:
+      - reason
     UnreadCount:
       type: object
       properties:
@@ -6673,6 +9782,34 @@ components:
       description: |-
         * `verified` - verified
         * `rejected` - rejected
+    WeeklyOffPolicy:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        rules: {}
+        is_default:
+          type: boolean
+      required:
+      - name
+      - public_id
+    WeeklyOffPolicyRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        rules: {}
+        is_default:
+          type: boolean
+      required:
+      - name
     _S:
       type: object
       properties:

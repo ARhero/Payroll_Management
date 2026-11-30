@@ -84,6 +84,379 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/attendance/days/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description GET: days for one employee and date range. POST: HR sets a day manually. */
+        get: operations["attendance_days_list"];
+        put?: never;
+        /** @description GET: days for one employee and date range. POST: HR sets a day manually. */
+        post: operations["attendance_days_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/device/punches/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Biometric devices post punches here with header `X-Device-Key`. */
+        post: operations["attendance_device_punches_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/devices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["attendance_devices_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["attendance_devices_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/devices/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["attendance_devices_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["attendance_devices_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["attendance_devices_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/attendance/devices/{public_id}/rotate-key/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["attendance_devices_rotate_key_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/holiday-calendars/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["attendance_holiday_calendars_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["attendance_holiday_calendars_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/holiday-calendars/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["attendance_holiday_calendars_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["attendance_holiday_calendars_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["attendance_holiday_calendars_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["attendance_holiday_calendars_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/attendance/periods/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["attendance_periods_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/periods/{public_id}/summaries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["attendance_periods_summaries_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/periods/{public_id}/unlock/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["attendance_periods_unlock_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/periods/lock/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["attendance_periods_lock_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/periods/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Lock status and pending items for a month (for the lock screen). */
+        get: operations["attendance_periods_status_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/process/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["attendance_process_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/register/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Monthly muster: one row per employee, one status per day, with totals. */
+        get: operations["attendance_register_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/regularizations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description HR/manager list of regularisations in scope (decisions happen in Approvals). */
+        get: operations["attendance_regularizations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/shift-assignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["attendance_shift_assignments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/shift-assignments/assign/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["attendance_shift_assignments_assign_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/shifts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        get: operations["attendance_shifts_list"];
+        put?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        post: operations["attendance_shifts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/shifts/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        get: operations["attendance_shifts_retrieve"];
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        put: operations["attendance_shifts_update"];
+        post?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        delete: operations["attendance_shifts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        patch: operations["attendance_shifts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/attendance/weekly-off-policies/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        get: operations["attendance_weekly_off_policies_list"];
+        put?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        post: operations["attendance_weekly_off_policies_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/weekly-off-policies/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        get: operations["attendance_weekly_off_policies_retrieve"];
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        put: operations["attendance_weekly_off_policies_update"];
+        post?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        delete: operations["attendance_weekly_off_policies_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Setting is_default on one row clears it on the others (one default per company). */
+        patch: operations["attendance_weekly_off_policies_partial_update"];
+        trace?: never;
+    };
     "/api/v1/audit-logs/": {
         parameters: {
             query?: never;
@@ -1033,6 +1406,288 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/leave/balances/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["leave_balances_retrieve"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["leave_balances_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/calendar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Approved and pending leave of everyone in scope for a month (team calendar). */
+        get: operations["leave_calendar_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/jobs/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["leave_jobs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/policies/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["leave_policies_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["leave_policies_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/policies/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["leave_policies_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["leave_policies_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["leave_policies_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["leave_policies_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/leave/requests/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Requests of employees in scope (managers: their team). Decisions happen in Approvals. */
+        get: operations["leave_requests_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/requests/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Requests of employees in scope (managers: their team). Decisions happen in Approvals. */
+        post: operations["leave_requests_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/types/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["leave_types_list"];
+        put?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        post: operations["leave_types_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/leave/types/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        get: operations["leave_types_retrieve"];
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        put: operations["leave_types_update"];
+        post?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        delete: operations["leave_types_destroy"];
+        options?: never;
+        head?: never;
+        /** @description CRUD on company-owned master data, filtered to the active company, with audit. */
+        patch: operations["leave_types_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/me/attendance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_attendance_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/attendance/punch/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_attendance_punch_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/holidays/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_holidays_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/leave/balances/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_leave_balances_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/leave/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_leave_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/leave/requests/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_leave_requests_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_leave_requests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/leave/requests/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_leave_requests_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/profile/": {
         parameters: {
             query?: never;
@@ -1079,6 +1734,41 @@ export interface paths {
         put?: never;
         /** @description Resolve the active company before permission checks run. */
         post: operations["me_profile_changes_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/regularizations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Resolve the active company before permission checks run. */
+        get: operations["me_regularizations_list"];
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_regularizations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/regularizations/{public_id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Resolve the active company before permission checks run. */
+        post: operations["me_regularizations_cancel_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1419,6 +2109,14 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `monthly` - Monthly
+         *     * `quarterly` - Quarterly
+         *     * `yearly` - Yearly
+         *     * `none` - None
+         * @enum {string}
+         */
+        AccrualFrequencyEnum: "monthly" | "quarterly" | "yearly" | "none";
         Address: {
             /** Format: uuid */
             readonly public_id: string;
@@ -1436,6 +2134,30 @@ export interface components {
             city: string;
             state: string;
             pincode: string;
+        };
+        AdjustRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: uuid */
+            leave_type: string;
+            leave_year: number;
+            /** Format: decimal */
+            days: string;
+            remarks: string;
+        };
+        ApplyRequest: {
+            /** Format: uuid */
+            leave_type: string;
+            /** Format: date */
+            from_date: string;
+            /** Format: date */
+            to_date: string;
+            /** @default full */
+            from_session: components["schemas"]["FromSessionEnum"];
+            /** @default full */
+            to_session: components["schemas"]["ToSessionEnum"];
+            /** @default  */
+            reason: string;
         };
         ApprovalAction: {
             step_index: number;
@@ -1516,6 +2238,53 @@ export interface components {
          * @enum {string}
          */
         ApproverTypeEnum: "reporting_manager" | "skip_level_manager" | "role" | "user";
+        AssignShiftRequest: {
+            employees: string[];
+            /** Format: uuid */
+            shift: string;
+            /** Format: uuid */
+            weekly_off_policy: string;
+            /** Format: date */
+            effective_from: string;
+        };
+        AttendanceDay: {
+            /** Format: date */
+            work_date: string;
+            status: components["schemas"]["AttendanceDayStatusEnum"];
+            shift?: string;
+            /** Format: date-time */
+            first_in?: string | null;
+            /** Format: date-time */
+            last_out?: string | null;
+            worked_minutes?: number;
+            late_minutes?: number;
+            early_out_minutes?: number;
+            is_late?: boolean;
+            ot_minutes?: number;
+            /** Format: decimal */
+            paid_days?: string;
+            /** Format: decimal */
+            lop_days?: string;
+            /** Format: decimal */
+            leave_days?: string;
+            leave_type?: string;
+            holiday_name?: string;
+            source?: components["schemas"]["SourceEnum"];
+            remarks?: string;
+            is_locked?: boolean;
+        };
+        /**
+         * @description * `P` - Present
+         *     * `A` - Absent
+         *     * `HD` - Half day
+         *     * `WO` - Weekly off
+         *     * `H` - Holiday
+         *     * `L` - Leave
+         *     * `LOP` - Leave without pay
+         *     * `NA` - Not employed
+         * @enum {string}
+         */
+        AttendanceDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "L" | "LOP" | "NA";
         AuditLog: {
             readonly id: number;
             /** Format: date-time */
@@ -1530,6 +2299,12 @@ export interface components {
             ip?: string | null;
             request_id?: string;
         };
+        /**
+         * @description * `accrual` - Accrual
+         *     * `unlimited` - Unlimited
+         * @enum {string}
+         */
+        BalanceModeEnum: "accrual" | "unlimited";
         BankAccount: {
             /** Format: uuid */
             readonly public_id: string;
@@ -1655,6 +2430,48 @@ export interface components {
             name: string;
             is_active?: boolean;
         };
+        Device: {
+            /** Format: uuid */
+            readonly public_id: string;
+            name: string;
+            serial_number?: string;
+            /** Format: uuid */
+            branch: string;
+            readonly branch_name: string;
+            readonly key_prefix: string;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly last_seen_at: string | null;
+        };
+        DevicePunchRequest: {
+            employee_code: string;
+            /**
+             * Format: date-time
+             * @description ISO 8601 with offset, e.g. 2026-11-03T09:28:00+05:30
+             */
+            timestamp: string;
+            /** @default unknown */
+            direction: components["schemas"]["DirectionEnum"];
+        };
+        DevicePunchResult: {
+            received: number;
+            stored: number;
+            unknown_employee_codes: string[];
+        };
+        DeviceRequest: {
+            name: string;
+            serial_number?: string;
+            /** Format: uuid */
+            branch: string;
+            is_active?: boolean;
+        };
+        /**
+         * @description * `in` - in
+         *     * `out` - out
+         *     * `unknown` - unknown
+         * @enum {string}
+         */
+        DirectionEnum: "in" | "out" | "unknown";
         /**
          * @description * `pan` - Pan
          *     * `aadhaar` - Aadhaar
@@ -1752,7 +2569,7 @@ export interface components {
             middle_name?: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender: components["schemas"]["GenderEnum"];
+            gender: components["schemas"]["Gender0acEnum"];
             marital_status?: string;
             blood_group?: string;
             nationality?: string;
@@ -1822,7 +2639,7 @@ export interface components {
             last_name?: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender: components["schemas"]["GenderEnum"];
+            gender: components["schemas"]["Gender0acEnum"];
             marital_status?: string;
             blood_group?: string;
             nationality?: string;
@@ -1899,7 +2716,7 @@ export interface components {
             relation: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender?: components["schemas"]["GenderEnum"] | components["schemas"]["BlankEnum"];
+            gender?: components["schemas"]["Gender0acEnum"] | components["schemas"]["BlankEnum"];
             is_dependent?: boolean;
         };
         FamilyMemberRequest: {
@@ -1907,19 +2724,26 @@ export interface components {
             relation: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender?: components["schemas"]["GenderEnum"] | components["schemas"]["BlankEnum"];
+            gender?: components["schemas"]["Gender0acEnum"] | components["schemas"]["BlankEnum"];
             is_dependent?: boolean;
         };
         FileUrl: {
             url: string;
         };
         /**
+         * @description * `full` - Full
+         *     * `first_half` - First Half
+         *     * `second_half` - Second Half
+         * @enum {string}
+         */
+        FromSessionEnum: "full" | "first_half" | "second_half";
+        /**
          * @description * `male` - Male
          *     * `female` - Female
          *     * `other` - Other
          * @enum {string}
          */
-        GenderEnum: "male" | "female" | "other";
+        Gender0acEnum: "male" | "female" | "other";
         Grade: {
             /** Format: uuid */
             readonly public_id: string;
@@ -1937,6 +2761,32 @@ export interface components {
         Health: {
             status: string;
             database: string;
+        };
+        Holiday: {
+            /** Format: date */
+            date: string;
+            name: string;
+            is_optional?: boolean;
+        };
+        HolidayCalendar: {
+            /** Format: uuid */
+            readonly public_id: string;
+            name: string;
+            year: number;
+            branches?: string[];
+            holidays: components["schemas"]["Holiday"][];
+        };
+        HolidayCalendarRequest: {
+            name: string;
+            year: number;
+            branches?: string[];
+            holidays: components["schemas"]["HolidayRequest"][];
+        };
+        HolidayRequest: {
+            /** Format: date */
+            date: string;
+            name: string;
+            is_optional?: boolean;
         };
         ImportJob: {
             /** Format: uuid */
@@ -2004,6 +2854,12 @@ export interface components {
             /** @default  */
             remarks: string;
         };
+        /**
+         * @description * `accrual` - accrual
+         *     * `year_end` - year_end
+         * @enum {string}
+         */
+        JobEnum: "accrual" | "year_end";
         JobHistory: {
             /** Format: uuid */
             readonly public_id: string;
@@ -2052,12 +2908,195 @@ export interface components {
          * @enum {string}
          */
         KindEnum: "current" | "permanent";
+        LeaveJobRequest: {
+            job: components["schemas"]["JobEnum"];
+            month?: string;
+            leave_year?: number;
+        };
+        LeavePolicy: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            leave_type: string;
+            readonly leave_type_code: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            balance_mode?: components["schemas"]["BalanceModeEnum"];
+            accrual_frequency?: components["schemas"]["AccrualFrequencyEnum"];
+            /**
+             * Format: decimal
+             * @description Days credited per period.
+             */
+            accrual_amount?: string;
+            /** @description Joiners get a share of the period they join in. */
+            prorate_first_period?: boolean;
+            /** Format: decimal */
+            max_balance?: string | null;
+            /**
+             * Format: decimal
+             * @description NULL = carry all.
+             */
+            carry_forward_cap?: string | null;
+            /**
+             * Format: decimal
+             * @description Days above the carry-forward cap that are encashed at year end; rest lapse.
+             */
+            encash_cap?: string;
+            /** @description Holidays/weekly offs between leave days count as leave. */
+            sandwich_rule?: boolean;
+            allowed_in_probation?: boolean;
+            gender?: components["schemas"]["LeavePolicyGenderEnum"];
+            /** @description Empty = all employment types. */
+            employment_types?: unknown;
+            /** Format: decimal */
+            min_days_per_request?: string;
+            /** Format: decimal */
+            max_days_per_request?: string | null;
+            /** Format: decimal */
+            max_days_per_year?: string | null;
+            notice_days?: number;
+            /**
+             * Format: decimal
+             * @description How far the balance may go below zero.
+             */
+            allow_negative_days?: string;
+            /** @description How many days in the past a request may start. */
+            allow_backdated_days?: number;
+        };
+        /**
+         * @description * `any` - Any
+         *     * `female` - Female
+         *     * `male` - Male
+         * @enum {string}
+         */
+        LeavePolicyGenderEnum: "any" | "female" | "male";
+        LeavePolicyRequest: {
+            /** Format: uuid */
+            leave_type: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            balance_mode?: components["schemas"]["BalanceModeEnum"];
+            accrual_frequency?: components["schemas"]["AccrualFrequencyEnum"];
+            /**
+             * Format: decimal
+             * @description Days credited per period.
+             */
+            accrual_amount?: string;
+            /** @description Joiners get a share of the period they join in. */
+            prorate_first_period?: boolean;
+            /** Format: decimal */
+            max_balance?: string | null;
+            /**
+             * Format: decimal
+             * @description NULL = carry all.
+             */
+            carry_forward_cap?: string | null;
+            /**
+             * Format: decimal
+             * @description Days above the carry-forward cap that are encashed at year end; rest lapse.
+             */
+            encash_cap?: string;
+            /** @description Holidays/weekly offs between leave days count as leave. */
+            sandwich_rule?: boolean;
+            allowed_in_probation?: boolean;
+            gender?: components["schemas"]["LeavePolicyGenderEnum"];
+            /** @description Empty = all employment types. */
+            employment_types?: unknown;
+            /** Format: decimal */
+            min_days_per_request?: string;
+            /** Format: decimal */
+            max_days_per_request?: string | null;
+            /** Format: decimal */
+            max_days_per_year?: string | null;
+            notice_days?: number;
+            /**
+             * Format: decimal
+             * @description How far the balance may go below zero.
+             */
+            allow_negative_days?: string;
+            /** @description How many days in the past a request may start. */
+            allow_backdated_days?: number;
+        };
+        LeaveRequest: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            readonly leave_type: {
+                [key: string]: unknown;
+            };
+            /** Format: date */
+            from_date: string;
+            /** Format: date */
+            to_date: string;
+            from_session?: components["schemas"]["FromSessionEnum"];
+            to_session?: components["schemas"]["ToSessionEnum"];
+            /** Format: decimal */
+            days: string;
+            /** @description [{"date": "...", "days": 0.5}] */
+            day_breakdown?: unknown;
+            reason?: string;
+            status?: components["schemas"]["StatusB39Enum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+        };
+        LeaveType: {
+            /** Format: uuid */
+            readonly public_id: string;
+            code: string;
+            name: string;
+            is_paid?: boolean;
+            is_encashable?: boolean;
+            allow_half_day?: boolean;
+            color?: string;
+            is_active?: boolean;
+        };
+        LeaveTypeRequest: {
+            code: string;
+            name: string;
+            is_paid?: boolean;
+            is_encashable?: boolean;
+            allow_half_day?: boolean;
+            color?: string;
+            is_active?: boolean;
+        };
+        LockMonthRequest: {
+            month: string;
+            /** @default false */
+            force: boolean;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
             password: string;
             otp?: string;
         };
+        ManualDayRequest: {
+            /** Format: uuid */
+            employee: string;
+            /** Format: date */
+            work_date: string;
+            status: components["schemas"]["ManualDayStatusEnum"];
+            /** @default  */
+            remarks: string;
+        };
+        /**
+         * @description * `P` - P
+         *     * `A` - A
+         *     * `HD` - HD
+         *     * `WO` - WO
+         *     * `H` - H
+         *     * `auto` - auto
+         * @enum {string}
+         */
+        ManualDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "auto";
         Notification: {
             /** Format: uuid */
             readonly public_id: string;
@@ -2277,6 +3316,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["JobHistory"][];
         };
+        PaginatedLeaveRequestList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["LeaveRequest"][];
+        };
         PaginatedNotificationList: {
             /** @example 123 */
             count: number;
@@ -2292,6 +3346,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Notification"][];
         };
+        PaginatedPeriodList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Period"][];
+        };
         PaginatedProfileChangeList: {
             /** @example 123 */
             count: number;
@@ -2306,6 +3375,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["ProfileChange"][];
+        };
+        PaginatedRegularizationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Regularization"][];
         };
         PaginatedRoleAssignmentList: {
             /** @example 123 */
@@ -2336,6 +3420,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Role"][];
+        };
+        PaginatedShiftAssignmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ShiftAssignment"][];
+        };
+        PaginatedSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Summary"][];
         };
         PaginatedTenantList: {
             /** @example 123 */
@@ -2445,6 +3559,13 @@ export interface components {
             name?: string;
             is_active?: boolean;
         };
+        PatchedDeviceRequest: {
+            name?: string;
+            serial_number?: string;
+            /** Format: uuid */
+            branch?: string;
+            is_active?: boolean;
+        };
         PatchedDocumentRequest: {
             doc_type?: components["schemas"]["DocTypeEnum"];
             title?: string;
@@ -2472,7 +3593,7 @@ export interface components {
             last_name?: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender?: components["schemas"]["GenderEnum"];
+            gender?: components["schemas"]["Gender0acEnum"];
             marital_status?: string;
             blood_group?: string;
             nationality?: string;
@@ -2513,13 +3634,99 @@ export interface components {
             relation?: string;
             /** Format: date */
             date_of_birth?: string | null;
-            gender?: components["schemas"]["GenderEnum"] | components["schemas"]["BlankEnum"];
+            gender?: components["schemas"]["Gender0acEnum"] | components["schemas"]["BlankEnum"];
             is_dependent?: boolean;
         };
         PatchedGradeRequest: {
             code?: string;
             name?: string;
             level?: number;
+            is_active?: boolean;
+        };
+        PatchedHolidayCalendarRequest: {
+            name?: string;
+            year?: number;
+            branches?: string[];
+            holidays?: components["schemas"]["HolidayRequest"][];
+        };
+        PatchedLeavePolicyRequest: {
+            /** Format: uuid */
+            leave_type?: string;
+            /** Format: date */
+            effective_from?: string;
+            /** Format: date */
+            effective_to?: string | null;
+            balance_mode?: components["schemas"]["BalanceModeEnum"];
+            accrual_frequency?: components["schemas"]["AccrualFrequencyEnum"];
+            /**
+             * Format: decimal
+             * @description Days credited per period.
+             */
+            accrual_amount?: string;
+            /** @description Joiners get a share of the period they join in. */
+            prorate_first_period?: boolean;
+            /** Format: decimal */
+            max_balance?: string | null;
+            /**
+             * Format: decimal
+             * @description NULL = carry all.
+             */
+            carry_forward_cap?: string | null;
+            /**
+             * Format: decimal
+             * @description Days above the carry-forward cap that are encashed at year end; rest lapse.
+             */
+            encash_cap?: string;
+            /** @description Holidays/weekly offs between leave days count as leave. */
+            sandwich_rule?: boolean;
+            allowed_in_probation?: boolean;
+            gender?: components["schemas"]["LeavePolicyGenderEnum"];
+            /** @description Empty = all employment types. */
+            employment_types?: unknown;
+            /** Format: decimal */
+            min_days_per_request?: string;
+            /** Format: decimal */
+            max_days_per_request?: string | null;
+            /** Format: decimal */
+            max_days_per_year?: string | null;
+            notice_days?: number;
+            /**
+             * Format: decimal
+             * @description How far the balance may go below zero.
+             */
+            allow_negative_days?: string;
+            /** @description How many days in the past a request may start. */
+            allow_backdated_days?: number;
+        };
+        PatchedLeaveTypeRequest: {
+            code?: string;
+            name?: string;
+            is_paid?: boolean;
+            is_encashable?: boolean;
+            allow_half_day?: boolean;
+            color?: string;
+            is_active?: boolean;
+        };
+        PatchedShiftRequest: {
+            code?: string;
+            name?: string;
+            /** Format: time */
+            start_time?: string;
+            /** Format: time */
+            end_time?: string;
+            break_minutes?: number;
+            grace_in_minutes?: number;
+            grace_out_minutes?: number;
+            /** @description Worked minutes for a half day; less is absent. */
+            half_day_min_minutes?: number;
+            /** @description Worked minutes for a full day; less is a half day. */
+            full_day_min_minutes?: number;
+            /** @description Every N late marks in a month deduct half a day. 0 = no deduction. */
+            late_marks_per_half_day?: number;
+            ot_eligible?: boolean;
+            /** @description Extra minutes beyond the shift needed before OT counts. */
+            ot_after_minutes?: number;
+            is_default?: boolean;
             is_active?: boolean;
         };
         PatchedTenantRequest: {
@@ -2529,6 +3736,28 @@ export interface components {
             /** Format: email */
             admin_email?: string;
             admin_name?: string;
+        };
+        PatchedWeeklyOffPolicyRequest: {
+            name?: string;
+            rules?: unknown;
+            is_default?: boolean;
+        };
+        Period: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly month: string;
+            /** Format: date */
+            period_start: string;
+            /** Format: date */
+            period_end: string;
+            is_locked?: boolean;
+            /** Format: date-time */
+            locked_at?: string | null;
+            locked_by?: string;
+            consumed_by_payroll?: boolean;
+        };
+        ProcessMonthRequest: {
+            month: string;
         };
         ProfileChange: {
             /** Format: uuid */
@@ -2543,6 +3772,32 @@ export interface components {
         ProfileChangeRequest: {
             changes: unknown;
             reason?: string;
+        };
+        Regularization: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: date */
+            work_date: string;
+            /** Format: date-time */
+            requested_in: string;
+            /** Format: date-time */
+            requested_out: string;
+            reason: string;
+            status?: components["schemas"]["StatusB39Enum"];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        RegularizationCreateRequest: {
+            /** Format: date */
+            work_date: string;
+            /** Format: time */
+            in_time: string;
+            /** Format: time */
+            out_time: string;
+            reason: string;
         };
         Role: {
             code: string;
@@ -2603,6 +3858,74 @@ export interface components {
             last_seen_at?: string;
             readonly current: boolean;
         };
+        Shift: {
+            /** Format: uuid */
+            readonly public_id: string;
+            code: string;
+            name: string;
+            /** Format: time */
+            start_time: string;
+            /** Format: time */
+            end_time: string;
+            readonly crosses_midnight: boolean;
+            break_minutes?: number;
+            grace_in_minutes?: number;
+            grace_out_minutes?: number;
+            /** @description Worked minutes for a half day; less is absent. */
+            half_day_min_minutes?: number;
+            /** @description Worked minutes for a full day; less is a half day. */
+            full_day_min_minutes?: number;
+            /** @description Every N late marks in a month deduct half a day. 0 = no deduction. */
+            late_marks_per_half_day?: number;
+            ot_eligible?: boolean;
+            /** @description Extra minutes beyond the shift needed before OT counts. */
+            ot_after_minutes?: number;
+            is_default?: boolean;
+            is_active?: boolean;
+        };
+        ShiftAssignment: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly employee: {
+                [key: string]: unknown;
+            } | null;
+            shift: string;
+            weekly_off_policy: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        ShiftRequest: {
+            code: string;
+            name: string;
+            /** Format: time */
+            start_time: string;
+            /** Format: time */
+            end_time: string;
+            break_minutes?: number;
+            grace_in_minutes?: number;
+            grace_out_minutes?: number;
+            /** @description Worked minutes for a half day; less is absent. */
+            half_day_min_minutes?: number;
+            /** @description Worked minutes for a full day; less is a half day. */
+            full_day_min_minutes?: number;
+            /** @description Every N late marks in a month deduct half a day. 0 = no deduction. */
+            late_marks_per_half_day?: number;
+            ot_eligible?: boolean;
+            /** @description Extra minutes beyond the shift needed before OT counts. */
+            ot_after_minutes?: number;
+            is_default?: boolean;
+            is_active?: boolean;
+        };
+        /**
+         * @description * `computed` - Computed
+         *     * `manual` - Manual
+         *     * `import` - Import
+         *     * `regularized` - Regularized
+         * @enum {string}
+         */
+        SourceEnum: "computed" | "manual" | "import" | "regularized";
         State: {
             code: string;
             name: string;
@@ -2625,6 +3948,33 @@ export interface components {
          * @enum {string}
          */
         StatusB39Enum: "pending" | "approved" | "rejected" | "cancelled";
+        Summary: {
+            readonly employee: {
+                [key: string]: unknown;
+            };
+            /** Format: uuid */
+            readonly public_id: string;
+            days_in_period: number;
+            employed_days: number;
+            /** Format: decimal */
+            present_days: string;
+            weekly_offs: number;
+            holidays: number;
+            /** Format: decimal */
+            paid_leave_days: string;
+            /** Format: decimal */
+            unpaid_leave_days: string;
+            /** Format: decimal */
+            absent_days: string;
+            late_marks: number;
+            /** Format: decimal */
+            late_deduction_days: string;
+            /** Format: decimal */
+            lop_days: string;
+            /** Format: decimal */
+            paid_days: string;
+            ot_minutes: number;
+        };
         /**
          * @description * `old` - Old
          *     * `new` - New
@@ -2655,6 +4005,13 @@ export interface components {
          * @enum {string}
          */
         TenantStatusEnum: "active" | "suspended";
+        /**
+         * @description * `full` - Full
+         *     * `first_half` - First Half
+         *     * `second_half` - Second Half
+         * @enum {string}
+         */
+        ToSessionEnum: "full" | "first_half" | "second_half";
         TokenResponse: {
             access: string;
         };
@@ -2664,6 +4021,9 @@ export interface components {
         TotpDisableRequest: {
             password: string;
             code: string;
+        };
+        UnlockMonthRequest: {
+            reason: string;
         };
         UnreadCount: {
             count: number;
@@ -2684,6 +4044,18 @@ export interface components {
          * @enum {string}
          */
         VerifyDocStatusEnum: "verified" | "rejected";
+        WeeklyOffPolicy: {
+            /** Format: uuid */
+            readonly public_id: string;
+            name: string;
+            rules?: unknown;
+            is_default?: boolean;
+        };
+        WeeklyOffPolicyRequest: {
+            name: string;
+            rules?: unknown;
+            is_default?: boolean;
+        };
         _S: {
             /** Format: uuid */
             readonly public_id: string;
@@ -2795,6 +4167,889 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApprovalRequest"];
+                };
+            };
+        };
+    };
+    attendance_days_list: {
+        parameters: {
+            query: {
+                employee: string;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceDay"][];
+                };
+            };
+        };
+    };
+    attendance_days_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualDayRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManualDayRequest"];
+                "multipart/form-data": components["schemas"]["ManualDayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceDay"];
+                };
+            };
+        };
+    };
+    attendance_device_punches_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DevicePunchRequest"][];
+                "application/x-www-form-urlencoded": components["schemas"]["DevicePunchRequest"][];
+                "multipart/form-data": components["schemas"]["DevicePunchRequest"][];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePunchResult"];
+                };
+            };
+        };
+    };
+    attendance_devices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Device"][];
+                };
+            };
+        };
+    };
+    attendance_devices_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DeviceRequest"];
+                "multipart/form-data": components["schemas"]["DeviceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_devices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Device"];
+                };
+            };
+        };
+    };
+    attendance_devices_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    attendance_devices_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDeviceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDeviceRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDeviceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Device"];
+                };
+            };
+        };
+    };
+    attendance_devices_rotate_key_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_holiday_calendars_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayCalendar"][];
+                };
+            };
+        };
+    };
+    attendance_holiday_calendars_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HolidayCalendarRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HolidayCalendarRequest"];
+                "multipart/form-data": components["schemas"]["HolidayCalendarRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayCalendar"];
+                };
+            };
+        };
+    };
+    attendance_holiday_calendars_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayCalendar"];
+                };
+            };
+        };
+    };
+    attendance_holiday_calendars_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HolidayCalendarRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HolidayCalendarRequest"];
+                "multipart/form-data": components["schemas"]["HolidayCalendarRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayCalendar"];
+                };
+            };
+        };
+    };
+    attendance_holiday_calendars_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    attendance_holiday_calendars_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHolidayCalendarRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHolidayCalendarRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHolidayCalendarRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayCalendar"];
+                };
+            };
+        };
+    };
+    attendance_periods_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPeriodList"];
+                };
+            };
+        };
+    };
+    attendance_periods_summaries_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSummaryList"];
+                };
+            };
+        };
+    };
+    attendance_periods_unlock_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnlockMonthRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UnlockMonthRequest"];
+                "multipart/form-data": components["schemas"]["UnlockMonthRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Period"];
+                };
+            };
+        };
+    };
+    attendance_periods_lock_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LockMonthRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LockMonthRequest"];
+                "multipart/form-data": components["schemas"]["LockMonthRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Period"];
+                };
+            };
+        };
+    };
+    attendance_periods_status_retrieve: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM (default: current month) */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_process_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProcessMonthRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ProcessMonthRequest"];
+                "multipart/form-data": components["schemas"]["ProcessMonthRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_register_retrieve: {
+        parameters: {
+            query?: {
+                branch?: string;
+                department?: string;
+                /** @description YYYY-MM (default: current month) */
+                month?: string;
+                page?: number;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_regularizations_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRegularizationList"];
+                };
+            };
+        };
+    };
+    attendance_shift_assignments_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedShiftAssignmentList"];
+                };
+            };
+        };
+    };
+    attendance_shift_assignments_assign_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignShiftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssignShiftRequest"];
+                "multipart/form-data": components["schemas"]["AssignShiftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_shifts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Shift"][];
+                };
+            };
+        };
+    };
+    attendance_shifts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ShiftRequest"];
+                "multipart/form-data": components["schemas"]["ShiftRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Shift"];
+                };
+            };
+        };
+    };
+    attendance_shifts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Shift"];
+                };
+            };
+        };
+    };
+    attendance_shifts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ShiftRequest"];
+                "multipart/form-data": components["schemas"]["ShiftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Shift"];
+                };
+            };
+        };
+    };
+    attendance_shifts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    attendance_shifts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedShiftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedShiftRequest"];
+                "multipart/form-data": components["schemas"]["PatchedShiftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Shift"];
+                };
+            };
+        };
+    };
+    attendance_weekly_off_policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyOffPolicy"][];
+                };
+            };
+        };
+    };
+    attendance_weekly_off_policies_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WeeklyOffPolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["WeeklyOffPolicyRequest"];
+                "multipart/form-data": components["schemas"]["WeeklyOffPolicyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyOffPolicy"];
+                };
+            };
+        };
+    };
+    attendance_weekly_off_policies_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyOffPolicy"];
+                };
+            };
+        };
+    };
+    attendance_weekly_off_policies_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WeeklyOffPolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["WeeklyOffPolicyRequest"];
+                "multipart/form-data": components["schemas"]["WeeklyOffPolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyOffPolicy"];
+                };
+            };
+        };
+    };
+    attendance_weekly_off_policies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    attendance_weekly_off_policies_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedWeeklyOffPolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedWeeklyOffPolicyRequest"];
+                "multipart/form-data": components["schemas"]["PatchedWeeklyOffPolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyOffPolicy"];
                 };
             };
         };
@@ -5345,6 +7600,617 @@ export interface operations {
             };
         };
     };
+    leave_balances_retrieve: {
+        parameters: {
+            query: {
+                employee: string;
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    leave_balances_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AdjustRequest"];
+                "multipart/form-data": components["schemas"]["AdjustRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    leave_calendar_list: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM (default: current month) */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequest"][];
+                };
+            };
+        };
+    };
+    leave_jobs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveJobRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveJobRequest"];
+                "multipart/form-data": components["schemas"]["LeaveJobRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    leave_policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeavePolicy"][];
+                };
+            };
+        };
+    };
+    leave_policies_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeavePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeavePolicyRequest"];
+                "multipart/form-data": components["schemas"]["LeavePolicyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeavePolicy"];
+                };
+            };
+        };
+    };
+    leave_policies_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeavePolicy"];
+                };
+            };
+        };
+    };
+    leave_policies_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeavePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeavePolicyRequest"];
+                "multipart/form-data": components["schemas"]["LeavePolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeavePolicy"];
+                };
+            };
+        };
+    };
+    leave_policies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    leave_policies_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLeavePolicyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedLeavePolicyRequest"];
+                "multipart/form-data": components["schemas"]["PatchedLeavePolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeavePolicy"];
+                };
+            };
+        };
+    };
+    leave_requests_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLeaveRequestList"];
+                };
+            };
+        };
+    };
+    leave_requests_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequest"];
+                };
+            };
+        };
+    };
+    leave_types_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveType"][];
+                };
+            };
+        };
+    };
+    leave_types_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveTypeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveTypeRequest"];
+                "multipart/form-data": components["schemas"]["LeaveTypeRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveType"];
+                };
+            };
+        };
+    };
+    leave_types_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveType"];
+                };
+            };
+        };
+    };
+    leave_types_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaveTypeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LeaveTypeRequest"];
+                "multipart/form-data": components["schemas"]["LeaveTypeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveType"];
+                };
+            };
+        };
+    };
+    leave_types_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    leave_types_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLeaveTypeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedLeaveTypeRequest"];
+                "multipart/form-data": components["schemas"]["PatchedLeaveTypeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveType"];
+                };
+            };
+        };
+    };
+    me_attendance_retrieve: {
+        parameters: {
+            query?: {
+                /** @description YYYY-MM (default: current month) */
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_attendance_punch_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_holidays_retrieve: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_leave_balances_retrieve: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_leave_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApplyRequest"];
+                "multipart/form-data": components["schemas"]["ApplyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_leave_requests_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLeaveRequestList"];
+                };
+            };
+        };
+    };
+    me_leave_requests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ApplyRequest"];
+                "multipart/form-data": components["schemas"]["ApplyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequest"];
+                };
+            };
+        };
+    };
+    me_leave_requests_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaveRequest"];
+                };
+            };
+        };
+    };
     me_profile_retrieve: {
         parameters: {
             query?: never;
@@ -5432,6 +8298,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProfileChange"];
+                };
+            };
+        };
+    };
+    me_regularizations_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRegularizationList"];
+                };
+            };
+        };
+    };
+    me_regularizations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegularizationCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegularizationCreateRequest"];
+                "multipart/form-data": components["schemas"]["RegularizationCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Regularization"];
+                };
+            };
+        };
+    };
+    me_regularizations_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Regularization"];
                 };
             };
         };

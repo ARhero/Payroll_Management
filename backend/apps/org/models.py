@@ -37,6 +37,9 @@ class Company(TenantScopedModel):
     state = models.ForeignKey(State, null=True, blank=True, on_delete=models.PROTECT)
     employee_code_prefix = models.CharField(max_length=10, default="EMP")
     next_employee_number = models.PositiveIntegerField(default=1)
+    leave_year_start_month = models.PositiveSmallIntegerField(
+        default=1, help_text="1 = January (calendar year), 4 = April (financial year)"
+    )
     is_active = models.BooleanField(default=True)
 
     class Meta(TenantScopedModel.Meta):

@@ -42,6 +42,8 @@ class StepSpec:
     role_code: str | None = None
     user_id: int | None = None
     sla_hours: int | None = None
+    # When nobody else can approve this step (e.g. no manager), ask holders of this role.
+    fallback_role_code: str | None = None
 
 
 @dataclass
@@ -130,7 +132,11 @@ def _pick_workflow(module: str, company_id: int, amount: Decimal | None) -> Appr
 
 
 def _build_steps(
-    module: str, company_id: int, requester_employee_id: int | None, amount: Decimal | None
+    module: str,
+    company_id: int,
+    requester_employee_id: int | None,
+    amount: Decimal | None,
+    requester_id: int | None = None,
 ) -> tuple[ApprovalWorkflow | None, list[dict[str, Any]]]:
     workflow = _pick_workflow(module, company_id, amount)
     specs: list[dict[str, Any]] = []
@@ -152,6 +158,7 @@ def _build_steps(
                     "role_code": default.role_code,
                     "user_id": default.user_id,
                     "sla_hours": default.sla_hours,
+                    "fallback_role_code": default.fallback_role_code,
                 }
             )
     steps: list[dict[str, Any]] = []
@@ -164,6 +171,13 @@ def _build_steps(
             role_id=spec.get("role_id"),
             user_id=spec.get("user_id"),
         )
+        ids = [i for i in ids if i != requester_id]  # nobody approves their own request
+        if not ids and spec.get("fallback_role_code"):
+            ids = [
+                i
+                for i in _role_holder_ids(spec["fallback_role_code"], None, company_id)
+                if i != requester_id
+            ]
         if not ids:
             continue  # e.g. no manager: step is skipped rather than blocking forever
         steps.append({**spec, "sequence": len(steps) + 1, "approver_ids": ids})
@@ -200,7 +214,9 @@ def submit(
         content_type=content_type, object_id=obj.pk, status=ApprovalRequest.Status.PENDING
     ).exists():
         raise WorkflowError("this item is already awaiting approval")
-    workflow, steps = _build_steps(module, company_id, requester_employee_id, amount)
+    workflow, steps = _build_steps(
+        module, company_id, requester_employee_id, amount, requester_id=requester.pk
+    )
     req = ApprovalRequest.objects.create(
         tenant_id=requester.tenant_id or obj.tenant_id,  # type: ignore[attr-defined]
         company_id=company_id,

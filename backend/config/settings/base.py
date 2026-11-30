@@ -195,6 +195,14 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.employees.tasks.sync_job_assignments",
         "schedule": 60 * 60,  # hourly; idempotent, applies rows effective today
     },
+    "process-recent-attendance": {
+        "task": "apps.attendance.tasks.process_recent_days",
+        "schedule": 60 * 60,  # hourly; marks absences once a day has passed
+    },
+    "leave-accruals": {
+        "task": "apps.leave.tasks.run_due_accruals",
+        "schedule": 6 * 60 * 60,  # acts only on the 1st of a month; idempotent
+    },
 }
 
 CACHES = {
@@ -223,6 +231,7 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 24  # seconds; also used for new-employee inv
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
 TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
 OTP_TOTP_ISSUER = "Payrolls"
+ATTENDANCE_REGULARIZATION_DAYS = env.int("ATTENDANCE_REGULARIZATION_DAYS", default=30)
 
 # --------------------------------------------------------------------------- PII encryption
 # Comma-separated Fernet keys; the first encrypts, all decrypt (rotation). See DECISIONS D-005.

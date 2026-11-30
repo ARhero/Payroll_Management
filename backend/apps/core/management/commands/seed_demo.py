@@ -14,6 +14,7 @@ from typing import Any
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
 from apps.core import context
 from apps.core.models import Role, RoleAssignment, Tenant, User
@@ -164,15 +165,28 @@ class Command(BaseCommand):
 
     def handle(self, *args: Any, **opts: Any) -> None:
         context.set_tenant(context.UNSET)
+        self.rng = random.Random(opts["seed"])
         if Tenant.objects.filter(slug=DEMO_SLUG).exists():
             self.stdout.write(self.style.WARNING("Demo organisation already exists."))
-            self._print_logins()
-            return
-        self.rng = random.Random(opts["seed"])
-        with transaction.atomic():
-            self._seed()
-        self.stdout.write(self.style.SUCCESS("Demo data created."))
+        else:
+            with transaction.atomic():
+                self._seed()
+            self.stdout.write(self.style.SUCCESS("Demo data created."))
+        self._seed_phase2()
         self._print_logins()
+
+    def _seed_phase2(self) -> None:
+        """Time & leave data (Phase 2). Skipped per company once present, so the command
+        also upgrades an organisation seeded by an earlier phase."""
+        from apps.attendance import demo
+        from apps.org.models import Company
+
+        start = (timezone.localdate().replace(day=1) - dt.timedelta(days=62)).replace(day=1)
+        for company in Company.all_tenants.filter(tenant__slug=DEMO_SLUG).order_by("id"):
+            with transaction.atomic(), context.tenant_context(company.tenant_id, company.pk):
+                stats = demo.seed_company(company, self.rng, start)
+            if stats:
+                self.stdout.write(f"  {company}: attendance from {start:%d-%m-%Y}, {stats}")
 
     # ------------------------------------------------------------------------ helpers
     def _pan(self) -> str:

@@ -84,7 +84,7 @@ check_untyped_defs = true
 exclude = ["migrations/"]
 
 [[tool.mypy.overrides]]
-module = ["apps.*.engine.*", "apps.core.money"]
+module = ["apps.*.engine", "apps.*.engine.*", "apps.core.money"]
 disallow_untyped_defs = true
 disallow_any_generics = true
 
@@ -127,14 +127,21 @@ include_external_packages = true
 [[tool.importlinter.contracts]]
 name = "Calculation engines are pure (no Django, no I/O libraries)"
 type = "forbidden"
-source_modules = ["apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine"]
+source_modules = [
+    "apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine",
+    "apps.attendance.engine", "apps.leave.engine",
+]
 forbidden_modules = ["django", "rest_framework", "celery", "redis", "psycopg", "storages", "weasyprint"]
 
 [[tool.importlinter.contracts]]
 name = "Engines only depend on other engines and core.money"
 type = "forbidden"
-source_modules = ["apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine"]
+source_modules = [
+    "apps.payroll.engine", "apps.statutory.engine", "apps.tax.engine",
+    "apps.attendance.engine", "apps.leave.engine",
+]
 forbidden_modules = [
-    "apps.core.models", "apps.org", "apps.employees", "apps.attendance", "apps.leave",
+    "apps.core.models", "apps.org", "apps.employees",
     "apps.payroll.models", "apps.tax.models", "apps.statutory.models", "apps.compliance",
+    "apps.attendance.models", "apps.leave.models",
 ]

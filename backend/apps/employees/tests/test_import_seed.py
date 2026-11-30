@@ -49,9 +49,8 @@ def test_template_has_required_columns(org_a):
     ws = load_workbook(io.BytesIO(res.content))["data"]
     headers = [c.value for c in ws[1]]
     assert "first_name*" in headers and "date_of_joining*" in headers
-    assert client_for(org_a.admin).get("/api/v1/imports/kinds/").json() == [
-        {"kind": "employees", "title": "Employees"}
-    ]
+    kinds = client_for(org_a.admin).get("/api/v1/imports/kinds/").json()
+    assert {"kind": "employees", "title": "Employees"} in kinds
 
 
 def test_import_good_and_bad_rows_produces_error_report(org_a, django_capture_on_commit_callbacks):
