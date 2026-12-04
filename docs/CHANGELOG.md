@@ -13,6 +13,10 @@
 - Signing in after someone else used the same browser no longer fails with "You have no access to that company"; the remembered company is dropped.
 - `EMAIL_BACKEND` can be set from the environment.
 
+### Deployment
+- **On-premises guide** (`docs/DEPLOY_ONPREM.md`) with `docker-compose.prod.yml`: Caddy for HTTPS (automatic Let's Encrypt certificates) on your domain, plus a files subdomain for downloads, gunicorn, Celery worker and beat, PostgreSQL, Redis and MinIO. Migrations and static files run on every start, and `deploy/backup.sh` makes nightly database and file backups.
+- nginx in the web image keeps the proxy's `X-Forwarded-Proto`, so Django sees HTTPS behind Caddy (no redirect loop).
+
 ### How to try it
 1. Open http://localhost:5173/login and choose **Create your organisation**.
 2. Fill in the form. Under Docker, open the link from Mailpit (http://localhost:8025). Without Docker, run the API with `EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend` and copy the link from its log.

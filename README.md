@@ -9,7 +9,11 @@ Multi-tenant HRMS, Payroll, Statutory Compliance (PF, ESI, PT, LWF, TDS) and Emp
 - Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md)
 - Conventions for contributors and Claude Code: [CLAUDE.md](CLAUDE.md)
 
-## Run everything with Docker
+## Run it on your own server
+
+For production on your own hardware, with HTTPS on your domain via Caddy, backups and updates, follow **[docs/DEPLOY_ONPREM.md](docs/DEPLOY_ONPREM.md)** (`docker-compose.prod.yml`, `deploy/`).
+
+## Run everything with Docker (development)
 
 ```
 docker compose up --build

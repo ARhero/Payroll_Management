@@ -25,7 +25,7 @@ FROM base AS prod
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
-RUN useradd --create-home app && chown -R app /app
+RUN useradd --create-home app && mkdir -p /app/staticfiles && chown -R app /app
 USER app
 ENV DJANGO_SETTINGS_MODULE=config.settings.prod
 EXPOSE 8000

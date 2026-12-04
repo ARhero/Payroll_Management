@@ -1,0 +1,164 @@
+# Production stack for one on-premises server, with Caddy for HTTPS (docs/DEPLOY_ONPREM.md).
+#
+#   cp deploy/env.prod.example .env.prod      # then fill in every value
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+#
+# Internet -> Caddy :443 (TLS) -> web (nginx: app + /api proxy) -> api (gunicorn)
+#                           \-> FILES_DOMAIN -> minio (payslips, exports, documents)
+# Only Caddy publishes ports. Everything else stays on the internal network.
+
+name: payrolls
+
+x-backend: &backend
+  build:
+    context: ./backend
+    target: prod
+  image: payrolls-api:latest
+  restart: unless-stopped
+  env_file: [.env.prod]
+  volumes:
+    # read-only: only used when Caddy issues its own certificates (AWS_CA_BUNDLE, guide s8)
+    - caddy-data:/caddy:ro
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DATABASE_URL: postgres://payrolls:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/payrolls
+    REDIS_URL: redis://redis:6379/0
+    # The API signs download links for this address, so it must be the public one. Caddy
+    # answers it inside this network too (see the alias below): no hairpin NAT needed.
+    S3_ENDPOINT_URL: https://${FILES_DOMAIN:?set FILES_DOMAIN}
+    S3_ACCESS_KEY: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER}
+    S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+    S3_BUCKET: payrolls
+    DJANGO_ALLOWED_HOSTS: ${APP_DOMAIN:?set APP_DOMAIN}
+    CSRF_TRUSTED_ORIGINS: https://${APP_DOMAIN}
+    CORS_ALLOWED_ORIGINS: https://${APP_DOMAIN}
+    FRONTEND_URL: https://${APP_DOMAIN}
+    TRUST_X_FORWARDED_FOR: "true" # Caddy replaces any client-sent X-Forwarded-For
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      FILES_DOMAIN: ${FILES_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates: keep this volume
+      - caddy-config:/config
+      - static:/srv/static:ro
+    networks:
+      default:
+        aliases:
+          - ${FILES_DOMAIN} # lets the API reach the file store by its public name
+
+  web:
+    build:
+      context: ./frontend
+      target: prod
+    image: payrolls-web:latest
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:8000
+    depends_on: [api]
+
+  # One-off on every start: database migrations and Django's static files (admin pages).
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: >
+      sh -c "uv run --no-sync python manage.py migrate --noinput &&
+             uv run --no-sync python manage.py collectstatic --noinput"
+    volumes:
+      - caddy-data:/caddy:ro
+      - static:/app/staticfiles
+
+  api:
+    <<: *backend
+    command: >
+      uv run --no-sync gunicorn config.wsgi:application -b 0.0.0.0:8000
+      -w ${API_WORKERS:-4} --timeout 120 --forwarded-allow-ips="*"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *backend
+    command: >
+      uv run --no-sync celery -A config worker -l info
+      -Q default,payroll,reports,mail --max-tasks-per-child 200
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  beat:
+    <<: *backend
+    command: uv run --no-sync celery -A config beat -l info
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: payrolls
+      POSTGRES_USER: payrolls
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payrolls -d payrolls"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes: [minio-data:/data]
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    restart: "no"
+    depends_on: [minio]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    entrypoint: >
+      sh -c "until mc alias set local http://minio:9000 \"$$MINIO_ROOT_USER\" \"$$MINIO_ROOT_PASSWORD\"; do sleep 1; done &&
+             mc mb --ignore-existing local/payrolls &&
+             mc anonymous set none local/payrolls"
+
+volumes:
+  pg-data:
+  redis-data:
+  minio-data:
+  static:
+  caddy-data:
+  caddy-config:

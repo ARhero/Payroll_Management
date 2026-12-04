@@ -1,0 +1,40 @@
+# Caddy: HTTPS certificates (Let's Encrypt, renewed automatically) and routing.
+# APP_DOMAIN, FILES_DOMAIN and ACME_EMAIL come from .env.prod via docker-compose.prod.yml.
+# Guide: docs/DEPLOY_ONPREM.md
+
+{
+	email {$ACME_EMAIL}
+	# Internal-only server (no inbound internet)? See "Certificates without internet access"
+	# in the guide, e.g. use `local_certs` here or your company's certificates.
+}
+
+# The app: web (nginx) serves the screens and passes /api to the API.
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	# Django admin styles and scripts, collected by the migrate service
+	handle_path /static/* {
+		root * /srv/static
+		file_server
+	}
+
+	reverse_proxy web:80
+
+	log {
+		output stdout
+		format console
+	}
+}
+
+# Payslips, exports and documents. Links are pre-signed and expire after a few minutes;
+# the bucket itself is private.
+{$FILES_DOMAIN} {
+	reverse_proxy minio:9000
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}
+
+# Plain http:// requests are redirected to https:// automatically.
