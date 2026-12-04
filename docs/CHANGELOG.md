@@ -1,5 +1,22 @@
 # Changelog
 
+## Self-service sign-up (2026-12-05)
+
+### Added
+- **Create your organisation** from the sign-in page (D-057). Enter the company name, your name, email and password, and confirm the emailed link. You are signed in as Company Admin of a new, empty organisation. Off in production unless `SIGNUP_ENABLED=true`.
+- **`manage.py create_organisation`** for servers with sign-up off. It prints a set-password link for the admin.
+- **Company tab** on Organisation: legal name, PAN, TAN, CIN, GSTIN, registered address and state, PF and ESI codes, employee code prefix.
+- **Getting started checklist** on Home for Company Admins, until the company is set up.
+- New organisations start with system pay heads, a Standard salary structure, a general shift, Leave without pay, letter templates and an onboarding checklist.
+
+### Changed
+- Signing in after someone else used the same browser no longer fails with "You have no access to that company"; the remembered company is dropped.
+- `EMAIL_BACKEND` can be set from the environment.
+
+### How to try it
+1. Open http://localhost:5173/login and choose **Create your organisation**.
+2. Fill in the form. Under Docker, open the link from Mailpit (http://localhost:8025). Without Docker, run the API with `EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend` and copy the link from its log.
+3. You land on Home with the checklist. Start with **Add company details**.
 ## Phase 8 — Reports, dashboards, hardening (2026-11-30)
 
 ### Added

@@ -1700,6 +1700,73 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/auth/signup/:
+    get:
+      operationId: auth_signup_status
+      description: |-
+        Self-service sign-up: a new organisation with its first company and Company Admin.
+        Nothing is created until the emailed link is opened (SignupVerifyView).
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignupStatus'
+          description: ''
+    post:
+      operationId: auth_signup_create
+      description: |-
+        Self-service sign-up: a new organisation with its first company and Company Admin.
+        Nothing is created until the emailed link is opened (SignupVerifyView).
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          description: No response body
+  /api/v1/auth/signup/verify/:
+    post:
+      operationId: auth_signup_verify_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupVerifyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignupVerifyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SignupVerifyRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+          description: ''
   /api/v1/auth/totp/confirm/:
     post:
       operationId: auth_totp_confirm_create
@@ -19376,6 +19443,44 @@ components:
       - end_time
       - name
       - start_time
+    SignupRequest:
+      type: object
+      properties:
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+      required:
+      - company_name
+      - email
+      - full_name
+      - password
+    SignupStatus:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+      required:
+      - enabled
+    SignupVerifyRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+      required:
+      - token
     SkipEmiRequest:
       type: object
       properties:

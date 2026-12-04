@@ -26,6 +26,8 @@ type AuthContextValue = {
   status: Status;
   me: Me | null;
   login: (email: string, password: string, otp?: string) => Promise<void>;
+  /** Start a session from an access token another endpoint issued (sign-up verification). */
+  acceptSession: (access: string) => Promise<void>;
   logout: () => Promise<void>;
   switchCompany: (publicId: string) => Promise<void>;
   reload: () => Promise<void>;
@@ -79,17 +81,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [queryClient],
   );
 
+  const acceptSession = useCallback(
+    async (access: string) => {
+      setAccessToken(access);
+      queryClient.clear();
+      try {
+        await loadMe();
+      } catch (e) {
+        // the remembered company belongs to someone who used this browser before
+        if (e instanceof ApiError && e.status === 403 && getCompanyId()) {
+          setCompanyId(null);
+          await loadMe();
+        } else throw e;
+      }
+    },
+    [loadMe, queryClient],
+  );
+
   const login = useCallback(
     async (email: string, password: string, otp?: string) => {
       const { access } = await api<{ access: string }>('/auth/login/', {
         method: 'POST',
         body: { email, password, ...(otp ? { otp } : {}) },
       });
-      setAccessToken(access);
-      queryClient.clear();
-      await loadMe();
+      await acceptSession(access);
     },
-    [loadMe, queryClient],
+    [acceptSession],
   );
 
   const logout = useCallback(async () => {
@@ -129,6 +146,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       status,
       me,
       login,
+      acceptSession,
       logout,
       switchCompany,
       reload: loadMe,
@@ -139,7 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return scopes.some((s) => (rank[s] ?? 0) >= (rank[scope] ?? 0));
       },
     };
-  }, [status, me, login, logout, switchCompany, loadMe]);
+  }, [status, me, login, acceptSession, logout, switchCompany, loadMe]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

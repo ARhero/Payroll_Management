@@ -6,6 +6,7 @@ import { Spinner } from '@/components/ui';
 import { AccessPage, AuditPage, NotificationsPage } from '@/features/admin/AdminPages';
 import { ApprovalsPage } from '@/features/approvals/ApprovalsPage';
 import { ForgotPasswordPage, LoginPage, ResetPasswordPage } from '@/features/auth/LoginPage';
+import { SignupPage, SignupVerifyPage } from '@/features/auth/SignupPage';
 import { EmployeeCreatePage } from '@/features/employees/EmployeeCreatePage';
 import { EmployeeDetailPage } from '@/features/employees/EmployeeDetailPage';
 import { EmployeeListPage } from '@/features/employees/EmployeeListPage';
@@ -122,6 +123,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/signup/verify" element={<SignupVerifyPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/careers/:companyId" element={<CareersPage />} />
       <Route path="/offer/:token" element={<OfferResponsePage />} />

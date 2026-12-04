@@ -9,7 +9,6 @@ from django.db import transaction
 from django.db.models import Q, QuerySet
 from django.http import HttpResponse
 from django.utils import timezone
-from django.utils.text import slugify
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
 from rest_framework import mixins, permissions, serializers, status, viewsets
 from rest_framework.decorators import action
@@ -661,28 +660,18 @@ class TenantViewSet(viewsets.ModelViewSet):
 
     @transaction.atomic
     def perform_create(self, serializer: Any) -> None:
-        from apps.org.models import Company
+        from apps.core.organisations import create_organisation
 
         data = serializer.validated_data
-        base = slugify(data["name"])[:50] or "org"
-        slug, n = base, 1
-        while Tenant.objects.filter(slug=slug).exists():
-            n += 1
-            slug = f"{base}-{n}"
-        tenant = Tenant.objects.create(name=data["name"], slug=slug)
-        company = Company.all_tenants.create(tenant=tenant, legal_name=data["company_name"])
-        admin = User.objects.create_user(
-            data["admin_email"], None, tenant=tenant, full_name=data["admin_name"]
+        org = create_organisation(
+            name=data["name"],
+            company_name=data["company_name"],
+            admin_email=data["admin_email"],
+            admin_name=data["admin_name"],
+            actor_id=self.request.user.pk,
         )
-        RoleAssignment.all_tenants.create(
-            tenant=tenant,
-            user=admin,
-            role=Role.objects.get(code="company_admin", tenant=None),
-            company=company,
-            scope="company",
-        )
-        serializer.instance = tenant
-        audit.record("create", tenant, tenant_id=tenant.pk, after={"name": tenant.name})
+        serializer.instance = org.tenant
+        admin = org.admin
         transaction.on_commit(
             lambda: notifications.send_email_now(
                 [admin.email],

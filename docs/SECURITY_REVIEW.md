@@ -26,7 +26,7 @@ Scope: backend API (Django/DRF), frontend SPA, production web server config, dep
 | Audit | Append-only audit log (database trigger refuses UPDATE/DELETE): who, what, before/after, IP, request id. Report exports and unmasked PII are audited. |
 | Transport and headers | HSTS (1 year, subdomains), secure cookies, SSL redirect, X-Frame-Options DENY. API responses: no-store, CSP `default-src 'none'; frame-ancestors 'none'`. SPA: strict CSP (self only), Permissions-Policy and COOP via nginx. |
 | CSRF/CORS | API uses bearer tokens. The refresh cookie is SameSite=Strict and the refresh call needs a custom header. CORS allows only listed origins, and CSRF trusted origins come from the environment. |
-| Abuse | Public endpoints (careers, offer response) are throttled. Search and report previews are bounded (search needs at least 2 characters and returns 8 results per group; previews show 500 rows; PDFs are capped at 3,000 rows). |
+| Abuse | Public endpoints (careers, offer response, sign-up) are throttled. Sign-up creates nothing until the email is verified, gives the same answer for existing emails, and can be turned off (`SIGNUP_ENABLED`, D-057). Search and report previews are bounded (search needs at least 2 characters and returns 8 results per group; previews show 500 rows; PDFs are capped at 3,000 rows). |
 | Secrets | None in the repository. Production refuses to start without encryption keys. |
 
 ## Findings

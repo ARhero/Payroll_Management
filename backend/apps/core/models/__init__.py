@@ -1,6 +1,6 @@
 from .audit import AuditLog
 from .base import BaseModel, CompanyScopedModel, TenantManager, TenantScopedModel
-from .identity import Tenant, User, UserSession
+from .identity import SignupRequest, Tenant, User, UserSession
 from .notifications import ImportJob, Notification
 from .rbac import Permission, Role, RoleAssignment, Scope
 from .workflow import (
@@ -26,6 +26,7 @@ __all__ = [
     "Role",
     "RoleAssignment",
     "Scope",
+    "SignupRequest",
     "Tenant",
     "TenantManager",
     "TenantScopedModel",

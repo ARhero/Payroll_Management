@@ -172,3 +172,90 @@ describe('signed-in shell', () => {
     });
   });
 });
+
+describe('self-service sign-up', () => {
+  const anonymous = (extra: Handler) =>
+    mockFetch((url, init) => {
+      if (url.includes('/auth/refresh/'))
+        return json({ error: { code: 'x', message: '', fields: {} } }, 401);
+      return extra(url, init);
+    });
+
+  it('links to sign-up from the sign-in page and sends the verification email', async () => {
+    let posted: Record<string, string> | undefined;
+    anonymous((url, init) => {
+      if (url.endsWith('/auth/signup/') && init.method === 'POST') {
+        posted = JSON.parse(String(init.body)) as Record<string, string>;
+        return new Response(null, { status: 202 });
+      }
+      if (url.endsWith('/auth/signup/')) return json({ enabled: true });
+      return undefined;
+    });
+    renderAt('/login');
+    fireEvent.click(await screen.findByRole('link', { name: 'Create your organisation' }));
+    fireEvent.change(await screen.findByLabelText(/Company legal name/), {
+      target: { value: 'Newco Private Limited' },
+    });
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Asha Owner' } });
+    fireEvent.change(screen.getByLabelText('Work email'), {
+      target: { value: 'asha@newco.test' },
+    });
+    fireEvent.change(screen.getByLabelText('Password'), {
+      target: { value: 'Sunrise-Ledger-2026' },
+    });
+    fireEvent.change(screen.getByLabelText('Confirm password'), {
+      target: { value: 'Sunrise-Ledger-2026' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Create organisation' }));
+    expect(await screen.findByRole('heading', { name: 'Check your email' })).toBeInTheDocument();
+    expect(posted).toEqual({
+      company_name: 'Newco Private Limited',
+      full_name: 'Asha Owner',
+      email: 'asha@newco.test',
+      password: 'Sunrise-Ledger-2026',
+    });
+  });
+
+  it('says so when sign-up is turned off', async () => {
+    anonymous((url) => (url.endsWith('/auth/signup/') ? json({ enabled: false }) : undefined));
+    renderAt('/signup');
+    expect(await screen.findByText(/Sign-up is turned off/)).toBeInTheDocument();
+  });
+
+  it('verifies the link once, signs in and shows the setup checklist', async () => {
+    const admin: Me = {
+      ...ME,
+      employee: null,
+      user: { ...ME.user, full_name: 'Asha Owner' },
+      permissions: { 'org.edit': ['company'] }, // no dashboards: just the checklist
+    };
+    let verified = 0;
+    let signedIn = false;
+    mockFetch((url, init) => {
+      if (url.includes('/auth/refresh/'))
+        return signedIn
+          ? json({ access: 'token-2' })
+          : json({ error: { code: 'x', message: '', fields: {} } }, 401);
+      if (url.includes('/auth/signup/verify/')) {
+        verified += 1;
+        expect(JSON.parse(String(init.body))).toEqual({ token: 'abc123' });
+        signedIn = true;
+        return json({ access: 'token-2' }, 201);
+      }
+      if (url.includes('/auth/me/')) return json(admin);
+      if (url.includes('/companies/c1/'))
+        return json({ state: 'KA', tan: '', pan_masked: null });
+      return undefined;
+    });
+    renderAt('/signup/verify?token=abc123');
+    expect(
+      await screen.findByRole('heading', { name: 'Welcome! Let’s set up Alpha Pvt Ltd' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Add company details/ })).toHaveAttribute(
+      'href',
+      '/admin/org?tab=company',
+    );
+    expect(screen.getByText('0 of 6 done', { exact: false })).toBeInTheDocument();
+    expect(verified).toBe(1);
+  });
+});

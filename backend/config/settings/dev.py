@@ -19,3 +19,6 @@ if not FIELD_ENCRYPTION_KEYS:
     ]
 if not BLIND_INDEX_KEY:
     BLIND_INDEX_KEY = f"dev-blind-index:{SECRET_KEY}"
+
+# dev: sign-up on (emails go to Mailpit under docker compose)
+SIGNUP_ENABLED = env.bool("SIGNUP_ENABLED", default=True)

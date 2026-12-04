@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   Badge,
@@ -23,6 +24,8 @@ import {
 import { api, ApiError } from '@/lib/api';
 
 import { useStates } from '../employees/hooks';
+
+import { CompanyDetails } from './CompanyDetails';
 
 type FieldDef = {
   name: string;
@@ -280,20 +283,26 @@ function MasterTable({ def }: { def: MasterDef }) {
 }
 
 export function OrgMastersPage() {
-  const [tab, setTab] = useState(MASTERS[0]!.key);
-  const def = MASTERS.find((m) => m.key === tab)!;
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('tab') ?? 'company';
+  const tab =
+    requested === 'company' || MASTERS.some((m) => m.key === requested) ? requested : 'company';
+  const def = MASTERS.find((m) => m.key === tab);
   return (
     <>
       <PageHeader
         title="Organisation"
-        description="Branches (their state drives PT and LWF), departments, designations, grades and cost centres."
+        description="Company details, branches (their state drives PT and LWF), departments, designations, grades and cost centres."
       />
       <Tabs
         value={tab}
-        onChange={setTab}
-        tabs={MASTERS.map((m) => ({ value: m.key, label: m.label }))}
+        onChange={(value) => setParams({ tab: value }, { replace: true })}
+        tabs={[
+          { value: 'company', label: 'Company' },
+          ...MASTERS.map((m) => ({ value: m.key, label: m.label })),
+        ]}
       />
-      <MasterTable key={def.key} def={def} />
+      {def ? <MasterTable key={def.key} def={def} /> : <CompanyDetails />}
     </>
   );
 }

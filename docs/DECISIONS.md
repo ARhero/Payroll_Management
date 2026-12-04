@@ -334,3 +334,15 @@ Playwright runs one journey: HR onboards an employee, then payroll assigns salar
 - **Setup:** it uses its own database (`payrolls_e2e`), rebuilt before each run with `seed_demo --open-last-month`, which leaves the last completed month without locked attendance or payroll. It also starts its own API and Vite servers.
 - **API exception:** the new joiner's attendance is entered through the attendance API, as a device or import would. Every other step goes through the UI.
 - **Running against an existing app:** set `E2E_BASE_URL` to use a running app with no reset and no servers.
+
+## D-057 Self-service sign-up — Accepted
+
+Organisations could only be created by a platform admin through the API. Anyone setting the product up for their own company had no way in without demo data.
+- **Sign-up page** (`/signup`, linked from sign-in): company legal name, your name, work email and password. The person becomes the Company Admin of a new organisation with one company.
+- **Nothing is created until the email is verified.** A `SignupRequest` holds the details (password already hashed, only a SHA-256 of the link token) for `SIGNUP_LINK_TTL_HOURS` (24). Opening the link creates the organisation and signs the admin in. The link works once; the row is locked while it is used, and the stored password hash is cleared afterwards.
+- **No account discovery:** signing up with an email that already has an account returns the same response; that address gets a "you already have an account" email instead of a link.
+- **Switch:** `SIGNUP_ENABLED`, off by default in production settings (a single-company install does not want strangers creating organisations on its server) and on in dev. Throttled at 10 per hour per IP.
+- **One code path:** sign-up, the platform admin API and the new `create_organisation` command all call `apps.core.organisations.create_organisation`, which also applies starter configuration (system pay heads and a "Standard" salary structure, general shift and weekly-off policy, Leave without pay, letter templates, onboarding checklist) inside the new tenant's context.
+- **Company details screen:** the Organisation page gains a Company tab (legal name, PAN, TAN, CIN, GSTIN, address and state, PF/ESI codes, employee code prefix). The API existed; there was no screen.
+- **Getting started checklist** on Home for Company Admins, computed from live data and hidden once every step is done.
+- Not done: billing, plans, or a platform admin screen for suspending organisations.

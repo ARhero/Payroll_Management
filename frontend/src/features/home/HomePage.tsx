@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { CheckSquare, Network, User, Users } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '@/app/auth';
 import { Card, PageHeader } from '@/components/ui';
@@ -16,6 +16,8 @@ import {
 } from '../dashboards/Dashboards';
 import { CelebrationsCard, MyAssetsCard } from '../engagement/AssetsPolicies';
 import { MyOnboardingCard } from '../lifecycle/LifecyclePages';
+
+import { SetupChecklist } from './SetupChecklist';
 
 function Tile({
   to,
@@ -48,6 +50,7 @@ function Tile({
 
 export function HomePage() {
   const { me, can } = useAuth();
+  const [params] = useSearchParams();
   const inbox = useQuery({
     queryKey: ['approvals', 'inbox'],
     queryFn: () => api<Paginated<ApprovalRequest>>('/approvals/', { query: { box: 'inbox' } }),
@@ -77,6 +80,7 @@ export function HomePage() {
         title={`Hello, ${first}`}
         description={me?.company ? `You are working in ${me.company.name}.` : undefined}
       />
+      <SetupChecklist welcome={params.has('welcome')} />
       {me?.employee && (
         <div className="mb-4">
           <MyOnboardingCard />

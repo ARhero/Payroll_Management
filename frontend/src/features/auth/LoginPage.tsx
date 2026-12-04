@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useLocation } from 'react-router-dom';
@@ -32,6 +33,7 @@ export function AuthShell({ title, children }: { title: string; children: React.
 export function LoginPage() {
   const { status, login } = useAuth();
   const location = useLocation();
+  const signup = useSignupEnabled();
   const [needOtp, setNeedOtp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const form = useForm<Values>({
@@ -100,6 +102,14 @@ export function LoginPage() {
           </Link>
         </p>
       </form>
+      {signup.data?.enabled && (
+        <p className="mt-4 border-t border-slate-200 pt-4 text-center text-sm text-slate-600">
+          New to Payrolls?{' '}
+          <Link to="/signup" className="text-indigo-700 hover:underline">
+            Create your organisation
+          </Link>
+        </p>
+      )}
     </AuthShell>
   );
 }
@@ -231,4 +241,14 @@ export function safeRedirect(target: string | undefined | null): string {
   if (!target || !target.startsWith('/') || target.startsWith('//') || target.includes('\\'))
     return '/';
   return target;
+}
+
+/** Whether this installation lets anyone create an organisation (SIGNUP_ENABLED). */
+export function useSignupEnabled() {
+  return useQuery({
+    queryKey: ['signup-status'],
+    queryFn: () => api<{ enabled: boolean }>('/auth/signup/'),
+    staleTime: Infinity,
+    retry: false,
+  });
 }

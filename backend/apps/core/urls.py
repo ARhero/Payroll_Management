@@ -40,6 +40,8 @@ urlpatterns = [
         auth.PasswordResetConfirmView.as_view(),
         name="auth-password-reset-confirm",
     ),
+    path("auth/signup/", auth.SignupView.as_view(), name="auth-signup"),
+    path("auth/signup/verify/", auth.SignupVerifyView.as_view(), name="auth-signup-verify"),
     path("auth/totp/setup/", auth.TotpSetupView.as_view(), name="auth-totp-setup"),
     path("auth/totp/confirm/", auth.TotpConfirmView.as_view(), name="auth-totp-confirm"),
     path("auth/totp/disable/", auth.TotpDisableView.as_view(), name="auth-totp-disable"),

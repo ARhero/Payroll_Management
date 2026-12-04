@@ -154,7 +154,12 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 50,
     "COERCE_DECIMAL_TO_STRING": True,
     "DATE_FORMAT": "%Y-%m-%d",
-    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "anon": "60/min", "public": "30/min"},
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/min",
+        "anon": "60/min",
+        "public": "30/min",
+        "signup": "10/hour",
+    },
 }
 
 SIMPLE_JWT = {
@@ -219,7 +224,7 @@ CACHES = {
 }
 
 # --------------------------------------------------------------------------- email
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
 EMAIL_HOST = env("EMAIL_HOST", default="localhost")
 EMAIL_PORT = env.int("EMAIL_PORT", default=1025)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
@@ -235,6 +240,10 @@ AUTH_COOKIE_PATH = "/api/v1/auth/"
 AUTH_COOKIE_SECURE = env.bool("AUTH_COOKIE_SECURE", default=True)
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24  # seconds; also used for new-employee invite links
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+# Self-service sign-up (D-057): anyone can create an organisation after verifying their email.
+# Off by default; turn on for a hosted service, leave off for a single-company install.
+SIGNUP_ENABLED = env.bool("SIGNUP_ENABLED", default=False)
+SIGNUP_LINK_TTL_HOURS = env.int("SIGNUP_LINK_TTL_HOURS", default=24)
 TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
 OTP_TOTP_ISSUER = "Payrolls"
 ATTENDANCE_REGULARIZATION_DAYS = env.int("ATTENDANCE_REGULARIZATION_DAYS", default=30)

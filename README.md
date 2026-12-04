@@ -31,6 +31,22 @@ docker compose exec api uv run python manage.py seed_demo
 
 Optional overrides: copy `.env.example` to `.env`.
 
+## Set up your own company
+
+Demo data is optional. On an empty database there are two ways in:
+
+- **Sign up in the app** (when `SIGNUP_ENABLED=true`, the default in dev): open the sign-in page, choose **Create your organisation**, and confirm the emailed link (in Mailpit under Docker). You are signed in as the Company Admin, and a **Getting started** checklist on Home walks you through company details, branches, departments, leave and holidays, payroll settings and adding employees.
+- **From the command line** (for a single-company server with sign-up off):
+
+  ```
+  uv run python manage.py create_organisation --company "Your Company Private Limited" \
+      --admin-email you@yourcompany.in --admin-name "Your Name"
+  ```
+
+  It prints a link to set the admin's password (and emails it unless `--no-email`).
+
+Indian statutory rules (PF, ESI, PT, LWF, income tax, bonus, gratuity, due dates) are loaded by the migrations and shared by every organisation.
+
 ## Run without Docker
 
 Needs Python 3.12 + [uv](https://docs.astral.sh/uv/), Node 22+, and a local PostgreSQL 16 and Redis.

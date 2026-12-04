@@ -4,12 +4,17 @@ password change/reset, TOTP setup. See ARCHITECTURE.md s4 and DECISIONS D-002.""
 from __future__ import annotations
 
 import base64
+import hashlib
+import secrets
 from datetime import timedelta
 from typing import cast
 
 from django.conf import settings
+from django.contrib.auth.hashers import make_password
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
 from django.utils import timezone
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
@@ -28,7 +33,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from apps.core import audit, notifications
 from apps.core.api.base import CompanyContextMixin, error_response
 from apps.core.middleware import bind_user, client_ip
-from apps.core.models import User, UserSession
+from apps.core.models import SignupRequest, User, UserSession
 
 REFRESH_HEADER = "X-Refresh"  # custom header: blocks cross-site form posts to cookie endpoints
 
@@ -462,3 +467,148 @@ class TotpDisableView(CompanyContextMixin, APIView):
         device.delete()
         audit.record("mfa_disabled", request.user)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+# ----------------------------------------------------------------------------- sign-up (D-057)
+def _signup_token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+class SignupSerializer(serializers.Serializer):
+    company_name = serializers.CharField(max_length=200)
+    full_name = serializers.CharField(max_length=150)
+    email = serializers.EmailField()
+    password = serializers.CharField(trim_whitespace=False)
+
+    def validate(self, attrs: dict) -> dict:
+        attrs["email"] = attrs["email"].strip().lower()
+        candidate = User(email=attrs["email"], full_name=attrs["full_name"])
+        try:
+            validate_password(attrs["password"], candidate)
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({"password": list(e.messages)}) from e
+        return attrs
+
+
+SignupStatus = inline_serializer("SignupStatus", {"enabled": serializers.BooleanField()})
+
+
+class SignupView(APIView):
+    """Self-service sign-up: a new organisation with its first company and Company Admin.
+    Nothing is created until the emailed link is opened (SignupVerifyView)."""
+
+    authentication_classes: list[type] = []
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "signup"
+
+    def get_throttles(self) -> list:
+        return super().get_throttles() if self.request.method == "POST" else []
+
+    @extend_schema(responses={200: SignupStatus}, operation_id="auth_signup_status")
+    def get(self, request: Request) -> Response:
+        return Response({"enabled": settings.SIGNUP_ENABLED})
+
+    @extend_schema(request=SignupSerializer, responses={202: None})
+    def post(self, request: Request) -> Response:
+        if not settings.SIGNUP_ENABLED:
+            return error_response(
+                "signup_disabled", "Sign-up is turned off. Ask your administrator.", 403
+            )
+        s = SignupSerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        data = s.validated_data
+        if User.objects.filter(email__iexact=data["email"]).exists():
+            # Same response as a new sign-up, so the form cannot be used to find accounts.
+            notifications.send_email_now(
+                [data["email"]],
+                "You already have a Payrolls account",
+                "Someone (probably you) tried to sign up with this email, but it already has "
+                f"an account. Sign in at {settings.FRONTEND_URL}/login, or reset your "
+                f"password at {settings.FRONTEND_URL}/forgot-password.\n\n"
+                "If this was not you, you can ignore this email.",
+            )
+            return Response(status=status.HTTP_202_ACCEPTED)
+        token = secrets.token_urlsafe(32)
+        hours = settings.SIGNUP_LINK_TTL_HOURS
+        SignupRequest.objects.create(
+            email=data["email"],
+            full_name=data["full_name"].strip(),
+            company_name=data["company_name"].strip(),
+            password_hash=make_password(data["password"]),
+            token_hash=_signup_token_hash(token),
+            expires_at=timezone.now() + timedelta(hours=hours),
+            ip=client_ip(request),
+        )
+        notifications.send_email_now(
+            [data["email"]],
+            "Confirm your email to create your Payrolls organisation",
+            f"Hello {data['full_name'].strip()},\n\n"
+            f"Open this link to confirm your email and create {data['company_name'].strip()} "
+            f"on Payrolls (valid for {hours} hours):\n\n"
+            f"{settings.FRONTEND_URL}/signup/verify?token={token}\n\n"
+            "If you did not sign up, ignore this email and nothing will be created.",
+        )
+        return Response(status=status.HTTP_202_ACCEPTED)
+
+
+class SignupVerifyView(APIView):
+    authentication_classes: list[type] = []
+    permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "signup"
+
+    @extend_schema(
+        request=inline_serializer("SignupVerify", {"token": serializers.CharField()}),
+        responses={201: TokenResponse},
+    )
+    def post(self, request: Request) -> Response:
+        from apps.core.organisations import create_organisation
+
+        if not settings.SIGNUP_ENABLED:
+            return error_response(
+                "signup_disabled", "Sign-up is turned off. Ask your administrator.", 403
+            )
+        token = str(request.data.get("token", ""))
+        invalid = ("invalid_link", "This link is invalid, expired or already used. Sign up again.")
+        try:
+            with transaction.atomic():
+                # row lock: opening the link twice at once creates one organisation
+                pending = (
+                    SignupRequest.objects.select_for_update()
+                    .filter(
+                        token_hash=_signup_token_hash(token),
+                        completed_at__isnull=True,
+                        expires_at__gt=timezone.now(),
+                    )
+                    .first()
+                    if token
+                    else None
+                )
+                if pending is None:
+                    return error_response(*invalid, status.HTTP_400_BAD_REQUEST)
+                org = create_organisation(
+                    name=pending.company_name,
+                    company_name=pending.company_name,
+                    admin_email=pending.email,
+                    admin_name=pending.full_name,
+                    password_hash=pending.password_hash,
+                )
+                pending.completed_at = timezone.now()
+                pending.password_hash = ""  # no longer needed
+                pending.save(update_fields=["completed_at", "password_hash"])
+        except ValueError:
+            return error_response(
+                "account_exists",
+                "An account with this email already exists. Sign in instead.",
+                status.HTTP_409_CONFLICT,
+            )
+        user = org.admin
+        user.last_login = timezone.now()
+        user.save(update_fields=["last_login"])
+        bind_user(user)
+        _, refresh = issue_tokens(user, request)
+        audit.record("login", user, tenant_id=user.tenant_id, actor_id=user.pk)
+        response = Response({"access": str(refresh.access_token)}, status=status.HTTP_201_CREATED)
+        set_refresh_cookie(response, refresh)
+        return response
