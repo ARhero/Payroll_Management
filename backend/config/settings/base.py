@@ -134,8 +134,19 @@ AWS_S3_REGION_NAME = env("S3_REGION", default="ap-south-1")
 AWS_DEFAULT_ACL = None
 AWS_QUERYSTRING_AUTH = True  # private objects, pre-signed URLs only
 AWS_QUERYSTRING_EXPIRE = env.int("S3_SIGNED_URL_TTL", default=300)
+# FILE_STORAGE: "s3" (MinIO/S3, pre-signed URLs; the Docker setups) or "local" (a folder on this
+# server, signed expiring links served by the API; the Windows installs without Docker, D-058).
+FILE_STORAGE = env("FILE_STORAGE", default="s3")
+FILE_STORAGE_ROOT = env("FILE_STORAGE_ROOT", default=str(BASE_DIR / "media"))
+if FILE_STORAGE == "local":
+    _default_storage = {
+        "BACKEND": "apps.core.storage.SignedFileSystemStorage",
+        "OPTIONS": {"location": FILE_STORAGE_ROOT},
+    }
+else:
+    _default_storage = {"BACKEND": "storages.backends.s3.S3Storage"}
 STORAGES = {
-    "default": {"BACKEND": "storages.backends.s3.S3Storage"},
+    "default": _default_storage,
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024

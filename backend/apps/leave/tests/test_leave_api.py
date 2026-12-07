@@ -198,7 +198,9 @@ def test_policy_limits_and_probation(org_a):
     services.adjust(dev, lt, year_of(org_a, TODAY), D("10"), "credit")
     p = services.preview(dev, lt, weekday_ahead(1), weekday_ahead(1))
     assert any("in advance" in e for e in p.errors)
-    start = weekday_ahead(20)
+    start = weekday_ahead(5)
+    if (start + dt.timedelta(days=4)).year != start.year:  # late December: stay in one leave year
+        start = weekday_ahead((dt.date(start.year + 1, 1, 5) - TODAY).days)
     p = services.preview(dev, lt, start, start + dt.timedelta(days=4))
     assert any("At most 2" in e for e in p.errors)
     dev.status = "probation"

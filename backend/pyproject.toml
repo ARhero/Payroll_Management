@@ -24,6 +24,7 @@ dependencies = [
     "pandas>=2.2",
     "jinja2>=3.1",
     "gunicorn>=23.0",
+    "waitress>=3.0",
 ]
 
 [dependency-groups]
@@ -99,7 +100,7 @@ module = ["conftest", "apps.*.tests.*"]
 ignore_errors = true
 
 [[tool.mypy.overrides]]
-module = ["environ.*", "openpyxl.*", "celery.*", "factory.*", "weasyprint.*", "storages.*", "django_otp.*", "django_celery_beat.*"]
+module = ["environ.*", "openpyxl.*", "celery.*", "factory.*", "weasyprint.*", "storages.*", "django_otp.*", "django_celery_beat.*", "waitress.*"]
 ignore_missing_imports = true
 
 [tool.django-stubs]

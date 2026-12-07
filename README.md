@@ -9,7 +9,34 @@ Multi-tenant HRMS, Payroll, Statutory Compliance (PF, ESI, PT, LWF, TDS) and Emp
 - Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md)
 - Conventions for contributors and Claude Code: [CLAUDE.md](CLAUDE.md)
 
-## Run it on your own server
+## Quick start on Windows (no Docker)
+
+| | Do this | You get |
+|---|---|---|
+| **Your PC, for development or a trial** | Double-click **`setup-local.bat`** | Everything installed and started at http://localhost:5173 |
+| **A Windows server, for production** | Clone to `C:\Payrolls`, double-click **`setup-prod.bat`** | The app at `https://your-domain` as Windows services, with nightly backups |
+
+Both ask for administrator rights, install only what is missing using winget, and are safe to run again.
+
+**`setup-local.bat`** installs Git, uv + Python 3.12, Node.js LTS, PostgreSQL 16, Memurai (Redis for Windows) and Mailpit. It then:
+- creates the database and `backend\.env`;
+- installs the packages and creates the tables;
+- offers to load demo data;
+- opens the app.
+
+Later, start everything with **`start-local.bat`**. Each part runs in its own window; close the windows to stop it.
+
+| Service | URL |
+|---|---|
+| App | http://localhost:5173 |
+| API docs (Swagger) | http://localhost:8000/api/v1/docs/ |
+| Emails (Mailpit: sign-up and password links) | http://localhost:8025 |
+
+**`setup-prod.bat`** asks for your domain, SMTP details, company and admin login. It installs PostgreSQL 16, Memurai, Caddy (automatic HTTPS), NSSM and the PDF libraries, then runs the API, background worker, scheduler and Caddy as services that start at boot. To update, run `git pull`, then `setup-prod.bat` again. Full guide: **[docs/DEPLOY_WINDOWS.md](docs/DEPLOY_WINDOWS.md)**.
+
+Without Docker, uploaded and generated files are kept in a folder and downloaded through signed links that expire after 5 minutes (`FILE_STORAGE=local`, D-058). Docker setups use MinIO.
+
+## Run it on your own Linux server (Docker)
 
 For production on your own hardware, with HTTPS on your domain via Caddy, backups and updates, follow **[docs/DEPLOY_ONPREM.md](docs/DEPLOY_ONPREM.md)** (`docker-compose.prod.yml`, `deploy/`).
 
@@ -39,8 +66,8 @@ Optional overrides: copy `.env.example` to `.env`.
 
 Demo data is optional. On an empty database there are two ways in:
 
-- **Sign up in the app** (when `SIGNUP_ENABLED=true`, the default in dev): open the sign-in page, choose **Create your organisation**, and confirm the emailed link (in Mailpit under Docker). You are signed in as the Company Admin, and a **Getting started** checklist on Home walks you through company details, branches, departments, leave and holidays, payroll settings and adding employees.
-- **From the command line** (for a single-company server with sign-up off):
+- **Sign up in the app** (when `SIGNUP_ENABLED=true`, the default in dev): open the sign-in page, choose **Create your organisation**, and confirm the emailed link (in Mailpit at http://localhost:8025). You are signed in as the Company Admin, and a **Getting started** checklist on Home walks you through company details, branches, departments, leave and holidays, payroll settings and adding employees.
+- **From the command line** (for a single-company server with sign-up off; `setup-prod.bat` asks and runs this for you):
 
   ```
   uv run python manage.py create_organisation --company "Your Company Private Limited" \
@@ -51,9 +78,9 @@ Demo data is optional. On an empty database there are two ways in:
 
 Indian statutory rules (PF, ESI, PT, LWF, income tax, bonus, gratuity, due dates) are loaded by the migrations and shared by every organisation.
 
-## Run without Docker
+## Run without Docker (manual, any OS)
 
-Needs Python 3.12 + [uv](https://docs.astral.sh/uv/), Node 22+, and a local PostgreSQL 16 and Redis.
+On Windows, `setup-local.bat` does all of this for you. Elsewhere you need Python 3.12 + [uv](https://docs.astral.sh/uv/), Node 22+, and a local PostgreSQL 16 and Redis. Set `FILE_STORAGE=local` in `backend/.env` unless you run MinIO or S3.
 
 ```
 cd backend

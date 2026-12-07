@@ -9,7 +9,7 @@ Browser ──HTTPS──> Caddy (ports 80/443)
                                          api, worker, beat ──> PostgreSQL, Redis, MinIO
 ```
 
-Everything runs in Docker from `docker-compose.prod.yml`. Only Caddy is exposed to the network.
+Everything runs in Docker from `docker-compose.prod.yml`. Only Caddy is exposed to the network. On a Windows server without Docker, use [DEPLOY_WINDOWS.md](DEPLOY_WINDOWS.md) instead.
 
 ## 1. What you need
 

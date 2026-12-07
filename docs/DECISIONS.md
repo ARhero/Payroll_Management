@@ -346,3 +346,27 @@ Organisations could only be created by a platform admin through the API. Anyone 
 - **Company details screen:** the Organisation page gains a Company tab (legal name, PAN, TAN, CIN, GSTIN, address and state, PF/ESI codes, employee code prefix). The API existed; there was no screen.
 - **Getting started checklist** on Home for Company Admins, computed from live data and hidden once every step is done.
 - Not done: billing, plans, or a platform admin screen for suspending organisations.
+
+## D-058 Local file storage with signed links — Accepted
+
+The open-source MinIO server is archived and its Windows binaries are no longer downloadable (dl.min.io answers 410 Gone). Installs without Docker need another place for payslips, exports and documents.
+- **`FILE_STORAGE=local`** stores files in a folder (`FILE_STORAGE_ROOT`; `backend/media` in dev, `C:\ProgramData\Payrolls\files` on a Windows server). The default stays `s3` (MinIO/S3, pre-signed URLs) for the Docker setups.
+- **Links work like S3 pre-signed URLs.** `url()` returns `/api/v1/files/<token>/`, where the token is the file name signed with `SECRET_KEY` and a timestamp (`django.core.signing`, salt `payrolls.files.v1`). The API hands a link out only after its own permission checks, and it expires after `S3_SIGNED_URL_TTL` seconds (300). No session is needed to open it, so `window.open` keeps working.
+- **Same origin, so content is restricted.** Files are served from the app's own domain, not a separate files domain. Only PDFs, images, plain text and HTML render in the browser. The HTML (payslip/letter fallback when WeasyPrint is missing) and plain text get `Content-Security-Policy: sandbox` with no scripts. Everything else, including SVG and JavaScript, is sent as `application/octet-stream` attachments with `nosniff`. PDFs get only `frame-ancestors 'none'`, because a stricter policy can stop Chrome's PDF viewer.
+- **Benefit for small installs:** one domain, no object store to run, and backups are a folder copy.
+- **Follow-up:** the Docker setups still pin 2025 MinIO images. They keep working, but get no security fixes. Moving them to `FILE_STORAGE=local` (on a volume) or another S3-compatible store is open.
+
+## D-059 Windows installs without Docker — Accepted
+
+Requested: one script to set up a developer PC and one to set up a production server, both on Windows without Docker.
+- **Scripts:** `setup-local.bat`, `start-local.bat` and `setup-prod.bat` in the repository root are thin wrappers around `deploy/windows/*.ps1` (Windows PowerShell 5.1). Batch alone is too fragile for secrets, `.env` files and service configuration. Every script is idempotent: re-running keeps data, settings and keys, and `setup-prod.bat` after `git pull` is the update procedure.
+- **Packages from winget:** Git, uv (which installs Python 3.12), Node.js LTS, PostgreSQL 16 (EDB installer, unattended, generated admin password), Memurai (Redis-compatible), Mailpit (dev) and NSSM (prod). Caddy is downloaded from caddyserver.com.
+- **Production on Windows:**
+  - **Web server:** waitress replaces gunicorn, which does not run on Windows. It runs through `python -m config.waitress_serve` and trusts `X-Forwarded-For`/`-Proto` from 127.0.0.1 only. Waitress drops those headers by default, which would cause a redirect loop behind Caddy.
+  - **Background jobs:** the Celery worker uses `-P threads -c 4`, because Windows has no `fork()`.
+  - **Services:** NSSM runs the API, worker, scheduler and Caddy as auto-start Windows services, with rotating logs in `C:\ProgramData\Payrolls\logs`.
+  - **Front door:** Caddy serves `frontend/dist` and Django's static files itself and proxies `/api` and `/django-admin`, with the same security headers as the nginx image.
+  - **Access and backups:** `C:\ProgramData\Payrolls` and `backend\.env` are readable only by Administrators and SYSTEM. A scheduled task runs `backup.ps1` nightly.
+- **PDFs:** WeasyPrint needs Pango. The production script installs MSYS2 and `mingw-w64-x86_64-pango` and points `WEASYPRINT_DLL_DIRECTORIES` at it. If a test render fails, it sets `PDF_BACKEND=html` and says so. Dev PCs use the existing HTML fallback.
+- **Redis on Windows:** Memurai Developer is free for development and testing. For production, buy a Memurai licence, or set `REDIS_URL` to a Redis server elsewhere.
+- **Not verified end to end:** the installers were not run on this machine, because that would install system software. The Caddy → waitress → Django chain (prod settings, local storage, signed downloads, SPA routes, admin static files, HTTP→HTTPS redirect) was run here with the same Caddyfile on local certificates.

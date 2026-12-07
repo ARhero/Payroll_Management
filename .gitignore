@@ -36,3 +36,7 @@ frontend/blob-report/
 # production
 .env.prod
 backups/
+
+# Windows setup without Docker (setup-local.bat): tools and data for this PC
+.local/
+backend/media/

@@ -1,5 +1,20 @@
 # Changelog
 
+## Windows setup without Docker (2026-12-07)
+
+### Added
+- **`setup-local.bat`** installs and sets up a developer PC: Git, uv + Python 3.12, Node.js LTS, PostgreSQL 16, Memurai (Redis), Mailpit, the database, `backend\.env`, packages, migrations and optional demo data. It then starts the app. **`start-local.bat`** starts it again later.
+- **`setup-prod.bat`** installs a production server on Windows: PostgreSQL 16, Memurai, Caddy with automatic HTTPS, the PDF libraries (MSYS2 + Pango), and the API (waitress), Celery worker and scheduler as auto-start Windows services. It also adds a nightly backup task and creates your company. Re-run it after `git pull` to update (D-059). Guide: `docs/DEPLOY_WINDOWS.md`.
+- **Local file storage** (`FILE_STORAGE=local`, D-058). Files are kept in a folder and downloaded through signed links that expire after `S3_SIGNED_URL_TTL`, like S3 pre-signed URLs. It is used by the Windows installs, because MinIO no longer publishes server downloads. The Docker setups are unchanged.
+- `python -m config.waitress_serve`: the Windows production web server. It trusts the proxy headers from Caddy on 127.0.0.1 only.
+
+### Fixed
+- A leave test picked dates in the next leave year when run in December.
+
+### How to try it
+1. On a Windows PC, double-click `setup-local.bat` and accept the prompts. The app opens at http://localhost:5173. Emails are at http://localhost:8025.
+2. Upload an employee document, then download it: the link is `/api/v1/files/...` and stops working after 5 minutes.
+
 ## Self-service sign-up (2026-12-05)
 
 ### Added

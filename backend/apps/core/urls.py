@@ -3,6 +3,7 @@ from rest_framework.routers import SimpleRouter
 
 from .api import auth
 from .api import views as v
+from .storage import download as file_download
 from .views import HealthView
 
 router = SimpleRouter()
@@ -19,6 +20,8 @@ router.register("platform/tenants", v.TenantViewSet, basename="platform-tenant")
 urlpatterns = [
     path("", v.HealthAwareRoot.as_view(), name="api-root"),
     path("health/", HealthView.as_view(), name="health"),
+    # signed, expiring download links when FILE_STORAGE=local (D-058)
+    path("files/<str:token>/", file_download, name="file-download"),
     path("auth/login/", auth.LoginView.as_view(), name="auth-login"),
     path("auth/refresh/", auth.RefreshView.as_view(), name="auth-refresh"),
     path("auth/logout/", auth.LogoutView.as_view(), name="auth-logout"),

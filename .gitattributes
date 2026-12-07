@@ -2,3 +2,7 @@
 *.png binary
 *.pdf binary
 *.xlsx binary
+# Windows scripts need CRLF (cmd.exe misreads LF-only batch files)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

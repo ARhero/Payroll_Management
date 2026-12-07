@@ -1,0 +1,68 @@
+# Caddy for a Windows server without Docker (setup-prod.bat). HTTPS certificates from
+# Let's Encrypt, renewed automatically. The service sets APP_DOMAIN, ACME_EMAIL,
+# PAYROLLS_ROOT (the repository) and PAYROLLS_DATA (C:/ProgramData/Payrolls), forward slashes.
+# Guide: docs/DEPLOY_WINDOWS.md
+
+{
+	email {$ACME_EMAIL}
+	# Internal-only server (no inbound internet)? Add `local_certs` here; see the guide.
+}
+
+# One address for everything: the built screens (frontend/dist), /api and the Django admin.
+# Payslips and documents download through /api/v1/files/<signed link>/ (D-058).
+{$APP_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	# Same policy as the Docker image's nginx: everything comes from this host. Not on file
+	# downloads: the API sets their headers (Chrome's PDF viewer fails under this policy).
+	@page not path /api/v1/files/*
+	header @page {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy same-origin
+	}
+
+	@backend path /api/* /django-admin/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8000 {
+			transport http {
+				read_timeout 120s
+			}
+		}
+	}
+
+	# Django admin styles and scripts (collectstatic)
+	handle_path /static/* {
+		root * {$PAYROLLS_ROOT}/backend/staticfiles
+		file_server
+	}
+
+	# The single-page app: unknown paths (/reports/ctc, /me/pay ...) load index.html
+	handle {
+		root * {$PAYROLLS_ROOT}/frontend/dist
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@shell not path /assets/*
+		header @shell Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output file {$PAYROLLS_DATA}/logs/caddy-access.log {
+			roll_size 20MiB
+			roll_keep 10
+		}
+	}
+}
+
+# Plain http:// requests are redirected to https:// automatically.
