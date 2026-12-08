@@ -62,6 +62,20 @@ docker compose exec api uv run python manage.py seed_demo
 
 Optional overrides: copy `.env.example` to `.env`.
 
+## Demo logins
+
+After loading demo data (`seed_demo`, or the demo option in `setup-local.bat`), every login uses the password **`Demo@Pass2026`**.
+
+| Login | Email |
+|---|---|
+| Platform admin (all organisations) | `superadmin@payrolls.demo` |
+| Company admin, Kalinga Tech | `admin@kalingatech.demo` |
+| Company admin, Utkal Precision | `admin@utkalprecision.demo` |
+
+The HR manager, payroll admin, finance, reporting manager, employee and recruiter logins are generated employees (`firstname.lastname@kalingatech.demo`); `seed_demo` prints them all when it finishes. Every demo employee can sign in to self-service with their work email and the same password.
+
+> This password is public. Load demo data only on your own PC, never on a server other people can reach.
+
 ## Set up your own company
 
 Demo data is optional. On an empty database there are two ways in:
