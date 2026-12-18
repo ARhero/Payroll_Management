@@ -470,10 +470,46 @@ class AttendanceDaySerializer(serializers.ModelSerializer):
 
 
 class ManualDaySerializer(serializers.Serializer):
+    """Either a `status` (P, A, HD, WO, H; `auto` removes the override) or `in_time` and
+    `out_time`, which the shift rules turn into a status."""
+
     employee = serializers.UUIDField()
     work_date = serializers.DateField()
+    status = serializers.ChoiceField(
+        choices=["P", "A", "HD", "WO", "H", "auto"], required=False, allow_blank=True
+    )
+    in_time = serializers.TimeField(required=False, allow_null=True)
+    out_time = serializers.TimeField(required=False, allow_null=True)
+    remarks = serializers.CharField(required=False, allow_blank=True, default="")
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        has_times = attrs.get("in_time") is not None or attrs.get("out_time") is not None
+        if has_times:
+            if attrs.get("status"):
+                raise serializers.ValidationError("Give either a status or in/out times, not both.")
+            if attrs.get("in_time") is None:
+                raise serializers.ValidationError({"in_time": "Enter the in time."})
+            if attrs.get("out_time") is None:
+                raise serializers.ValidationError({"out_time": "Enter the out time."})
+        elif not attrs.get("status"):
+            raise serializers.ValidationError({"status": "Choose a status or enter times."})
+        return attrs
+
+
+class BulkDaysSerializer(serializers.Serializer):
+    employees = serializers.ListField(
+        child=serializers.UUIDField(), min_length=1, max_length=services.BULK_MAX_CELLS
+    )
+    from_date = serializers.DateField()
+    to = serializers.DateField()
     status = serializers.ChoiceField(choices=["P", "A", "HD", "WO", "H", "auto"])
     remarks = serializers.CharField(required=False, allow_blank=True, default="")
+    only_working_days = serializers.BooleanField(required=False, default=True)
+
+
+class BulkDaysResultSerializer(serializers.Serializer):
+    updated = serializers.IntegerField()
+    skipped = serializers.IntegerField()
 
 
 class AttendanceDayView(CompanyContextMixin, APIView):
@@ -509,14 +545,50 @@ class AttendanceDayView(CompanyContextMixin, APIView):
     def post(self, request: Request) -> Response:
         s = ManualDaySerializer(data=request.data)
         s.is_valid(raise_exception=True)
-        employee = employee_in_scope(request, str(s.validated_data["employee"]), "attendance.edit")
-        day = services.set_day_manually(
-            employee,
-            s.validated_data["work_date"],
-            s.validated_data["status"],
-            s.validated_data["remarks"],
-        )
+        data = s.validated_data
+        employee = employee_in_scope(request, str(data["employee"]), "attendance.edit")
+        if data.get("in_time") is not None:
+            day = services.set_day_times(
+                employee, data["work_date"], data["in_time"], data["out_time"], data["remarks"]
+            )
+        else:
+            day = services.set_day_manually(
+                employee, data["work_date"], data["status"], data["remarks"]
+            )
         return Response(AttendanceDaySerializer(day).data)
+
+
+class BulkDaysView(CompanyContextMixin, APIView):
+    """HR marks a status for many employees over a date range in one go."""
+
+    permission_module = "attendance"
+
+    def get_permission_code(self, request: Request) -> str | None:
+        return "attendance.edit"
+
+    @extend_schema(request=BulkDaysSerializer, responses=BulkDaysResultSerializer)
+    def post(self, request: Request) -> Response:
+        s = BulkDaysSerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        data = s.validated_data
+        wanted = {str(u) for u in data["employees"]}
+        employees = list(
+            employees_for(request.user.pk, request.company.pk, request.perms, "attendance.edit")
+            .filter(public_id__in=wanted)
+            .order_by("employee_code")
+        )
+        if len(employees) != len(wanted):
+            raise Http404("One or more employees were not found.")
+        result = services.set_days_bulk(
+            request.company,
+            employees,
+            data["from_date"],
+            data["to"],
+            data["status"],
+            data["remarks"],
+            data["only_working_days"],
+        )
+        return Response(result)
 
 
 class RegisterView(CompanyContextMixin, APIView):

@@ -370,3 +370,10 @@ Requested: one script to set up a developer PC and one to set up a production se
 - **PDFs:** WeasyPrint needs Pango. The production script installs MSYS2 and `mingw-w64-x86_64-pango` and points `WEASYPRINT_DLL_DIRECTORIES` at it. If a test render fails, it sets `PDF_BACKEND=html` and says so. Dev PCs use the existing HTML fallback.
 - **Redis on Windows:** Memurai Developer is free for development and testing. For production, buy a Memurai licence, or set `REDIS_URL` to a Redis server elsewhere.
 - **Not verified end to end:** the installers were not run on this machine, because that would install system software. The Caddy → waitress → Django chain (prod settings, local storage, signed downloads, SPA routes, admin static files, HTTP→HTTPS redirect) was run here with the same Caddyfile on local certificates.
+
+## D-060 Manual attendance by HR: in/out times and bulk marking — Accepted
+
+- **In/out times entered by HR** are stored as an *approved* `RegularizationRequest` (no approval workflow, since HR is the approver), not as extra punches. That way the entered times *replace* the day's punches, including a wrong one, and the shift rules decide Present / Half day / late / overtime as for any regularisation. The day shows as `regularized`. If several approved regularisations exist for one day, the newest wins (they are loaded in id order).
+- **Bulk marking** (`POST /attendance/days/bulk/`) applies `set_day_manually` to each employee/day, so every cell gets its own audit row. It is all or nothing, limited to 31 days and 5,000 cells per request, and never covers future dates or locked months. By default it skips weekly offs, holidays, leave and days outside employment, so marking "Present" for a week does not erase a Sunday or approved leave.
+- **Excel/CSV import** already existed (Bulk import → Attendance, in/out times or a status); the register now links to it.
+- `ErrorMessage` now lists an API error's field messages, so a form that has no input for the failing field still says what is wrong instead of only "Please correct the errors."

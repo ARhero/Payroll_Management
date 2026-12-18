@@ -210,9 +210,10 @@ def load_context(
         ctx.punches.setdefault(emp_id, []).append(at)
     for times in ctx.punches.values():
         times.sort()
+    # Oldest first, so the latest approved times for a day (e.g. an HR correction) win.
     for r in RegularizationRequest.objects.filter(
         employee_id__in=ids, work_date__range=(start, end), status="approved"
-    ):
+    ).order_by("pk"):
         ctx.regularized[(r.employee_id, r.work_date)] = (r.requested_in, r.requested_out)
     for emp_id, day, locked, source in AttendanceDay.objects.filter(
         employee_id__in=ids, work_date__range=(start, end)
@@ -478,6 +479,116 @@ def set_day_manually(
     )
     audit.record("update" if before else "create", day, before=before, after=audit.snapshot(day))
     return day
+
+
+@transaction.atomic
+def set_day_times(
+    employee: Employee,
+    work_date: dt.date,
+    in_time: dt.time,
+    out_time: dt.time,
+    remarks: str,
+) -> AttendanceDay:
+    """HR enters in/out times for a day (forgot to punch, wrong punch). Stored as an approved
+    regularisation, so the times replace that day's punches and the shift rules work out
+    Present / Half day / late / overtime as usual (D-060)."""
+    assert_unlocked(employee.company_id, work_date, work_date)
+    if work_date > today():
+        raise ValidationError({"work_date": "Cannot set attendance for a future date."})
+    if work_date < employee.date_of_joining or (
+        employee.date_of_leaving is not None and work_date > employee.date_of_leaving
+    ):
+        raise ValidationError({"work_date": "The employee was not employed on this date."})
+    if not remarks.strip():
+        raise ValidationError({"remarks": "Give a reason for the manual change."})
+    requested_in = _aware(work_date, in_time)
+    out_day = work_date + dt.timedelta(days=1) if out_time <= in_time else work_date
+    requested_out = _aware(out_day, out_time)
+    existing = AttendanceDay.objects.filter(employee=employee, work_date=work_date).first()
+    before = audit.snapshot(existing) if existing else None
+    req = RegularizationRequest.objects.create(
+        tenant_id=employee.tenant_id,
+        company_id=employee.company_id,
+        employee=employee,
+        work_date=work_date,
+        requested_in=requested_in,
+        requested_out=requested_out,
+        reason=remarks[:300],
+        status=RegularizationRequest.Status.APPROVED,
+    )
+    audit.record("create", req, after=audit.snapshot(req))
+    if existing and existing.source in (AttendanceDay.Source.MANUAL, AttendanceDay.Source.IMPORT):
+        existing.source = AttendanceDay.Source.COMPUTED
+        existing.save(update_fields=["source", "updated_at"])
+    process_employee_dates(employee, [work_date])
+    day = AttendanceDay.objects.get(employee=employee, work_date=work_date)
+    audit.record("update" if before else "create", day, before=before, after=audit.snapshot(day))
+    return day
+
+
+BULK_MAX_DAYS = 31
+BULK_MAX_CELLS = 5000
+NON_WORKING = {
+    DayStatus.WEEKLY_OFF,
+    DayStatus.HOLIDAY,
+    DayStatus.LEAVE,
+    DayStatus.UNPAID_LEAVE,
+    DayStatus.NOT_EMPLOYED,
+}
+
+
+@transaction.atomic
+def set_days_bulk(
+    company: Company,
+    employees: list[Employee],
+    start: dt.date,
+    end: dt.date,
+    status: str,
+    remarks: str,
+    only_working_days: bool = True,
+) -> dict[str, int]:
+    """Mark many employees and/or days at once (e.g. a site without punching, or a day the
+    device was down). With `only_working_days`, weekly offs, holidays and leave days are
+    left alone. All or nothing: any error rolls the whole batch back."""
+    if end < start:
+        raise ValidationError({"to": "The end date is before the start date."})
+    if end > today():
+        raise ValidationError({"to": "Cannot set attendance for a future date."})
+    days = (end - start).days + 1
+    if days > BULK_MAX_DAYS:
+        raise ValidationError({"to": f"Mark at most {BULK_MAX_DAYS} days at a time."})
+    if not employees:
+        raise ValidationError({"employees": "Choose at least one employee."})
+    if len(employees) * days > BULK_MAX_CELLS:
+        raise ValidationError(
+            {"employees": f"Too many cells at once (limit {BULK_MAX_CELLS}); narrow it down."}
+        )
+    if status != "auto" and status not in MANUAL_FRACTIONS:
+        raise ValidationError({"status": "Use P, A, HD, WO, H or auto."})
+    if status != "auto" and not remarks.strip():
+        raise ValidationError({"remarks": "Give a reason for the manual change."})
+    assert_unlocked(company.pk, start, end)
+    # Make sure every day has a computed row, so offs, holidays and leave are known.
+    process_range(company, start, end, [e.pk for e in employees])
+    current = {
+        (emp_id, day): day_status
+        for emp_id, day, day_status in AttendanceDay.objects.filter(
+            employee__in=employees, work_date__range=(start, end)
+        ).values_list("employee_id", "work_date", "status")
+    }
+    updated = skipped = 0
+    for employee in employees:
+        for day in daterange(start, end):
+            employed = employee.date_of_joining <= day and (
+                employee.date_of_leaving is None or day <= employee.date_of_leaving
+            )
+            off = current.get((employee.pk, day)) in NON_WORKING
+            if not employed or (only_working_days and status != "auto" and off):
+                skipped += 1
+                continue
+            set_day_manually(employee, day, status, remarks)
+            updated += 1
+    return {"updated": updated, "skipped": skipped}
 
 
 # ----------------------------------------------------------------------------- regularisation

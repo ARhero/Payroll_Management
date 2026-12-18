@@ -1,5 +1,18 @@
 # Changelog
 
+## Manual attendance (2026-12-18)
+
+### Added
+- **Mark several employees at once.** In the attendance register, tick employees (or the whole page) and choose **Mark selected**. Pick a date range, a status and a reason. Weekly offs, holidays and leave are left alone unless you untick "Only working days" (D-060).
+- **Enter in/out times** when you click a day in the register: choose **In / out times**, and the shift rules work out Present, Half day, late and overtime. The times replace that day's punches.
+- **Import from Excel** button on the register, which opens Bulk import with the Attendance template selected.
+
+### Fixed
+- Forms showed only "Please correct the errors." when the problem was in a field the form does not show (for example the missing reason when overriding a register day). The actual reason is now shown, and the register dialog marks Reason as required.
+
+### How to try it
+Sign in as `admin@utkalprecision.demo`, open **Attendance register**, tick two employees and choose **Mark selected**; then click a single day and use **In / out times**.
+
 ## Windows setup without Docker (2026-12-07)
 
 ### Added

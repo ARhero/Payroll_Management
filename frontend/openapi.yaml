@@ -542,6 +542,33 @@ paths:
               schema:
                 $ref: '#/components/schemas/AttendanceDay'
           description: ''
+  /api/v1/attendance/days/bulk/:
+    post:
+      operationId: attendance_days_bulk_create
+      description: HR marks a status for many employees over a date range in one go.
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkDaysRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BulkDaysRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BulkDaysRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkDaysResult'
+          description: ''
   /api/v1/attendance/device/punches/:
     post:
       operationId: attendance_device_punches_create
@@ -2055,7 +2082,6 @@ paths:
         name: public_id
         schema:
           type: string
-          format: uuid
         required: true
       tags:
       - companies
@@ -2077,7 +2103,6 @@ paths:
         name: public_id
         schema:
           type: string
-          format: uuid
         required: true
       tags:
       - companies
@@ -2111,7 +2136,6 @@ paths:
         name: public_id
         schema:
           type: string
-          format: uuid
         required: true
       tags:
       - companies
@@ -13210,6 +13234,45 @@ components:
       - code
       - name
       - state
+    BulkDaysRequest:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 5000
+          minItems: 1
+        from_date:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/Status0d2Enum'
+        remarks:
+          type: string
+          default: ''
+        only_working_days:
+          type: boolean
+          default: true
+      required:
+      - employees
+      - from_date
+      - status
+      - to
+    BulkDaysResult:
+      type: object
+      properties:
+        updated:
+          type: integer
+        skipped:
+          type: integer
+      required:
+      - skipped
+      - updated
     CalcTypeEnum:
       enum:
       - fixed
@@ -15945,6 +16008,9 @@ components:
       - goals
     ManualDayRequest:
       type: object
+      description: |-
+        Either a `status` (P, A, HD, WO, H; `auto` removes the override) or `in_time` and
+        `out_time`, which the shift rules turn into a status.
       properties:
         employee:
           type: string
@@ -15953,30 +16019,23 @@ components:
           type: string
           format: date
         status:
-          $ref: '#/components/schemas/ManualDayStatusEnum'
+          oneOf:
+          - $ref: '#/components/schemas/Status0d2Enum'
+          - $ref: '#/components/schemas/BlankEnum'
+        in_time:
+          type: string
+          format: time
+          nullable: true
+        out_time:
+          type: string
+          format: time
+          nullable: true
         remarks:
           type: string
           default: ''
       required:
       - employee
-      - status
       - work_date
-    ManualDayStatusEnum:
-      enum:
-      - P
-      - A
-      - HD
-      - WO
-      - H
-      - auto
-      type: string
-      description: |-
-        * `P` - P
-        * `A` - A
-        * `HD` - HD
-        * `WO` - WO
-        * `H` - H
-        * `auto` - auto
     MoveRequest:
       type: object
       properties:
@@ -19527,6 +19586,22 @@ components:
       required:
       - code
       - name
+    Status0d2Enum:
+      enum:
+      - P
+      - A
+      - HD
+      - WO
+      - H
+      - auto
+      type: string
+      description: |-
+        * `P` - P
+        * `A` - A
+        * `HD` - HD
+        * `WO` - WO
+        * `H` - H
+        * `auto` - auto
     StatusA68Enum:
       enum:
       - active

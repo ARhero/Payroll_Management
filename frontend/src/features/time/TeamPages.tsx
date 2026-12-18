@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Lock, Unlock } from 'lucide-react';
+import { FileSpreadsheet, Lock, Unlock } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/app/auth';
 import {
@@ -53,6 +54,8 @@ type Register = {
 };
 
 type Editing = { employee: Register['rows'][number]['employee']; date: string; status?: string };
+type DayBody =
+  { status: string; remarks: string } | { in_time: string; out_time: string; remarks: string };
 
 export function RegisterPage() {
   const { can } = useAuth();
@@ -64,6 +67,9 @@ export function RegisterPage() {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Editing | null>(null);
+  const [selected, setSelected] = useState<Map<string, string>>(new Map());
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const navigate = useNavigate();
   const search = useDebounced(q);
   const key = ['attendance-register', { month, branch, department, search, page }];
   const { data, isLoading, error } = useQuery({
@@ -76,7 +82,7 @@ export function RegisterPage() {
   });
   const canEdit = can('attendance.edit') && !data?.is_locked;
   const save = useMutation({
-    mutationFn: (body: { status: string; remarks: string }) =>
+    mutationFn: (body: DayBody) =>
       api('/attendance/days/', {
         method: 'POST',
         body: { employee: editing?.employee.public_id, work_date: editing?.date, ...body },
@@ -92,6 +98,24 @@ export function RegisterPage() {
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['attendance-register'] }),
   });
   const today = todayIso();
+  const pageIds = data?.rows.map((r) => r.employee.public_id) ?? [];
+  const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.has(id));
+  const toggle = (id: string, name: string) =>
+    setSelected((prev) => {
+      const next = new Map(prev);
+      if (next.has(id)) next.delete(id);
+      else next.set(id, name);
+      return next;
+    });
+  const togglePage = () =>
+    setSelected((prev) => {
+      const next = new Map(prev);
+      for (const r of data?.rows ?? []) {
+        if (allOnPage) next.delete(r.employee.public_id);
+        else next.set(r.employee.public_id, r.employee.name);
+      }
+      return next;
+    });
 
   return (
     <>
@@ -105,6 +129,7 @@ export function RegisterPage() {
               onChange={(m) => {
                 setMonth(m);
                 setPage(1);
+                setSelected(new Map());
               }}
             />
             {canEdit && (
@@ -114,6 +139,23 @@ export function RegisterPage() {
                 loading={process.isPending}
               >
                 Recalculate
+              </Button>
+            )}
+            {can('import.create') && (
+              <Button
+                variant="secondary"
+                onClick={() => navigate('/admin/imports?kind=attendance')}
+              >
+                <FileSpreadsheet className="size-4" aria-hidden /> Import from Excel
+              </Button>
+            )}
+            {canEdit && (
+              <Button
+                disabled={selected.size === 0}
+                title={selected.size === 0 ? 'Tick employees in the register first' : undefined}
+                onClick={() => setBulkOpen(true)}
+              >
+                Mark selected{selected.size > 0 ? ` (${selected.size})` : ''}
               </Button>
             )}
           </>
@@ -181,6 +223,15 @@ export function RegisterPage() {
                       scope="col"
                       className="sticky left-0 z-10 bg-slate-50 px-3 py-2 text-left font-semibold text-slate-600"
                     >
+                      {canEdit && (
+                        <input
+                          type="checkbox"
+                          className="mr-2 size-4 align-middle"
+                          aria-label="Select everyone on this page"
+                          checked={allOnPage}
+                          onChange={togglePage}
+                        />
+                      )}
                       Employee
                     </th>
                     {data.dates.map((d) => (
@@ -225,6 +276,15 @@ export function RegisterPage() {
                         scope="row"
                         className="sticky left-0 z-10 whitespace-nowrap border-b border-slate-100 bg-white px-3 py-1.5 text-left font-normal"
                       >
+                        {canEdit && (
+                          <input
+                            type="checkbox"
+                            className="mr-2 size-4 align-middle"
+                            aria-label={`Select ${row.employee.name}`}
+                            checked={selected.has(row.employee.public_id)}
+                            onChange={() => toggle(row.employee.public_id, row.employee.name)}
+                          />
+                        )}
                         <span className="font-medium text-slate-900">{row.employee.name}</span>{' '}
                         <span className="text-slate-500">{row.employee.employee_code}</span>
                       </th>
@@ -309,13 +369,32 @@ export function RegisterPage() {
           />
         )}
       </Dialog>
+      <Dialog
+        open={bulkOpen}
+        onClose={() => setBulkOpen(false)}
+        title={`Mark attendance · ${selected.size} employee${selected.size === 1 ? '' : 's'}`}
+      >
+        {bulkOpen && (
+          <BulkMarkForm
+            month={month}
+            today={today}
+            employees={selected}
+            onCancel={() => setBulkOpen(false)}
+            onDone={() => {
+              void queryClient.invalidateQueries({ queryKey: ['attendance-register'] });
+              setSelected(new Map());
+            }}
+          />
+        )}
+      </Dialog>
     </>
   );
 }
 
 const OVERRIDE_STATUSES = ['P', 'A', 'HD', 'WO', 'H'];
 
-/** HR override for one register cell. A reason is required unless going back to "Automatic". */
+/** HR override for one register cell: a status, or in/out times that the shift rules
+ * turn into a status (forgot to punch). A reason is required unless going back to "Automatic". */
 function DayOverrideForm({
   initialStatus,
   error,
@@ -327,39 +406,96 @@ function DayOverrideForm({
   error: unknown;
   saving: boolean;
   onCancel: () => void;
-  onSave: (body: { status: string; remarks: string }) => void;
+  onSave: (body: DayBody) => void;
 }) {
+  const [mode, setMode] = useState<'status' | 'times'>('status');
   const [status, setStatus] = useState(
     OVERRIDE_STATUSES.includes(initialStatus ?? '') ? (initialStatus as string) : 'P',
   );
+  const [inTime, setInTime] = useState('');
+  const [outTime, setOutTime] = useState('');
   const [remarks, setRemarks] = useState('');
-  const reasonRequired = status !== 'auto';
+  const reasonRequired = mode === 'times' || status !== 'auto';
   const apiError = error instanceof ApiError ? error : null;
   return (
     <form
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        onSave({ status, remarks });
+        onSave(
+          mode === 'times' ? { in_time: inTime, out_time: outTime, remarks } : { status, remarks },
+        );
       }}
     >
       <p className="text-sm text-slate-600">
-        Override this day. Leave must be applied as a leave request. Choose “Automatic” to go back
-        to the punch-based result.
+        Set a status, or enter the in and out times and let the shift rules work out Present, Half
+        day and late. Leave must be applied as a leave request.
       </p>
+      <div role="radiogroup" aria-label="How to set this day" className="flex gap-4 text-sm">
+        <label className="flex items-center gap-2">
+          <input
+            type="radio"
+            name="mode"
+            checked={mode === 'status'}
+            onChange={() => setMode('status')}
+          />
+          Status
+        </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="radio"
+            name="mode"
+            checked={mode === 'times'}
+            onChange={() => setMode('times')}
+          />
+          In / out times
+        </label>
+      </div>
       <ErrorMessage error={error} />
-      <Field label="Status" error={apiError?.field('status')}>
-        {(p) => (
-          <Select {...p} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="P">Present</option>
-            <option value="HD">Half day</option>
-            <option value="A">Absent</option>
-            <option value="WO">Weekly off</option>
-            <option value="H">Holiday</option>
-            <option value="auto">Automatic (from punches)</option>
-          </Select>
-        )}
-      </Field>
+      {mode === 'status' ? (
+        <Field label="Status" error={apiError?.field('status')}>
+          {(p) => (
+            <Select {...p} value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="P">Present</option>
+              <option value="HD">Half day</option>
+              <option value="A">Absent</option>
+              <option value="WO">Weekly off</option>
+              <option value="H">Holiday</option>
+              <option value="auto">Automatic (from punches)</option>
+            </Select>
+          )}
+        </Field>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="In time" required error={apiError?.field('in_time')}>
+            {(p) => (
+              <Input
+                {...p}
+                type="time"
+                required
+                value={inTime}
+                onChange={(e) => setInTime(e.target.value)}
+              />
+            )}
+          </Field>
+          <Field
+            label="Out time"
+            required
+            hint="Earlier than in time = next day"
+            error={apiError?.field('out_time')}
+          >
+            {(p) => (
+              <Input
+                {...p}
+                type="time"
+                required
+                value={outTime}
+                onChange={(e) => setOutTime(e.target.value)}
+              />
+            )}
+          </Field>
+        </div>
+      )}
       <Field
         label="Reason"
         required={reasonRequired}
@@ -383,6 +519,157 @@ function DayOverrideForm({
         </Button>
         <Button type="submit" loading={saving}>
           Save
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function monthEnd(month: string) {
+  const [y, m] = month.split('-').map(Number) as [number, number];
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+}
+
+/** Mark one status for the ticked employees over a date range. */
+function BulkMarkForm({
+  month,
+  today,
+  employees,
+  onCancel,
+  onDone,
+}: {
+  month: string;
+  today: string;
+  employees: Map<string, string>;
+  onCancel: () => void;
+  onDone: () => void;
+}) {
+  const first = `${month}-01`;
+  const last = monthEnd(month) < today ? monthEnd(month) : today;
+  const [from, setFrom] = useState(today >= first && today <= monthEnd(month) ? today : first);
+  const [to, setTo] = useState(today >= first && today <= monthEnd(month) ? today : last);
+  const [status, setStatus] = useState('P');
+  const [remarks, setRemarks] = useState('');
+  const [onlyWorking, setOnlyWorking] = useState(true);
+  const mark = useMutation({
+    mutationFn: () =>
+      api<{ updated: number; skipped: number }>('/attendance/days/bulk/', {
+        method: 'POST',
+        body: {
+          employees: [...employees.keys()],
+          from_date: from,
+          to,
+          status,
+          remarks,
+          only_working_days: onlyWorking,
+        },
+      }),
+    onSuccess: onDone,
+  });
+  const apiError = mark.error instanceof ApiError ? mark.error : null;
+  const names = [...employees.values()];
+
+  if (mark.data) {
+    return (
+      <div className="space-y-4">
+        <p className="text-sm text-slate-700">
+          Updated {mark.data.updated} day{mark.data.updated === 1 ? '' : 's'}
+          {mark.data.skipped > 0 &&
+            `; left ${mark.data.skipped} alone (weekly offs, holidays, leave or not employed)`}
+          .
+        </p>
+        <div className="flex justify-end">
+          <Button onClick={onCancel}>Close</Button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        mark.mutate();
+      }}
+    >
+      <p className="text-sm text-slate-600">
+        {names.slice(0, 5).join(', ')}
+        {names.length > 5 && ` and ${names.length - 5} more`}
+      </p>
+      <ErrorMessage error={mark.error} />
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="From" required error={apiError?.field('from_date')}>
+          {(p) => (
+            <Input
+              {...p}
+              type="date"
+              required
+              max={today}
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+            />
+          )}
+        </Field>
+        <Field label="To" required error={apiError?.field('to')}>
+          {(p) => (
+            <Input
+              {...p}
+              type="date"
+              required
+              min={from}
+              max={today}
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+            />
+          )}
+        </Field>
+      </div>
+      <Field label="Status" error={apiError?.field('status')}>
+        {(p) => (
+          <Select {...p} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="P">Present</option>
+            <option value="HD">Half day</option>
+            <option value="A">Absent</option>
+            <option value="WO">Weekly off</option>
+            <option value="H">Holiday</option>
+            <option value="auto">Automatic (undo manual marks)</option>
+          </Select>
+        )}
+      </Field>
+      {status !== 'auto' && (
+        <label className="flex items-start gap-2 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4"
+            checked={onlyWorking}
+            onChange={(e) => setOnlyWorking(e.target.checked)}
+          />
+          Only working days (leave weekly offs, holidays and leave as they are)
+        </label>
+      )}
+      <Field
+        label="Reason"
+        required={status !== 'auto'}
+        hint="Recorded in the audit log"
+        error={apiError?.field('remarks')}
+      >
+        {(p) => (
+          <Input
+            {...p}
+            required={status !== 'auto'}
+            maxLength={300}
+            placeholder="e.g. Biometric device was down"
+            value={remarks}
+            onChange={(e) => setRemarks(e.target.value)}
+          />
+        )}
+      </Field>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button type="submit" loading={mark.isPending}>
+          Mark attendance
         </Button>
       </div>
     </form>

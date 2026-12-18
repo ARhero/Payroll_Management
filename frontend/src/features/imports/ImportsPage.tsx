@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, Upload } from 'lucide-react';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   Badge,
@@ -25,7 +26,8 @@ import type { ImportJob } from '@/lib/types';
 
 export function ImportsPage() {
   const queryClient = useQueryClient();
-  const [kind, setKind] = useState('employees');
+  const [searchParams] = useSearchParams();
+  const [kind, setKind] = useState(searchParams.get('kind') ?? 'employees');
   const kinds = useQuery({
     queryKey: ['import-kinds'],
     queryFn: () => api<{ kind: string; title: string }[]>('/imports/kinds/'),

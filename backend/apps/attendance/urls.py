@@ -22,6 +22,7 @@ router.register("me/regularizations", api.MyRegularizationViewSet, basename="my-
 urlpatterns = [
     path("attendance/device/punches/", api.DevicePunchView.as_view(), name="device-punches"),
     path("attendance/days/", api.AttendanceDayView.as_view(), name="attendance-days"),
+    path("attendance/days/bulk/", api.BulkDaysView.as_view(), name="attendance-days-bulk"),
     path("attendance/register/", api.RegisterView.as_view(), name="attendance-register"),
     path("attendance/process/", api.ProcessView.as_view(), name="attendance-process"),
     path("me/attendance/", api.MyAttendanceView.as_view(), name="my-attendance"),

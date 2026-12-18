@@ -455,3 +455,92 @@ def test_attendance_import(org_a, django_capture_on_commit_callbacks):
     assert (job.success_rows, job.error_rows) == (2, 2), job.errors
     assert day_of(dev, day).status == "P"
     assert (day_of(dev2, day).status, day_of(dev2, day).source) == ("HD", "import")
+
+
+def test_hr_enters_in_out_times_and_shift_rules_decide(org_a):
+    dev = org_a.employees["dev1"]
+    day = working_day(2)
+    hr = client_for(org_a.employees["hr"].user)
+    url = "/api/v1/attendance/days/"
+    base = {"employee": str(dev.public_id), "work_date": day.isoformat()}
+    # A wrong punch is replaced by the HR-entered times.
+    services.record_punches(
+        org_a.company, [services.PunchIn(dev, aware(day, 8), source=Punch.Source.WEB)]
+    )
+    services.set_day_manually(dev, day, "A", "marked absent earlier")
+    missing_out = hr.post(url, {**base, "in_time": "09:00", "remarks": "x"}, format="json")
+    assert missing_out.status_code == 400
+    assert "out_time" in missing_out.json()["error"]["fields"]
+    both = hr.post(
+        url,
+        {**base, "status": "P", "in_time": "09:00", "out_time": "18:00", "remarks": "x"},
+        format="json",
+    )
+    assert both.status_code == 400
+    no_reason = hr.post(url, {**base, "in_time": "09:00", "out_time": "18:00"}, format="json")
+    assert "remarks" in no_reason.json()["error"]["fields"]
+    res = hr.post(
+        url,
+        {**base, "in_time": "09:00", "out_time": "18:00", "remarks": "forgot to punch"},
+        format="json",
+    )
+    assert res.status_code == 200, res.json()
+    body = res.json()
+    assert body["status"] == "P" and body["source"] == "regularized"
+    assert timezone.localtime(dt.datetime.fromisoformat(body["first_in"])).hour == 9
+    # A later correction for the same day wins; a short day is not a full Present.
+    short = hr.post(
+        url,
+        {**base, "in_time": "09:00", "out_time": "10:00", "remarks": "left early"},
+        format="json",
+    )
+    assert short.json()["status"] != "P"
+    services.process_range(org_a.company, day, day)
+    assert day_of(dev, day).status == short.json()["status"]
+    assert AuditLog.objects.filter(object_type="attendance.regularizationrequest").exists()
+
+
+def test_bulk_mark_skips_offs_and_leave_and_is_scoped(org_a, org_b):
+    hr = client_for(org_a.employees["hr"].user)
+    dev1, dev2 = org_a.employees["dev1"], org_a.employees["dev2"]
+    end = timezone.localdate() - dt.timedelta(days=1)
+    start = end - dt.timedelta(days=6)  # a full week: includes one Sunday
+    body = {
+        "employees": [str(dev1.public_id), str(dev2.public_id)],
+        "from_date": start.isoformat(),
+        "to": end.isoformat(),
+        "status": "P",
+        "remarks": "device was down",
+    }
+    res = hr.post("/api/v1/attendance/days/bulk/", body, format="json")
+    assert res.status_code == 200, res.json()
+    assert res.json() == {"updated": 12, "skipped": 2}
+    sunday = next(d for d in services.daterange(start, end) if d.weekday() == 6)
+    assert day_of(dev1, sunday).status == "WO"
+    weekday = next(d for d in services.daterange(start, end) if d.weekday() != 6)
+    assert day_of(dev2, weekday).status == "P" and day_of(dev2, weekday).source == "manual"
+    every_day = hr.post(
+        "/api/v1/attendance/days/bulk/",
+        {**body, "status": "A", "only_working_days": False},
+        format="json",
+    )
+    assert every_day.json() == {"updated": 14, "skipped": 0}
+    future = hr.post(
+        "/api/v1/attendance/days/bulk/",
+        {**body, "to": (timezone.localdate() + dt.timedelta(days=1)).isoformat()},
+        format="json",
+    )
+    assert future.status_code == 400
+    no_reason = hr.post("/api/v1/attendance/days/bulk/", {**body, "remarks": ""}, format="json")
+    assert "remarks" in no_reason.json()["error"]["fields"]
+    # Another organisation's employee is not found, and nothing is written.
+    other = org_b.employees["dev1"]
+    leak = hr.post(
+        "/api/v1/attendance/days/bulk/",
+        {**body, "employees": [str(dev1.public_id), str(other.public_id)]},
+        format="json",
+    )
+    assert leak.status_code == 404
+    assert not AttendanceDay.objects.filter(employee=other).exists()
+    forbidden = client_for(dev1.user).post("/api/v1/attendance/days/bulk/", body, format="json")
+    assert forbidden.status_code == 403

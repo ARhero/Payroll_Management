@@ -260,6 +260,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/attendance/days/bulk/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description HR marks a status for many employees over a date range in one go. */
+        post: operations["attendance_days_bulk_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/attendance/device/punches/": {
         parameters: {
             query?: never;
@@ -6124,6 +6141,22 @@ export interface components {
             is_esi_covered?: boolean;
             is_active?: boolean;
         };
+        BulkDaysRequest: {
+            employees: string[];
+            /** Format: date */
+            from_date: string;
+            /** Format: date */
+            to: string;
+            status: components["schemas"]["Status0d2Enum"];
+            /** @default  */
+            remarks: string;
+            /** @default true */
+            only_working_days: boolean;
+        };
+        BulkDaysResult: {
+            updated: number;
+            skipped: number;
+        };
         /**
          * @description * `fixed` - Fixed monthly amount
          *     * `percent_of_ctc` - % of monthly CTC
@@ -7319,25 +7352,23 @@ export interface components {
             }[];
             summary?: string;
         };
+        /**
+         * @description Either a `status` (P, A, HD, WO, H; `auto` removes the override) or `in_time` and
+         *     `out_time`, which the shift rules turn into a status.
+         */
         ManualDayRequest: {
             /** Format: uuid */
             employee: string;
             /** Format: date */
             work_date: string;
-            status: components["schemas"]["ManualDayStatusEnum"];
+            status?: components["schemas"]["Status0d2Enum"] | components["schemas"]["BlankEnum"];
+            /** Format: time */
+            in_time?: string | null;
+            /** Format: time */
+            out_time?: string | null;
             /** @default  */
             remarks: string;
         };
-        /**
-         * @description * `P` - P
-         *     * `A` - A
-         *     * `HD` - HD
-         *     * `WO` - WO
-         *     * `H` - H
-         *     * `auto` - auto
-         * @enum {string}
-         */
-        ManualDayStatusEnum: "P" | "A" | "HD" | "WO" | "H" | "auto";
         MoveRequest: {
             stage: string;
             reason?: string;
@@ -9090,6 +9121,16 @@ export interface components {
             is_union_territory?: boolean;
         };
         /**
+         * @description * `P` - P
+         *     * `A` - A
+         *     * `HD` - HD
+         *     * `WO` - WO
+         *     * `H` - H
+         *     * `auto` - auto
+         * @enum {string}
+         */
+        Status0d2Enum: "P" | "A" | "HD" | "WO" | "H" | "auto";
+        /**
          * @description * `active` - Active
          *     * `probation` - Probation
          *     * `notice` - Notice
@@ -9863,6 +9904,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AttendanceDay"];
+                };
+            };
+        };
+    };
+    attendance_days_bulk_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkDaysRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BulkDaysRequest"];
+                "multipart/form-data": components["schemas"]["BulkDaysRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkDaysResult"];
                 };
             };
         };
