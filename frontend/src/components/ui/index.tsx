@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { Loader2, X } from 'lucide-react';
 
+import { ApiError } from '@/lib/api';
 import { cn } from '@/lib/cn';
 
 // ----------------------------------------------------------------------------- Button
@@ -246,15 +247,36 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
   );
 }
 
+/** Flattens DRF-style field errors (strings, lists, nested objects) into messages. */
+function fieldMessages(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(fieldMessages);
+  if (value && typeof value === 'object') return Object.values(value).flatMap(fieldMessages);
+  return [];
+}
+
 export function ErrorMessage({ error }: { error: unknown }) {
   if (!error) return null;
   const message = error instanceof Error ? error.message : 'Something went wrong.';
+  // A validation error's real reasons are in its fields; forms that have no input for
+  // a field would otherwise show only the generic "Please correct the errors."
+  const details = error instanceof ApiError ? [...new Set(fieldMessages(error.fields))] : [];
   return (
     <div
       role="alert"
       className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800"
     >
-      {message}
+      {details.length === 0 ? (
+        message
+      ) : details.length === 1 ? (
+        details[0]
+      ) : (
+        <ul className="list-disc space-y-0.5 pl-4">
+          {details.map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

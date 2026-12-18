@@ -22,7 +22,7 @@ import {
   Td,
   Th,
 } from '@/components/ui';
-import { api, type Paginated } from '@/lib/api';
+import { api, ApiError, type Paginated } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDateTime, formatDays, formatMinutes, formatMonth } from '@/lib/format';
 
@@ -237,13 +237,14 @@ export function RegisterPage() {
                             <button
                               type="button"
                               disabled={!clickable}
-                              onClick={() =>
+                              onClick={() => {
+                                save.reset();
                                 setEditing({
                                   employee: row.employee,
                                   date: d,
                                   status: cell?.status,
-                                })
-                              }
+                                });
+                              }}
                               aria-label={`${row.employee.name}, ${formatDate(d)}: ${cell ? meta.label : 'no record'}`}
                               className={cn(
                                 'relative flex h-7 w-8 items-center justify-center rounded font-mono text-[11px] font-semibold',
@@ -297,56 +298,94 @@ export function RegisterPage() {
         onClose={() => setEditing(null)}
         title={editing ? `${editing.employee.name} · ${formatDate(editing.date)}` : ''}
       >
-        <form
-          className="space-y-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const d = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<
-              string,
-              string
-            >;
-            save.mutate({ status: d.status ?? 'P', remarks: d.remarks ?? '' });
-          }}
-        >
-          <p className="text-sm text-slate-600">
-            Override this day. Leave must be applied as a leave request. Choose “Automatic” to go
-            back to the punch-based result.
-          </p>
-          <ErrorMessage error={save.error} />
-          <Field label="Status">
-            {(p) => (
-              <Select
-                {...p}
-                name="status"
-                defaultValue={
-                  ['P', 'A', 'HD', 'WO', 'H'].includes(editing?.status ?? '')
-                    ? editing?.status
-                    : 'P'
-                }
-              >
-                <option value="P">Present</option>
-                <option value="HD">Half day</option>
-                <option value="A">Absent</option>
-                <option value="WO">Weekly off</option>
-                <option value="H">Holiday</option>
-                <option value="auto">Automatic (from punches)</option>
-              </Select>
-            )}
-          </Field>
-          <Field label="Reason" hint="Recorded in the audit log">
-            {(p) => <Input {...p} name="remarks" />}
-          </Field>
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={() => setEditing(null)}>
-              Cancel
-            </Button>
-            <Button type="submit" loading={save.isPending}>
-              Save
-            </Button>
-          </div>
-        </form>
+        {editing && (
+          <DayOverrideForm
+            key={`${editing.employee.public_id}-${editing.date}`}
+            initialStatus={editing.status}
+            error={save.error}
+            saving={save.isPending}
+            onCancel={() => setEditing(null)}
+            onSave={(body) => save.mutate(body)}
+          />
+        )}
       </Dialog>
     </>
+  );
+}
+
+const OVERRIDE_STATUSES = ['P', 'A', 'HD', 'WO', 'H'];
+
+/** HR override for one register cell. A reason is required unless going back to "Automatic". */
+function DayOverrideForm({
+  initialStatus,
+  error,
+  saving,
+  onCancel,
+  onSave,
+}: {
+  initialStatus?: string;
+  error: unknown;
+  saving: boolean;
+  onCancel: () => void;
+  onSave: (body: { status: string; remarks: string }) => void;
+}) {
+  const [status, setStatus] = useState(
+    OVERRIDE_STATUSES.includes(initialStatus ?? '') ? (initialStatus as string) : 'P',
+  );
+  const [remarks, setRemarks] = useState('');
+  const reasonRequired = status !== 'auto';
+  const apiError = error instanceof ApiError ? error : null;
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave({ status, remarks });
+      }}
+    >
+      <p className="text-sm text-slate-600">
+        Override this day. Leave must be applied as a leave request. Choose “Automatic” to go back
+        to the punch-based result.
+      </p>
+      <ErrorMessage error={error} />
+      <Field label="Status" error={apiError?.field('status')}>
+        {(p) => (
+          <Select {...p} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="P">Present</option>
+            <option value="HD">Half day</option>
+            <option value="A">Absent</option>
+            <option value="WO">Weekly off</option>
+            <option value="H">Holiday</option>
+            <option value="auto">Automatic (from punches)</option>
+          </Select>
+        )}
+      </Field>
+      <Field
+        label="Reason"
+        required={reasonRequired}
+        hint="Recorded in the audit log"
+        error={apiError?.field('remarks')}
+      >
+        {(p) => (
+          <Input
+            {...p}
+            required={reasonRequired}
+            maxLength={300}
+            placeholder={reasonRequired ? 'e.g. Forgot to punch, confirmed by manager' : ''}
+            value={remarks}
+            onChange={(e) => setRemarks(e.target.value)}
+          />
+        )}
+      </Field>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button type="submit" loading={saving}>
+          Save
+        </Button>
+      </div>
+    </form>
   );
 }
 
